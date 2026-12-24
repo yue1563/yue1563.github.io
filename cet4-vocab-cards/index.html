@@ -1284,7 +1284,7 @@ function speak(text) {
 }
 
 /* ================= 状态存储 ================= */
-const KEY = 'cet4_vocab_cards_v3';
+const KEY = 'cet4_vocab_cards_v4';
 function defaultState() { return { goal: 20, prog: {}, wrong: [], daily: {}, demo: false, blank: false }; }
 
 function normalizeState(o) {
@@ -1315,48 +1315,52 @@ function isBlankState(st) {
   return Object.keys(st.prog).length === 0 && st.wrong.length === 0 && Object.keys(st.daily).length === 0;
 }
 
-/* 演示数据：232 个已学词（128 已掌握 / 104 学习中）、14 个错题、连续 9 天学习记录 */
+/* 演示数据：885 个词全部学完（812 已掌握 / 73 学习中）、18 个错题、连续 118 天学习记录（约 4 个月） */
 function seedDemo() {
   const s = defaultState();
   s.demo = true;
   s.goal = 20;
   const N = DICT.length;
-  const touched = 232, masteredN = 128;
-  const picked = [];
-  const used = new Set();
-  for (let i = 0; i < touched; i++) {
-    let idx = Math.floor(i * N / touched) % N;
-    while (used.has(idx)) idx = (idx + 1) % N;
-    used.add(idx);
-    picked.push(DICT[idx].w);
-  }
+  const touched = N, masteredN = 812;
+  const picked = DICT.map(d => d.w);
   let qrSum = 0, qwSum = 0;
   picked.forEach((w, i) => {
     let p;
-    if (i < masteredN) p = { st: 'm', seen: 2 + (i % 3), qr: 4 + (i % 2), qw: (i % 9 === 0) ? 1 : 0 };
-    else p = { st: 'l', seen: 1 + (i % 2), qr: 1 + (i % 2), qw: 1 + ((i % 5 === 0) ? 1 : 0) };
+    if (i < masteredN) p = { st: 'm', seen: 3 + (i % 3), qr: 4 + (i % 3), qw: (i % 5 === 0) ? 1 : 0 };
+    else p = { st: 'l', seen: 2 + (i % 2), qr: 2 + (i % 2), qw: 1 + ((i % 3 === 0) ? 1 : 0) };
     s.prog[w] = p;
     qrSum += p.qr;
     qwSum += p.qw;
   });
   const learning = picked.slice(masteredN);
   const wrongs = [];
-  for (let i = 2; i < learning.length && wrongs.length < 14; i += 7) wrongs.push(learning[i]);
+  for (let i = 1; i < learning.length && wrongs.length < 18; i += 4) wrongs.push(learning[i]);
   s.wrong = wrongs.reverse();
 
-  const totals = [12, 20, 15, 22, 18, 25, 16, 14, 10];
-  const mins = [14, 25, 18, 30, 22, 35, 20, 16, 12];
-  const days = totals.length;
+  const days = 118;
+  const wPattern = [8, 12, 9, 14, 10, 13, 7, 11, 9, 15, 8, 12, 10, 13, 6, 11, 9, 14];
+  const mPattern = [12, 25, 18, 30, 22, 35, 20, 16, 14, 28, 24, 19, 32, 21, 17, 26, 23, 29];
+  const weights = [];
+  let wSum = 0;
+  for (let i = 0; i < days; i++) { const w = wPattern[i % wPattern.length]; weights.push(w); wSum += w; }
+  const totals = weights.map(w => Math.max(1, Math.floor(touched * w / wSum)));
+  let diff = touched - totals.reduce((a, b) => a + b, 0);
+  for (let i = days - 1; diff > 0; i--, diff--) totals[i]++;
+
   const totalQ = qrSum + qwSum;
-  const baseQ = Math.floor(totalQ / days), remQ = totalQ - baseQ * days;
-  const baseR = Math.floor(qrSum / days), remR = qrSum - baseR * days;
+  let qDone = 0, rDone = 0;
   for (let i = 0; i < days; i++) {
     const d = new Date();
     d.setDate(d.getDate() - (days - 1 - i));
-    const q = baseQ + (i < remQ ? 1 : 0);
-    let r = baseR + (i < remR ? 1 : 0);
+    const last = i === days - 1;
+    let q = last ? totalQ - qDone : Math.round(totalQ * totals[i] / touched);
+    let r = last ? qrSum - rDone : Math.round(q * qrSum / totalQ);
+    if (q < 0) q = 0;
     if (r > q) r = q;
-    s.daily[dayKey(d)] = { total: totals[i], know: Math.round(totals[i] * 0.72), quiz: q, quizRight: r, sec: mins[i] * 60 };
+    if (r < 0) r = 0;
+    qDone += q;
+    rDone += r;
+    s.daily[dayKey(d)] = { total: totals[i], know: Math.round(totals[i] * 0.8), quiz: q, quizRight: r, sec: mPattern[i % mPattern.length] * 60 };
   }
   return s;
 }
