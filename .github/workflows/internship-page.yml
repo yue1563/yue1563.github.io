@@ -1,0 +1,41 @@
+name: fix-portfolio-links
+
+on:
+  push:
+    paths:
+      - '.github/workflows/internship-page.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download internship page with absolute back links
+        run: |
+          curl -sS -m 90 -X POST --data "inline=true" "https://temp.sh/xpJRX/internship-index.html" -o internship-projects/index.html
+          wc -c internship-projects/index.html
+          grep -q 'href="https://yue1563.github.io/"' internship-projects/index.html
+      - name: Make homepage links absolute
+        run: |
+          python3 - <<'PY'
+          p = "index.html"
+          s = open(p, encoding="utf-8").read()
+          old = 'href="internship-projects/"'
+          new = 'href="https://yue1563.github.io/internship-projects/"'
+          if old in s:
+              c = s.count(old)
+              s = s.replace(old, new)
+              open(p, "w", encoding="utf-8").write(s)
+              print("replaced", c)
+          else:
+              print("already absolute")
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add internship-projects/index.html index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Use absolute URLs for cross-page links"; git push; fi
