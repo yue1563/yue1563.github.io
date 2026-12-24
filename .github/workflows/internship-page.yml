@@ -1,0 +1,26 @@
+name: update-internship-page
+
+on:
+  push:
+    paths:
+      - '.github/workflows/internship-page.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download updated internship page
+        run: |
+          curl -sS -m 90 -X POST --data "inline=true" "https://temp.sh/hNDKi/internship-index.html" -o internship-projects/index.html
+          wc -c internship-projects/index.html
+          grep -q "微博<small>产品实习生</small>" internship-projects/index.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add internship-projects/index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -m "Fix Weibo role title to 产品实习生"; git push; fi
