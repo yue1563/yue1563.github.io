@@ -1,0 +1,31 @@
+name: Publish vocabulary cards page
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-vocab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch vocabulary page
+        run: |
+          mkdir -p cet4-vocab-cards
+          curl -fsSL -X POST -d "inline=true" "https://temp.sh/JrPaX/index.html" -o cet4-vocab-cards/index.html
+          wc -c cet4-vocab-cards/index.html
+          grep -o '<title>[^<]*' cet4-vocab-cards/index.html | head -1
+
+      - name: Commit page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cet4-vocab-cards/index.html
+          git commit -m "Add 四级高频词汇记忆卡 page" || echo "no changes"
+          git push
