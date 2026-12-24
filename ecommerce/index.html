@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优选生活 · 综合电商平台交互原型｜电商平台项目作品集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+/* ============================================================
+   全局
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F6F4EF; --paper:#FFFFFF; --ink:#14151A; --ink2:#4C505A; --ink3:#8B8F99;
+  --line:#E7E2D8; --line2:#EFEBE3;
+  --brand:#F0522D; --brand-ink:#B9391B; --brand-soft:#FFEFE8; --brand-mid:#FFD8CB;
+  --green:#12885B; --green-soft:#E9F6EF;
+  --violet:#6556D8; --violet-soft:#F0EEFF;
+  --amber:#A96A12; --amber-soft:#FFF4DE;
+  --dark:#131419;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.68;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+ul{list-style:none}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+::selection{background:#FFD8CB}
+
+/* ============================================================
+   顶部导航
+   ============================================================ */
+.topnav{position:sticky;top:0;z-index:300;background:rgba(246,244,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,21,26,.08)}
+.topnav .in{max-width:1160px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;gap:18px}
+.tn-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.01em;white-space:nowrap;flex-shrink:0}
+.tn-mark{width:24px;height:24px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;line-height:1}
+.tn-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tn-links::-webkit-scrollbar{display:none}
+.tn-links a{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;transition:.15s}
+.tn-links a:hover{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(20,21,26,.06)}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(760px 460px at 88% -5%, rgba(240,82,45,.46), transparent 65%),
+  radial-gradient(560px 460px at -5% 105%, rgba(101,86,216,.30), transparent 62%);}
+.hero:after{content:"E-COMMERCE";position:absolute;right:-30px;bottom:-48px;font-size:clamp(90px,16vw,236px);font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.035);white-space:nowrap;line-height:1;pointer-events:none;font-family:var(--sans)}
+.hero .wrap{position:relative;z-index:1;padding-top:76px;padding-bottom:52px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);font-size:12px;font-weight:600;color:rgba(255,255,255,.86);letter-spacing:.02em}
+.pill b{color:#FF9A7A;font-weight:800}
+.hero h1{font-size:clamp(40px,6.6vw,80px);line-height:1.12;letter-spacing:-.015em;font-weight:900;font-family:var(--serif)}
+.hero h1 .thin{display:block;color:rgba(255,255,255,.46);font-weight:700;font-size:.34em;letter-spacing:.14em;margin-bottom:14px;font-family:var(--sans)}
+.hero h1 em{font-style:normal;color:#FF7A52}
+.hero-lead{max-width:660px;margin-top:24px;font-size:clamp(15px,1.6vw,17px);line-height:1.85;color:rgba(255,255,255,.72)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;transition:.18s;cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px rgba(240,82,45,.35)}
+.btn.primary:hover{transform:translateY(-1px);background:#FF6238}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.hero-metrics{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
+.hm b{display:block;font-size:clamp(22px,2.7vw,34px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.hm b span{font-size:.48em;font-weight:700;color:#FF8C68;margin-left:2px}
+.hm i{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.5}
+.hero-note{margin-top:22px;font-size:12px;color:rgba(255,255,255,.4);line-height:1.7;max-width:820px}
+
+/* ============================================================
+   通用 Section
+   ============================================================ */
+.sec{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:#FBF9F5}
+.sec.dark{background:#16171D;color:#fff;border-bottom:none}
+.sec-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:38px}
+.sec-no{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;padding-top:8px;min-width:30px;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--ink3);margin-bottom:8px}
+.sec.dark .eyebrow{color:rgba(255,255,255,.4)}
+.sec-head h2{font-size:clamp(24px,3.3vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.24}
+.sec.dark .sec-head h2{color:#fff}
+.sec-sub{margin-top:12px;max-width:780px;color:var(--ink2);font-size:15px;line-height:1.85}
+.sec.dark .sec-sub{color:rgba(255,255,255,.6)}
+.sec.dark .sec-no{color:#FF7A52}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.hr{height:1px;background:var(--line);margin:28px 0}
+.mini-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.tag-brand{background:var(--brand-soft);color:var(--brand-ink)}
+.tag-green{background:var(--green-soft);color:var(--green)}
+.tag-violet{background:var(--violet-soft);color:var(--violet)}
+.tag-amber{background:var(--amber-soft);color:var(--amber)}
+.tag-gray{background:#F1F0EC;color:var(--ink2)}
+
+/* ============================================================
+   00 项目概览
+   ============================================================ */
+.ov-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start;margin-bottom:30px}
+.ov-intro p{color:var(--ink2);line-height:1.9;font-size:15px}
+.ov-intro p+p{margin-top:10px}
+.ov-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact i{display:block;font-style:normal;font-size:11px;color:var(--ink3);font-weight:600;margin-bottom:4px;letter-spacing:.04em}
+.fact b{font-size:14px;font-weight:700;line-height:1.5;display:block}
+.deliver-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.dcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+.dcard:nth-child(2):before{background:var(--violet)}
+.dcard:nth-child(3):before{background:#E8A33D}
+.dcard:nth-child(4):before{background:var(--green)}
+.dcard .dn{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.1em}
+.dcard h4{font-size:16.5px;font-weight:800;margin:6px 0 8px}
+.dcard p{font-size:12.8px;color:var(--ink2);line-height:1.75}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+.ph{border-top:2px solid #D9D3C7;padding-top:16px;position:relative}
+.ph:before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.ph time{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.05em}
+.ph h5{font-size:14.5px;font-weight:800;margin:6px 0 5px}
+.ph p{font-size:12.5px;color:var(--ink2);line-height:1.7}
+.ov-goals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.goal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.goal .gi{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex-shrink:0;font-size:14px}
+.goal b{display:block;font-size:13.5px;margin-bottom:3px}
+.goal p{font-size:12.5px;color:var(--ink2);line-height:1.7}
+
+/* ============================================================
+   01 竞品分析
+   ============================================================ */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.md{font-size:14px;line-height:1}
+.md.full{color:var(--brand)}
+.md.half{color:#C9A15A}
+.md.none{color:#C9C3B7}
+.tbl-wrap{border:1px solid var(--line);border-radius:16px;background:#fff;overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;min-width:820px;font-size:13.2px}
+table.cmp th,table.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.65}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:none}
+table.cmp thead th{background:#FAF7F1;font-size:12px;color:var(--ink2);font-weight:800;letter-spacing:.04em;white-space:nowrap}
+table.cmp thead th:first-child{border-top-left-radius:16px}
+table.cmp thead th:last-child{border-top-right-radius:16px}
+table.cmp tbody th{width:104px;font-weight:800;color:var(--ink);white-space:nowrap;background:#FCFAF5}
+table.cmp td.center{text-align:center}
+table.matrix{min-width:700px}
+.block-title{font-size:15px;font-weight:800;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+.block-title:before{content:"";width:4px;height:15px;border-radius:2px;background:var(--brand)}
+.map-list{display:grid;gap:10px}
+.map-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;display:grid;grid-template-columns:110px 1fr 22px 1.15fr;gap:14px;align-items:center}
+.map-item .src{font-size:12px;font-weight:800;color:var(--ink3);letter-spacing:.04em}
+.map-item .ins{font-size:13.2px;color:var(--ink2);line-height:1.7}
+.map-item .ins b{color:var(--ink);font-weight:700}
+.map-item .arr{color:#C9C3B7;font-size:16px;text-align:center}
+.map-item .dec{font-size:13.2px;color:var(--ink);line-height:1.7}
+.map-item .dec .mini-tag{margin-left:6px}
+.takeaway{background:var(--dark);color:#fff;border-radius:18px;padding:22px 26px;display:flex;gap:16px;align-items:flex-start;margin-top:24px}
+.takeaway .tk{font-size:11px;font-weight:900;letter-spacing:.12em;background:var(--brand);color:#fff;border-radius:6px;padding:4px 9px;flex-shrink:0;margin-top:2px}
+.takeaway p{font-size:14px;line-height:1.85;color:rgba(255,255,255,.85)}
+.takeaway p b{color:#fff}
+
+/* ============================================================
+   02 目标用户与人物角色
+   ============================================================ */
+.target-band{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.tband{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tband i{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.06em;margin-bottom:5px}
+.tband b{font-size:13.5px;font-weight:700;line-height:1.65;display:block}
+.persona-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.persona{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.p-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.p-avatar{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:20px;font-weight:900;flex-shrink:0;color:#fff}
+.p-avatar.a{background:linear-gradient(135deg,#FF7A52,#E8431C)}
+.p-avatar.b{background:linear-gradient(135deg,#7C6CF0,#4A38C7)}
+.p-avatar.c{background:linear-gradient(135deg,#2BAE7C,#0E7A52)}
+.p-name{font-size:16px;font-weight:800;line-height:1.3}
+.p-role{font-size:12px;color:var(--ink3);margin-top:2px}
+.p-quote{font-size:13.5px;line-height:1.75;color:var(--ink);background:#FAF7F1;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:500}
+.p-persona p{font-size:12.5px;color:var(--ink3);letter-spacing:.06em;font-weight:700;margin-bottom:3px}
+.p-row{padding:9px 0;border-top:1px dashed var(--line2)}
+.p-row .k{font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.05em;margin-bottom:3px}
+.p-row .v{font-size:13px;color:var(--ink2);line-height:1.7}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.p-chip{font-size:11.5px;font-weight:600;background:#F5F2EC;color:var(--ink2);padding:4px 9px;border-radius:7px}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scene{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.scene .sn{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--brand)}
+.scene h4{font-size:16px;font-weight:800;margin:7px 0 4px;line-height:1.4}
+.scene .who{font-size:12px;color:var(--ink3);margin-bottom:10px}
+.scene p{font-size:13px;color:var(--ink2);line-height:1.78}
+.scene .steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);align-items:center}
+.scene .st{font-size:11.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-ink);padding:4px 8px;border-radius:7px}
+.scene .st-arr{color:#C9C3B7;font-size:11px}
+.scene .sf{margin-top:12px;font-size:11.5px;color:var(--ink3);font-weight:600}
+
+/* ============================================================
+   03 功能架构
+   ============================================================ */
+.ia{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ia-col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px}
+.ia-col .ia-t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line2)}
+.ia-col .ia-t .ic{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);display:grid;place-items:center;font-size:13px}
+.ia-col li{font-size:12.5px;color:var(--ink2);padding:5px 0;line-height:1.55;display:flex;gap:7px;align-items:flex-start}
+.ia-col li:before{content:"";width:5px;height:5px;border-radius:50%;background:#D4CEC2;margin-top:8px;flex-shrink:0}
+.ia-core{margin:0 0 12px;display:flex;justify-content:center}
+.ia-core span{background:var(--dark);color:#fff;font-size:12.5px;font-weight:700;padding:7px 18px;border-radius:999px;letter-spacing:.03em}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 19px;display:flex;flex-direction:column;transition:.18s}
+.feat:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,21,26,.07);border-color:#DCD5C7}
+.feat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.fno{font-size:11.5px;font-weight:900;color:var(--ink3);letter-spacing:.1em}
+.prio{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:.02em}
+.prio.p0{background:var(--brand-soft);color:var(--brand-ink)}
+.prio.p1{background:var(--amber-soft);color:var(--amber)}
+.prio.p2{background:var(--violet-soft);color:var(--violet)}
+.feat h4{font-size:15.5px;font-weight:800;margin-bottom:6px}
+.feat p{font-size:12.8px;color:var(--ink2);line-height:1.72;flex:1}
+.feat-link{margin-top:12px;font-size:12px;font-weight:800;color:var(--brand);display:inline-flex;align-items:center;gap:4px}
+.feat-link:hover{text-decoration:underline}
+.prio-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.prio-sum span{font-size:12px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-weight:600}
+.prio-sum span b{color:var(--ink);font-weight:800}
+
+/* ============================================================
+   04 可交互原型（深色区）
+   ============================================================ */
+.proto-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:46px;align-items:start}
+.proto-left h3{font-size:14px;font-weight:800;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.proto-left h3 small{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.06em}
+.psteps{display:flex;flex-direction:column;gap:7px}
+.pstep{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);color:#fff;font-size:13.5px;transition:.15s;width:100%}
+.pstep:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2)}
+.pstep .n{width:24px;height:24px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0}
+.pstep b{font-weight:700;white-space:nowrap}
+.pstep span{color:rgba(255,255,255,.42);font-size:12px;margin-left:auto;text-align:right;line-height:1.4}
+.proto-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tool{padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.82);transition:.15s}
+.tool:hover{background:rgba(255,255,255,.14)}
+.tool.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.proto-meta{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pm{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.pm i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.38);font-weight:700;margin-bottom:3px}
+.pm b{font-size:13px;font-weight:700;color:rgba(255,255,255,.9)}
+.proto-note{margin-top:16px;font-size:11.5px;line-height:1.8;color:rgba(255,255,255,.4)}
+.proto-note b{color:rgba(255,255,255,.68)}
+
+.phone-stage{display:flex;justify-content:center;position:relative}
+.phone-stage:before{content:"";position:absolute;inset:-36px -16px;background:radial-gradient(closest-side, rgba(240,82,45,.28), transparent);filter:blur(12px);pointer-events:none}
+.phone{position:relative;width:375px;max-width:100%;height:752px;background:#F4F5F7;border-radius:46px;border:9px solid #0A0B0E;box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09);overflow:hidden;display:flex;flex-direction:column;z-index:1;color:#14151A}
+.p-status{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 28px;font-size:12px;font-weight:700;color:#14151A;background:#fff;position:relative;z-index:6;letter-spacing:.01em}
+.p-status .sr{font-size:10.5px;letter-spacing:.04em;color:#2B2E35}
+.p-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:24px;border-radius:16px;background:#0A0B0E;z-index:12}
+#screen{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;background:#F4F5F7;overflow:hidden}
+.phone.hot [data-hot]{outline:1.5px dashed rgba(240,82,45,.85);outline-offset:2px;border-radius:8px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(20,21,26,.92);color:#fff;font-size:12.5px;font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap;max-width:86%;text-overflow:ellipsis;overflow:hidden}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ----- 原型内部通用组件 ----- */
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;background:#F4F5F7}
+.pnav{height:48px;flex:0 0 48px;display:flex;align-items:center;padding:0 12px;gap:8px;background:#fff;border-bottom:1px solid #EEEEF1;position:relative;z-index:4}
+.pnav .bk{width:30px;height:30px;display:grid;place-items:center;font-size:21px;color:#14151A;border-radius:9px;line-height:1;flex-shrink:0}
+.pnav .bk:hover{background:#F3F4F6}
+.pnav .tt{font-size:15px;font-weight:700;color:#14151A;flex:1;text-align:center;padding-right:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav .tt.left{text-align:left;padding-right:0}
+.pbody{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 86px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pbody::-webkit-scrollbar{display:none}
+.scr.with-foot .pbody{padding-bottom:98px}
+.scr.with-tab .pbody{padding-bottom:150px}
+.scr.with-tab .pfoot{bottom:60px}
+.pcard{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.pcard.slim{padding:11px 14px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plabel{font-size:11.5px;color:#8A9099}
+.pval{font-size:13px;font-weight:600;color:#14151A}
+.pdiv{height:1px;background:#EFF0F3;margin:10px 0}
+.pbtn{height:44px;border-radius:22px;background:var(--brand);color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;transition:.15s;white-space:nowrap}
+.pbtn:active{transform:scale(.98)}
+.pbtn.ghost{background:#F1F2F5;color:#2B2E35}
+.pbtn.line{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.pbtn.sm{height:32px;font-size:12px;padding:0 13px;border-radius:16px}
+.pbtn.dis{background:#E5E6EA;color:#A5A9B2;pointer-events:none}
+.pbtn.block{width:100%}
+.pprice{color:var(--brand);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.pprice small{font-size:11px;font-weight:700;margin-right:1px}
+.porig{color:#A5AAB3;font-size:11px;text-decoration:line-through;margin-left:5px;font-weight:500}
+.pthumb{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:31px;flex-shrink:0;background:#EEF1F8;line-height:1}
+.pfoot{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid #EBECEF;padding:10px 14px 16px;display:flex;align-items:center;gap:10px;z-index:30;backdrop-filter:blur(8px)}
+.pfoot .pf-sum{flex:1;min-width:0}
+.pfoot .pf-sum .amt{font-size:17px;font-weight:800;color:var(--brand);line-height:1.25;font-variant-numeric:tabular-nums}
+.pfoot .pf-sum .tip{font-size:10.5px;color:#8A9099;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptab{position:absolute;left:0;right:0;bottom:0;height:60px;background:rgba(255,255,255,.97);border-top:1px solid #E9EAEE;display:grid;grid-template-columns:repeat(4,1fr);z-index:32;padding-bottom:5px;backdrop-filter:blur(8px)}
+.ptab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:#8A9099;font-weight:600;position:relative}
+.ptab button .ti{font-size:19px;line-height:1;filter:grayscale(1);opacity:.55}
+.ptab button.on{color:var(--brand)}
+.ptab button.on .ti{filter:none;opacity:1}
+.pbadge{position:absolute;top:7px;left:calc(50% + 7px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--brand);color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center;line-height:1;border:1.5px solid #fff}
+.hbadge{position:absolute;top:7px;right:16px;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--brand);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+
+/* ----- 原型：登录 ----- */
+.login-wrap{flex:1;display:flex;flex-direction:column;padding:26px 24px 30px;background:linear-gradient(170deg,#FFF4EE 0%,#F4F5F7 42%)}
+.login-logo{width:54px;height:54px;border-radius:17px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:900;box-shadow:0 12px 26px rgba(240,82,45,.32)}
+.login-wrap h2{font-size:23px;font-weight:900;margin-top:18px;letter-spacing:-.01em}
+.login-wrap .lg-sub{font-size:12.5px;color:#8A9099;margin-top:6px}
+.lg-field{margin-top:22px;background:#fff;border-radius:14px;padding:4px 14px;border:1px solid #ECECEF}
+.lg-field .lf{font-size:10.5px;color:#8A9099;font-weight:700;padding-top:9px;letter-spacing:.05em}
+.lg-field input{border:none;outline:none;width:100%;font-size:15px;font-weight:600;padding:3px 0 10px;background:transparent;font-family:inherit;color:#14151A}
+.lg-code{display:flex;align-items:center;gap:8px}
+.lg-code button{font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap;padding:4px 0}
+.lg-btn{margin-top:22px;height:48px;border-radius:24px;background:var(--brand);color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 12px 26px rgba(240,82,45,.28)}
+.lg-ghost{margin-top:12px;text-align:center;font-size:12.5px;color:#6E737D;font-weight:600;padding:8px}
+.lg-agree{margin-top:auto;text-align:center;font-size:10.5px;color:#A5A9B2;line-height:1.7;padding-top:18px}
+.lg-agree b{color:#6E737D;font-weight:600}
+
+/* ----- 原型：首页 ----- */
+.hhead{background:linear-gradient(135deg,#FF6A3D 0%,#F0522D 55%,#D93F1C 100%);margin:-12px -14px 12px;padding:14px 16px 16px;border-radius:0 0 20px 20px;color:#fff}
+.hhi{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hhi .t1{font-size:19px;font-weight:900;letter-spacing:.01em;line-height:1.2}
+.hhi .t2{font-size:11px;opacity:.82;margin-top:3px}
+.hcoupon{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:999px}
+.hsearch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 14px;font-size:12.5px;color:#9A9FA9;font-weight:500}
+.bn{height:110px;border-radius:16px;padding:16px 17px;color:#fff;position:relative;overflow:hidden;margin-bottom:6px;display:flex;flex-direction:column;justify-content:center}
+.bn.b1{background:linear-gradient(120deg,#1C2033 0%,#3B3F63 60%,#5B4FC7 100%)}
+.bn.b2{background:linear-gradient(120deg,#0F6B4A 0%,#1F9D6C 60%,#4CC38A 100%)}
+.bn .bt{font-size:16.5px;font-weight:900;letter-spacing:.01em;line-height:1.35}
+.bn .bs{font-size:11px;opacity:.78;margin-top:4px}
+.bn .bb{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:11px;font-weight:800;background:#fff;color:#14151A;padding:4px 10px;border-radius:999px;width:fit-content}
+.bn .bemo{position:absolute;right:12px;bottom:2px;font-size:62px;opacity:.9;transform:rotate(-8deg)}
+.bn-dots{display:flex;justify-content:center;gap:5px;margin:2px 0 12px}
+.bn-dots button{width:6px;height:6px;border-radius:3px;background:#D5D7DD;transition:.2s}
+.bn-dots button.on{width:16px;background:var(--brand)}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;text-align:center}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#4C505A;font-weight:600;padding:2px 0}
+.cat-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#F2F4F8}
+.cats button:nth-child(1) .cat-ic{background:#EAF1FF}
+.cats button:nth-child(2) .cat-ic{background:#FFF0E8}
+.cats button:nth-child(3) .cat-ic{background:#F7EEDF}
+.cats button:nth-child(4) .cat-ic{background:#EAF5EC}
+.cats button:nth-child(5) .cat-ic{background:#F0EEFA}
+.sec-t{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 9px}
+.sec-t b{font-size:14px;font-weight:800}
+.sec-t span{font-size:11px;color:#8A9099;font-weight:600}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pitem{background:#fff;border-radius:14px;overflow:hidden;text-align:left;display:block;padding:0}
+.pitem .img{height:104px;display:grid;place-items:center;font-size:44px;line-height:1}
+.pitem .inf{padding:8px 10px 11px}
+.pitem .nm{font-size:12.5px;font-weight:600;color:#14151A;line-height:1.45;height:36px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pitem .pr{display:flex;align-items:baseline;margin-top:5px;gap:2px}
+.pitem .pr b{color:var(--brand);font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pitem .pr b small{font-size:10.5px;font-weight:700;margin-right:1px}
+.pitem .pr s{color:#A5AAB3;font-size:10.5px;margin-left:3px}
+.pitem .pr em{font-style:normal;font-size:10px;color:#8A9099;margin-left:auto}
+
+/* ----- 原型：分类 / 搜索 ----- */
+.cat-lay{flex:1;min-height:0;display:flex;overflow:hidden}
+.cat-side{width:84px;flex:0 0 84px;background:#F1F2F5;overflow-y:auto;padding-bottom:70px}
+.cat-side button{display:block;width:100%;text-align:left;padding:15px 0 15px 14px;font-size:12.5px;color:#6E737D;font-weight:600;position:relative}
+.cat-side button.on{background:#fff;color:var(--brand);font-weight:800}
+.cat-side button.on:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 2px 2px 0;background:var(--brand)}
+.cat-main{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 76px;background:#fff}
+.cat-main .cm-t{font-size:13px;font-weight:800;margin:2px 0 10px}
+.cat-main .cat-p{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F2F3F5;width:100%;text-align:left}
+.cat-main .cat-p:last-child{border-bottom:none}
+.cat-main .cat-p .pthumb{width:54px;height:54px;font-size:26px;border-radius:11px}
+.cat-main .cat-p .nm{font-size:12.5px;font-weight:600;line-height:1.45}
+.cat-main .cat-p .pr{margin-top:3px;font-size:13px;font-weight:800;color:var(--brand)}
+.sr-bar{display:flex;align-items:center;gap:8px;background:#fff;padding:9px 12px;border-bottom:1px solid #EEEEF1}
+.sr-bar .box{flex:1;display:flex;align-items:center;gap:7px;background:#F3F4F6;border-radius:999px;padding:8px 12px}
+.sr-bar input{flex:1;border:none;outline:none;background:transparent;font-size:13px;font-family:inherit;color:#14151A;min-width:0}
+.sr-bar .cancel{font-size:12.5px;color:#6E737D;font-weight:600;white-space:nowrap}
+.sr-block{padding:4px 2px 10px}
+.sr-block .st{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#2B2E35;padding:8px 2px}
+.sr-block .st span{font-size:10.5px;color:#A5A9B2;font-weight:500}
+.chips-w{display:flex;flex-wrap:wrap;gap:8px}
+.qchip{font-size:12px;background:#fff;border:1px solid #E8E9ED;border-radius:999px;padding:5px 12px;color:#4C505A;font-weight:600}
+.qchip.hot{color:var(--brand);border-color:#FFD8CB;background:#FFF7F4}
+.sr-item{display:flex;gap:11px;align-items:center;background:#fff;border-radius:13px;padding:11px;margin-bottom:9px;width:100%;text-align:left}
+.sr-item .pthumb{width:58px;height:58px;font-size:28px}
+.sr-item .inf{flex:1;min-width:0}
+.sr-item .nm{font-size:13px;font-weight:700;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-item .meta{font-size:10.5px;color:#8A9099;margin-top:3px}
+.sr-item .pr{font-size:14px;font-weight:800;color:var(--brand);margin-top:2px}
+.sr-empty{text-align:center;padding:44px 10px;color:#8A9099}
+.sr-empty .em{font-size:44px;margin-bottom:10px}
+.sr-empty b{display:block;font-size:14px;color:#2B2E35;margin-bottom:5px}
+.sr-empty p{font-size:12px;line-height:1.7}
+
+/* ----- 原型：详情 ----- */
+.dhero{height:196px;border-radius:16px;display:grid;place-items:center;font-size:92px;margin-bottom:12px;position:relative;line-height:1}
+.dhero .htag{position:absolute;left:12px;top:12px;background:rgba(20,21,26,.75);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.dprice{display:flex;align-items:baseline;gap:4px}
+.dprice b{font-size:27px;font-weight:900;color:var(--brand);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dprice b small{font-size:14px;font-weight:800;margin-right:1px}
+.dprice s{font-size:12px;color:#A5AAB3;margin-left:4px}
+.dprice .save{margin-left:auto;font-size:10.5px;font-weight:800;background:var(--brand-soft);color:var(--brand-ink);padding:3px 8px;border-radius:6px}
+.dtitle{font-size:15.5px;font-weight:800;line-height:1.45;margin-top:9px}
+.dsub{font-size:11.5px;color:#8A9099;margin-top:6px;line-height:1.6}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dtag{font-size:10.5px;color:#6E737D;background:#F3F4F6;padding:2px 7px;border-radius:5px;font-weight:600}
+.drow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:12.5px}
+.drow .k{color:#8A9099;font-size:11.5px;width:38px;flex-shrink:0}
+.drow .v{color:#14151A;font-weight:600;flex:1}
+.drow .ar{color:#B7BAC2;font-size:14px}
+.drow .cp{font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);padding:2px 7px;border-radius:6px}
+.cmt{border-top:1px solid #F0F1F3;padding:11px 0 3px}
+.cmt:first-of-type{border-top:none;padding-top:2px}
+.cmt .ch{display:flex;align-items:center;justify-content:space-between;font-size:11.5px}
+.cmt .ch b{font-weight:700;color:#2B2E35}
+.cmt .ch span{color:#8A9099;font-size:10.5px}
+.cmt .cs{font-size:10.5px;color:#F0A21C;letter-spacing:1px;margin:2px 0}
+.cmt p{font-size:12px;color:#4C505A;line-height:1.65}
+.dfoot{display:flex;align-items:center;gap:8px;padding:10px 12px 16px;background:#fff;border-top:1px solid #EBECEF}
+.dfoot .icbtn{width:42px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:17px;color:#6E737D;line-height:1.1;position:relative}
+.dfoot .icbtn em{font-style:normal;font-size:9.5px;font-weight:600}
+.dfoot .icbtn.on{color:var(--brand)}
+.dfoot .pbtn{flex:1;padding:0 8px;font-size:13px}
+
+/* ----- 原型：规格弹层 ----- */
+.sheet-mask{position:absolute;inset:0;background:rgba(15,16,20,.5);z-index:50;display:flex;align-items:flex-end}
+.sheet{width:100%;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px 22px;max-height:86%;overflow-y:auto}
+.sh-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.sh-head .pthumb{width:70px;height:70px;font-size:34px}
+.sh-head .nm{font-size:13.5px;font-weight:700;line-height:1.45}
+.sh-head .pr{margin-top:4px;font-size:17px;font-weight:800;color:var(--brand)}
+.sh-head .close{margin-left:auto;width:26px;height:26px;border-radius:50%;background:#F1F2F5;display:grid;place-items:center;color:#6E737D;font-size:14px;flex-shrink:0}
+.sh-label{font-size:12px;font-weight:700;color:#2B2E35;margin:12px 0 8px}
+.sh-opts{display:flex;flex-wrap:wrap;gap:8px}
+.sh-opt{font-size:12px;font-weight:600;padding:7px 13px;border-radius:9px;background:#F4F5F7;color:#4C505A;border:1px solid transparent}
+.sh-opt.on{background:var(--brand-soft);color:var(--brand-ink);border-color:var(--brand);font-weight:800}
+.sh-qty{display:flex;align-items:center;gap:14px;margin-top:14px}
+.step{display:inline-flex;align-items:center;border:1px solid #E4E6EA;border-radius:9px;overflow:hidden}
+.step button{width:30px;height:30px;font-size:16px;color:#4C505A;background:#FAFAFB;display:grid;place-items:center;line-height:1}
+.step span{min-width:36px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.sh-btn{margin-top:16px;width:100%;height:46px;border-radius:23px;background:var(--brand);color:#fff;font-size:14.5px;font-weight:800}
+
+/* ----- 原型：购物车 ----- */
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid #C9CCD3;display:grid;place-items:center;flex-shrink:0;font-size:11px;color:transparent;background:#fff}
+.ck.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:900}
+.cart-item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+.cart-item .inf{flex:1;min-width:0}
+.cart-item .nm{font-size:12.5px;font-weight:700;line-height:1.45}
+.cart-item .sp{font-size:10.5px;color:#8A9099;margin-top:3px;background:#F3F4F6;display:inline-block;padding:1px 6px;border-radius:5px}
+.cart-item .cr{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.cart-item .rm{font-size:10.5px;color:#A5A9B2;padding:2px 4px}
+.cart-empty{text-align:center;padding:52px 10px;color:#8A9099}
+.cart-empty .em{font-size:46px;margin-bottom:10px}
+.cart-empty b{display:block;font-size:14px;color:#2B2E35;margin-bottom:4px}
+.cart-empty p{font-size:12px;margin-bottom:16px}
+
+/* ----- 原型：结算 / 支付 / 成功 ----- */
+.ck-addr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left}
+.ck-addr .pin{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand);font-size:14px;flex-shrink:0}
+.ck-addr .a1{font-size:13.5px;font-weight:800}
+.ck-addr .a2{font-size:11.5px;color:#6E737D;margin-top:2px;line-height:1.55}
+.ck-addr .a3{font-size:11.5px;color:#8A9099;margin-top:2px}
+.ck-item{display:flex;gap:10px;align-items:center;padding:7px 0}
+.ck-item .pthumb{width:46px;height:46px;font-size:23px;border-radius:10px}
+.ck-item .nm{font-size:12px;font-weight:600;line-height:1.45;color:#2B2E35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-item .qt{font-size:10.5px;color:#8A9099;margin-top:2px}
+.ck-item .pr{margin-left:auto;font-size:12.5px;font-weight:700;flex-shrink:0}
+.cp-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:3px 0;font-size:12.5px}
+.cp-row .cp{font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:6px;margin-left:auto}
+.cp-row .cp.off{background:#F1F2F5;color:#8A9099}
+.cp-opt{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #ECEDF0;border-radius:10px;margin-top:7px;font-size:12px;width:100%;text-align:left}
+.cp-opt.on{border-color:var(--brand);background:#FFF7F4}
+.cp-opt .rd{width:16px;height:16px;border-radius:50%;border:1.5px solid #C9CCD3;flex-shrink:0;display:grid;place-items:center}
+.cp-opt.on .rd{border-color:var(--brand)}
+.cp-opt.on .rd:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.cp-opt b{font-weight:700}
+.cp-opt span{margin-left:auto;color:var(--brand);font-weight:800}
+.pay-top{text-align:center;padding:22px 0 16px}
+.pay-top .pt-l{font-size:11.5px;color:#8A9099;letter-spacing:.04em}
+.pay-top .pt-amt{font-size:38px;font-weight:900;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.pay-top .pt-amt small{font-size:20px;font-weight:800;margin-right:2px}
+.pm-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #F1F2F4;width:100%;text-align:left;font-size:13px;font-weight:600}
+.pm-row:last-child{border-bottom:none}
+.pm-row .pmi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;color:#fff}
+.pm-row .rd{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #C9CCD3;display:grid;place-items:center;flex-shrink:0}
+.pm-row.on .rd{border-color:var(--brand)}
+.pm-row.on .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.suc-wrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:52px 26px 30px;text-align:center}
+.suc-ic{width:74px;height:74px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:34px;font-weight:900;margin-bottom:16px}
+.suc-wrap h2{font-size:21px;font-weight:900}
+.suc-wrap .sa{font-size:24px;font-weight:900;margin-top:6px;font-variant-numeric:tabular-nums}
+.suc-wrap .so{font-size:11.5px;color:#8A9099;margin-top:8px;line-height:1.6}
+.suc-btns{display:flex;gap:10px;margin-top:24px;width:100%}
+.suc-btns .pbtn{flex:1;padding:0 8px}
+
+/* ----- 原型：订单 / 评价 ----- */
+.otabs{display:flex;gap:4px;background:#fff;padding:8px 8px 0;border-bottom:1px solid #EEEEF1;overflow-x:auto;scrollbar-width:none}
+.otabs::-webkit-scrollbar{display:none}
+.otabs button{flex:1;white-space:nowrap;font-size:12px;font-weight:600;color:#6E737D;padding:6px 4px 10px;position:relative}
+.otabs button.on{color:var(--brand);font-weight:800}
+.otabs button.on:after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:20px;height:3px;border-radius:2px;background:var(--brand)}
+.ord{background:#fff;border-radius:14px;padding:13px 13px 12px;margin-bottom:10px}
+.ord-h{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;margin-bottom:8px}
+.ord-h b{font-weight:700;color:#2B2E35}
+.ord-h span{font-weight:800;color:var(--brand)}
+.ord-h span.done{color:var(--green)}
+.ord-h span.wait{color:#A96A12}
+.ord-g{display:flex;gap:8px;align-items:center}
+.ord-g .pthumb{width:48px;height:48px;font-size:24px;border-radius:10px}
+.ord-g .on{font-size:12px;font-weight:600;line-height:1.45;flex:1;min-width:0}
+.ord-g .on i{display:block;font-style:normal;font-size:10.5px;color:#8A9099;font-weight:500;margin-top:2px}
+.ord-g .op{font-size:12px;font-weight:700;flex-shrink:0}
+.ord-f{display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid #F2F3F5}
+.ord-f .ot{font-size:11px;color:#8A9099}
+.ord-f .ot b{color:#14151A;font-size:13px;font-weight:800;margin-left:3px}
+.ord-btns{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}
+.od-hero{background:linear-gradient(135deg,#1C2033,#3B3F63);margin:-12px -14px 12px;padding:18px 18px 20px;color:#fff;border-radius:0 0 18px 18px}
+.od-hero .oh1{font-size:19px;font-weight:900}
+.od-hero .oh2{font-size:11.5px;opacity:.75;margin-top:4px;line-height:1.6}
+.tl-item{display:flex;gap:11px;position:relative;padding-bottom:15px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item .rail{width:14px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-item .nd{width:10px;height:10px;border-radius:50%;background:#D9DCE2;margin-top:4px;z-index:1}
+.tl-item .ln{flex:1;width:2px;background:#EAEBEF;margin-top:2px}
+.tl-item:last-child .ln{display:none}
+.tl-item.done .nd{background:var(--brand)}
+.tl-item.done .ln{background:#FFC7B4}
+.tl-item .tx b{display:block;font-size:12.5px;font-weight:700;color:#14151A}
+.tl-item .tx span{font-size:10.5px;color:#8A9099}
+.tl-item:not(.done) .tx b{color:#A5A9B2;font-weight:600}
+.rv-prod{display:flex;gap:11px;align-items:center}
+.rv-prod .pthumb{width:54px;height:54px;font-size:27px}
+.rv-prod .nm{font-size:13px;font-weight:700;line-height:1.45}
+.rv-prod .sp{font-size:11px;color:#8A9099;margin-top:3px}
+.stars{display:flex;gap:6px;justify-content:center;padding:8px 0 4px}
+.stars button{font-size:30px;line-height:1;color:#E2E4E9;transition:.1s}
+.stars button.on{color:#F5A623}
+.rv-hint{text-align:center;font-size:11.5px;color:#8A9099;margin-top:2px}
+.rv-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.rv-text{width:100%;border:1px solid #ECEDF0;border-radius:12px;padding:11px 12px;font-size:12.5px;font-family:inherit;line-height:1.65;resize:none;height:92px;outline:none;color:#14151A;background:#fff;margin-top:10px}
+.rv-text:focus{border-color:var(--brand)}
+
+/* ----- 原型：我的 / 收藏 / 券 / 地址 ----- */
+.me-head{background:linear-gradient(135deg,#FF6A3D,#F0522D 60%,#D93F1C);margin:-12px -14px 12px;padding:18px 18px 26px;color:#fff;display:flex;align-items:center;gap:12px;border-radius:0 0 22px 22px}
+.me-av{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.24);border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;font-size:20px;font-weight:900;flex-shrink:0}
+.me-nm{font-size:17px;font-weight:800;line-height:1.25}
+.me-sub{font-size:11px;opacity:.82;margin-top:3px}
+.me-stats{background:#fff;border-radius:16px;padding:14px 6px;display:grid;grid-template-columns:repeat(4,1fr);margin-top:-16px;position:relative;z-index:2;box-shadow:0 6px 18px rgba(20,21,26,.05)}
+.me-stats button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#4C505A;font-weight:600;position:relative}
+.me-stats .si{font-size:20px;line-height:1.1}
+.me-stats .cnt{position:absolute;top:-4px;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--brand);color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.me-list{background:#fff;border-radius:14px;overflow:hidden;margin-top:12px}
+.me-row{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid #F2F3F5;width:100%;text-align:left;font-size:13px;font-weight:600;color:#2B2E35}
+.me-row:last-child{border-bottom:none}
+.me-row .mi{width:28px;height:28px;border-radius:9px;background:#F4F5F7;display:grid;place-items:center;font-size:14px}
+.me-row .ar{margin-left:auto;color:#B7BAC2;font-size:14px}
+.me-row .rt{margin-left:auto;font-size:11px;color:#A5A9B2}
+.fav-item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:11px;margin-bottom:10px}
+.fav-item .inf{flex:1;min-width:0}
+.fav-item .nm{font-size:12.5px;font-weight:700;line-height:1.45}
+.fav-item .pr{margin-top:4px;font-size:13.5px;font-weight:800;color:var(--brand)}
+.cpn{display:flex;background:#fff;border-radius:14px;margin-bottom:11px;overflow:hidden;position:relative}
+.cpn .cl{width:88px;flex:0 0 88px;background:linear-gradient(150deg,#FF6A3D,#E8431C);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px}
+.cpn .cl b{font-size:26px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cpn .cl b small{font-size:12px;font-weight:800}
+.cpn .cl span{font-size:10px;opacity:.85;margin-top:3px}
+.cpn .cr{flex:1;padding:12px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.cpn .cr b{font-size:13px;font-weight:800}
+.cpn .cr span{font-size:10.5px;color:#8A9099;margin-top:3px;line-height:1.5}
+.cpn .cr .pbtn{margin-top:7px;align-self:flex-start;height:28px;font-size:11px;padding:0 11px}
+.addr-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:13px;margin-bottom:10px;width:100%;text-align:left}
+.addr-item .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid #C9CCD3;margin-top:2px;display:grid;place-items:center;flex-shrink:0}
+.addr-item.on .rd{border-color:var(--brand)}
+.addr-item.on .rd:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.addr-item .nm{font-size:13.5px;font-weight:800}
+.addr-item .nm span{font-size:11.5px;font-weight:600;color:#6E737D;margin-left:8px}
+.addr-item .dt{font-size:12px;color:#4C505A;line-height:1.6;margin-top:3px}
+.addr-item .df{margin-top:5px}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:11px;font-weight:700;color:#6E737D;margin-bottom:5px}
+.fld input{width:100%;border:1px solid #E5E6EA;border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;background:#fff;color:#14151A}
+.fld input:focus{border-color:var(--brand)}
+
+/* ============================================================
+   05 PRD 文档
+   ============================================================ */
+.doc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(20,21,26,.05)}
+.doc-head{background:linear-gradient(135deg,#1C2033,#2C3150);color:#fff;padding:26px 30px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.doc-head .dh-t{font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.5);margin-bottom:8px}
+.doc-head h3{font-size:clamp(19px,2.4vw,26px);font-weight:900;line-height:1.3}
+.doc-meta{display:flex;flex-wrap:wrap;gap:8px}
+.doc-meta span{font-size:11.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 11px;border-radius:999px;color:rgba(255,255,255,.86)}
+.doc-body{padding:8px 30px 30px}
+.doc-sec{padding:22px 0;border-bottom:1px solid var(--line2)}
+.doc-sec:last-child{border-bottom:none}
+.doc-sec h4{font-size:16px;font-weight:900;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.doc-sec h4 span{font-size:11px;color:var(--brand);font-weight:900;letter-spacing:.08em}
+.doc-sec p{font-size:13.5px;color:var(--ink2);line-height:1.85}
+.doc-sec p+p{margin-top:6px}
+.doc-ul{margin-top:8px;display:grid;gap:6px}
+.doc-ul li{font-size:13.3px;color:var(--ink2);line-height:1.75;display:flex;gap:8px;align-items:flex-start}
+.doc-ul li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);margin-top:9px;flex-shrink:0}
+.doc-ul li b{color:var(--ink);font-weight:700}
+.flow-chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:8px}
+.fc{font-size:12px;font-weight:700;background:#F8F5EF;border:1px solid var(--line);padding:5px 11px;border-radius:8px;color:var(--ink)}
+.fc.acc{background:var(--brand-soft);border-color:#FFD3C4;color:var(--brand-ink)}
+.fc-ar{color:#C0B9AB;font-size:12px}
+table.prd{width:100%;border-collapse:collapse;min-width:900px;font-size:12.8px}
+table.prd th,table.prd td{padding:11px 12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;line-height:1.68}
+table.prd thead th{background:#FAF7F1;font-weight:800;font-size:11.5px;color:var(--ink2);letter-spacing:.03em;white-space:nowrap}
+table.prd tbody tr:last-child td{border-bottom:none}
+table.prd td.id{font-weight:800;white-space:nowrap;color:var(--brand-ink);font-size:11.5px}
+table.prd td.mod{white-space:nowrap;font-weight:700}
+table.prd td.story{min-width:250px}
+table.prd td.story i{display:block;font-style:normal;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.65}
+table.prd td.ac{min-width:260px;color:var(--ink2)}
+table.prd td.pr{white-space:nowrap;text-align:center}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.doc-box{background:#FAF7F1;border-radius:12px;padding:14px 16px}
+.doc-box h5{font-size:12.5px;font-weight:800;margin-bottom:6px;color:var(--ink)}
+.doc-box p,.doc-box li{font-size:12.5px;color:var(--ink2);line-height:1.75}
+.doc-box ul{display:grid;gap:4px}
+.doc-box li{display:flex;gap:7px}
+.doc-box li:before{content:"·";color:var(--brand);font-weight:900}
+
+/* ============================================================
+   06 问卷数据
+   ============================================================ */
+.sv-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi b span{font-size:.5em;color:var(--brand);margin-left:2px;font-weight:800}
+.kpi i{display:block;font-style:normal;font-size:12px;color:var(--ink3);margin-top:6px}
+.kpi.hl{background:var(--dark);color:#fff;border-color:var(--dark)}
+.kpi.hl b{color:#FF8A63}
+.kpi.hl b span{color:#FF8A63}
+.kpi.hl i{color:rgba(255,255,255,.55)}
+.sv-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:16px}
+.sv-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.sv-card h4{font-size:15.5px;font-weight:800;margin-bottom:4px}
+.sv-card .sv-sub{font-size:12px;color:var(--ink3);margin-bottom:16px}
+.donut-flex{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.donut-wrap{position:relative;width:176px;height:176px;flex-shrink:0}
+.donut-wrap svg{width:100%;height:100%;display:block}
+.donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut-c b{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.donut-c b small{font-size:18px;font-weight:800}
+.donut-c span{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.45}
+.donut-leg{flex:1;min-width:170px;display:grid;gap:7px}
+.dleg{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2)}
+.dleg .dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.dleg b{margin-left:auto;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.dleg .pct{width:38px;text-align:right}
+.stack-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:16px;background:#F1EEE7}
+.stack-bar i{display:block;height:100%}
+.sv-quote{margin-top:14px;font-size:12.5px;color:var(--ink2);line-height:1.75;background:#FAF7F1;border-radius:12px;padding:11px 14px}
+.sv-quote b{color:var(--ink)}
+.dim{margin-bottom:17px}
+.dim:last-child{margin-bottom:0}
+.dim-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.dim-h b{font-size:13.5px;font-weight:700}
+.dim-h span{font-size:13px;font-weight:900;color:var(--brand);font-variant-numeric:tabular-nums}
+.dim-h span small{font-size:10.5px;color:var(--ink3);font-weight:600;margin-left:4px}
+.dim-bar{height:9px;border-radius:999px;background:#F1EEE7;overflow:hidden}
+.dim-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F0522D,#FF9272)}
+.dim p{font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.6}
+.sv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.hbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hbar:last-child{margin-bottom:0}
+.hbar .lb{width:88px;flex-shrink:0;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.hbar .tr{flex:1;height:22px;border-radius:7px;background:#F5F2EC;overflow:hidden}
+.hbar .tr i{display:block;height:100%;border-radius:7px;background:#FFD3C4}
+.hbar.top1 .tr i{background:var(--brand)}
+.hbar .vl{width:36px;text-align:right;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;flex-shrink:0}
+.sample-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:12.5px}
+.sample-row:last-child{border-bottom:none}
+.sample-row .sk{width:70px;color:var(--ink3);font-weight:700;font-size:11.5px}
+.sample-row .sv{flex:1;font-weight:600;color:var(--ink2)}
+.sample-row b{font-weight:800;font-variant-numeric:tabular-nums}
+.sample-bar{flex:1;height:6px;border-radius:3px;background:#F1EEE7;overflow:hidden}
+.sample-bar i{display:block;height:100%;background:#B9B1A0;border-radius:3px}
+.q-items{display:grid;gap:8px}
+.q-item{background:#FAF7F1;border-radius:11px;padding:10px 13px;font-size:12.3px;color:var(--ink2);line-height:1.65;display:flex;gap:8px}
+.q-item b{color:var(--brand);font-weight:900;flex-shrink:0}
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.verdict{background:var(--dark);color:#fff;border-radius:18px;padding:20px 22px}
+.verdict .vk{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#FF8A63;margin-bottom:8px}
+.verdict h5{font-size:15px;font-weight:800;margin-bottom:6px}
+.verdict p{font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.66)}
+.sv-note{margin-top:14px;font-size:11.5px;color:var(--ink3);line-height:1.7}
+
+/* ============================================================
+   07 复盘 & footer
+   ============================================================ */
+.retro{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.rcard .rk{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--brand);margin-bottom:8px}
+.rcard:nth-child(2) .rk{color:var(--violet)}
+.rcard:nth-child(3) .rk{color:var(--green)}
+.rcard h4{font-size:16px;font-weight:800;margin-bottom:10px}
+.rcard li{font-size:13px;color:var(--ink2);line-height:1.75;padding:6px 0;display:flex;gap:8px;border-top:1px dashed var(--line2)}
+.rcard li:before{content:"—";color:#C9C3B7;flex-shrink:0}
+.check-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.chk{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.chk .ci{width:24px;height:24px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0}
+.chk b{font-size:13px;font-weight:700;line-height:1.4}
+.chk span{display:block;font-size:11px;color:var(--ink3);font-weight:500}
+.footer{background:var(--dark);color:rgba(255,255,255,.55);padding:26px 0;font-size:12.5px}
+.footer .fin{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.footer b{color:#fff;font-weight:700}
+.footer a{color:#FF8A63;font-weight:600}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:1040px){
+  .proto-layout{grid-template-columns:1fr;gap:32px}
+  .phone-stage{order:-1}
+  .proto-left{max-width:720px}
+  .psteps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ov-intro{grid-template-columns:1fr;gap:22px}
+  .deliver-grid{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(3,1fr);row-gap:22px}
+  .persona-grid,.scene-grid,.feat-grid{grid-template-columns:repeat(2,1fr)}
+  .ia{grid-template-columns:repeat(3,1fr)}
+  .target-band{grid-template-columns:repeat(2,1fr)}
+  .map-item{grid-template-columns:1fr;gap:6px}
+  .map-item .arr{display:none}
+  .sv-grid,.sv-grid2{grid-template-columns:1fr}
+  .sv-kpis{grid-template-columns:repeat(2,1fr)}
+  .verdicts{grid-template-columns:1fr}
+  .retro{grid-template-columns:1fr}
+  .check-list{grid-template-columns:repeat(2,1fr)}
+  .hero-metrics{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  .doc-body{padding:4px 20px 22px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .topnav .in{padding:0 16px;gap:10px}
+  .tn-brand span.b-txt{display:none}
+  .hero .wrap{padding-top:48px;padding-bottom:40px}
+  .sec{padding:58px 0}
+  .sec-head{gap:12px;margin-bottom:26px}
+  .deliver-grid,.timeline,.persona-grid,.scene-grid,.feat-grid,.ov-goals,.ia,.two-col{grid-template-columns:1fr}
+  .timeline{gap:18px}
+  .target-band{grid-template-columns:1fr 1fr}
+  .psteps{grid-template-columns:1fr}
+  .phone{height:700px;border-width:7px;border-radius:38px}
+  .phone-stage:before{inset:-16px -6px}
+  .doc-head{padding:20px 18px}
+  .doc-body{padding:0 16px 18px}
+  .sv-card{padding:18px 16px}
+  .kpi{padding:14px 15px}
+  .check-list{grid-template-columns:1fr}
+  .hero-metrics{grid-template-columns:repeat(2,1fr)}
+  .map-item{padding:14px}
+  .takeaway{padding:18px}
+  .app-hint{display:none}
+}
+</style>
+</head><body>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="topnav">
+  <div class="in">
+    <a class="tn-brand" href="#top"><span class="tn-mark">优</span><span class="b-txt">优选生活 · 项目作品集</span></a>
+    <nav class="tn-links">
+      <a href="#overview">概览</a>
+      <a href="#compete">竞品分析</a>
+      <a href="#users">用户角色</a>
+      <a href="#features">功能架构</a>
+      <a href="#prototype">可交互原型</a>
+      <a href="#prd">PRD</a>
+      <a href="#survey">问卷数据</a>
+      <a href="https://yue1563.github.io/internship-projects/">实习作品集</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-pills">
+      <span class="pill"><b>产品设计作品集</b> · 电商平台项目</span>
+      <span class="pill">2025.04 – 2025.06</span>
+      <span class="pill">个人独立完成</span>
+    </div>
+    <h1>
+      <span class="thin">E-COMMERCE APP · UX CASE STUDY</span>
+      优选生活<br>综合电商平台<em>交互原型</em>
+    </h1>
+    <p class="hero-lead">从竞品分析、用户研究、PRD 撰写到 Figma 可交互建模，独立完成一个综合电商 App 的完整产品设计；并用 200 份有效问卷验证：<b style="color:#fff">95% 的用户认为它对生活有用、提高了生活质量</b>。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#prototype">▶ 直接体验可交互原型</a>
+      <a class="btn ghost" href="#prd">查看 PRD 文档</a>
+      <a class="btn ghost" href="#survey">看问卷数据</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hm"><b>1<span>份</span></b><i>竞品分析报告</i></div>
+      <div class="hm"><b>12<span>项</span></b><i>关键功能</i></div>
+      <div class="hm"><b>16<span>张</span></b><i>交互页面</i></div>
+      <div class="hm"><b>200<span>份</span></b><i>有效问卷样本</i></div>
+      <div class="hm"><b>4<span>维</span></b><i>数据分析维度</i></div>
+      <div class="hm"><b>95<span>%</span></b><i>认为对生活有用</i></div>
+    </div>
+    <p class="hero-note">项目说明：这是一个独立完成的产品设计实践项目（非已上线商业产品）。原型使用 Figma 完成可交互建模，本页面内提供了可点击的网页复刻版，方便直接在线演示；原型中的商品、订单与问卷数据均为演示数据。</p>
+  </div>
+</section>
+
+<!-- ================= 00 项目概览 ================= -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">00</div>
+      <div>
+        <div class="eyebrow">OVERVIEW</div>
+        <h2>项目概览：一次完整的 0 → 1 产品设计练习</h2>
+        <p class="sec-sub">围绕一个综合电商 App，我独立走完了「竞品拆解 → 用户与场景 → 功能与 PRD → 可交互原型 → 问卷验证」的全流程，最终交付一套可演示、可验证的交互原型。</p>
+      </div>
+    </div>
+
+    <div class="ov-intro">
+      <div>
+        <p><b>为什么做这个项目：</b>我想完整演练一遍产品经理从「发现问题」到「验证方案」的工作方式，而不是只画几张页面。于是选中最熟悉也最典型的电商场景，从 0 到 1 做一个综合电商平台 App 的交互原型。</p>
+        <p><b>我做了什么：</b>先拆解 4 款主流电商 App 的功能与定位，明确目标用户并编写 3 个人物角色与 3 个功能场景；再输出 12 项关键功能与一份 PRD；随后用 Figma 完成 16 张页面、覆盖完整购物主链路的可交互原型；最后通过 200 份问卷验证设计假设，并从 4 个维度分析结果。</p>
+      </div>
+      <div class="ov-facts">
+        <div class="fact"><i>项目时间</i><b>2025.04 – 2025.06</b></div>
+        <div class="fact"><i>项目类型</i><b>产品设计实践（个人）</b></div>
+        <div class="fact"><i>我的角色</i><b>竞品分析 / 需求 / 交互 / 调研</b></div>
+        <div class="fact"><i>使用工具</i><b>Figma · 问卷 · 思维导图</b></div>
+      </div>
+    </div>
+
+    <div class="deliver-grid">
+      <div class="dcard">
+        <div class="dn">DELIVERABLE 01</div>
+        <h4>竞品分析报告</h4>
+        <p>拆解淘宝、京东、拼多多、得物 4 款竞品，对比定位、核心用户、功能矩阵与优劣势，输出可借鉴点。</p>
+      </div>
+      <div class="dcard">
+        <div class="dn">DELIVERABLE 02</div>
+        <h4>PRD 需求文档</h4>
+        <p>12 项关键功能的用户故事、需求描述、优先级与验收标准，含主流程、异常流程与数据埋点。</p>
+      </div>
+      <div class="dcard">
+        <div class="dn">DELIVERABLE 03</div>
+        <h4>Figma 可交互原型</h4>
+        <p>16 张交互页面，覆盖登录、搜索、详情、购物车、结算、支付、订单、评价的完整主链路。</p>
+      </div>
+      <div class="dcard">
+        <div class="dn">DELIVERABLE 04</div>
+        <h4>问卷分析报告</h4>
+        <p>200 份有效样本、4 个维度分析，验证原型的易用性与使用价值：95% 认为对生活有用。</p>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="block-title" style="margin-top:0">项目过程：5 个阶段，每一步都有产出</div>
+    <div class="timeline">
+      <div class="ph"><time>2025.04 上旬</time><h5>竞品分析</h5><p>体验 4 款主流电商 App，对比定位、用户与功能矩阵，输出 1 份竞品分析报告。</p></div>
+      <div class="ph"><time>2025.04 下旬</time><h5>目标用户与角色</h5><p>明确目标用户，编写 3 个用户角色（Persona）与 3 个核心功能场景。</p></div>
+      <div class="ph"><time>2025.05 上旬</time><h5>功能定义与 PRD</h5><p>确定 12 项关键功能与优先级，完成 PRD 需求文档 V1.0。</p></div>
+      <div class="ph"><time>2025.05 下旬</time><h5>可交互原型</h5><p>使用 Figma 完成 16 张交互页面与主链路的可交互建模。</p></div>
+      <div class="ph"><time>2025.06</time><h5>问卷调研与验证</h5><p>回收 200 份有效问卷，从 4 个维度分析，验证设计假设。</p></div>
+    </div>
+
+    <div class="ov-goals">
+      <div class="goal"><div class="gi">①</div><div><b>跑通主链路</b><p>覆盖「搜索 → 详情 → 加购 → 下单 → 支付 → 订单 → 评价」的完整闭环。</p></div></div>
+      <div class="goal"><div class="gi">②</div><div><b>聚焦核心功能</b><p>只做 12 项关键功能，砍掉直播、社区、会员等超出原型范围的功能。</p></div></div>
+      <div class="goal"><div class="gi">③</div><div><b>用数据验证</b><p>用 200 份有效问卷检验功能满足度、操作易用性与使用价值。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 竞品分析 ================= -->
+<section class="sec alt" id="compete">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div>
+        <div class="eyebrow">COMPETITIVE ANALYSIS</div>
+        <h2>竞品分析：先看清别人怎么做，再决定我们做什么</h2>
+        <p class="sec-sub">选取 4 款用户量大、模式有代表性的电商 App 逐一体验，整理成 1 份竞品分析报告：从定位、用户、功能覆盖到优劣势横向对比，再把「可借鉴点」逐条翻译成自己的设计决策。</p>
+      </div>
+    </div>
+
+    <div class="block-title" style="margin-top:0">① 竞品概览：4 款竞品，4 种打法</div>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr><th>对比维度</th><th>淘宝</th><th>京东</th><th>拼多多</th><th>得物</th></tr></thead>
+        <tbody>
+          <tr><th>产品定位</th><td>综合货架电商，品类最全</td><td>自营 + 物流时效驱动的品质电商</td><td>低价 + 拼团的性价比电商</td><td>潮流内容社区 + 电商</td></tr>
+          <tr><th>核心用户</th><td>全年龄段，追求商品丰富度</td><td>看重正品与配送速度的用户</td><td>价格敏感、追求实惠的用户</td><td>年轻潮流消费人群</td></tr>
+          <tr><th>首页结构</th><td>搜索 + 金刚区 + 信息流推荐</td><td>搜索 + 频道入口 + 商品推荐</td><td>搜索 + 补贴频道 + 信息流</td><td>内容社区 + 商品瀑布流</td></tr>
+          <tr><th>主要优势</th><td>商品丰富、搜索强、生态完整</td><td>正品心智、物流快、售后好</td><td>低价心智强、下单链路短</td><td>内容种草强、年轻用户黏性高</td></tr>
+          <tr><th>主要不足</th><td>信息密度高，选择成本高</td><td>整体价格偏高，内容化偏弱</td><td>品质与体验参差，信任成本高</td><td>品类垂直，不适合日常全品类采购</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block-title">② 功能覆盖矩阵：10 项能力，谁有谁没有</div>
+    <div class="legend">
+      <span><i class="md full">●</i> 核心能力</span>
+      <span><i class="md half">◐</i> 具备但不主打</span>
+      <span><i class="md none">○</i> 弱或没有</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="cmp matrix">
+        <thead><tr><th>功能模块</th><th style="text-align:center">淘宝</th><th style="text-align:center">京东</th><th style="text-align:center">拼多多</th><th style="text-align:center">得物</th></tr></thead>
+        <tbody>
+          <tr><th>关键词搜索</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td></tr>
+          <tr><th>分类浏览</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md half">◐</i></td></tr>
+          <tr><th>个性化推荐</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td></tr>
+          <tr><th>购物车</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td></tr>
+          <tr><th>优惠券</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md half">◐</i></td></tr>
+          <tr><th>订单状态跟踪</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td></tr>
+          <tr><th>评价晒单</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md half">◐</i></td><td class="center"><i class="md full">●</i></td></tr>
+          <tr><th>内容种草</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md half">◐</i></td><td class="center"><i class="md none">○</i></td><td class="center"><i class="md full">●</i></td></tr>
+          <tr><th>会员体系</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md half">◐</i></td><td class="center"><i class="md half">◐</i></td></tr>
+          <tr><th>直播带货</th><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md full">●</i></td><td class="center"><i class="md half">◐</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block-title">③ 从竞品到决策：每一条借鉴都对应到一个功能</div>
+    <div class="map-list">
+      <div class="map-item">
+        <div class="src">来自 淘宝</div>
+        <div class="ins"><b>搜索 + 分类双入口</b>是货架电商的基础，要让用户「想找就能找到」。</div>
+        <div class="arr">→</div>
+        <div class="dec">首页保留搜索框与类目入口<span class="mini-tag tag-brand">F02 首页推荐</span><span class="mini-tag tag-brand">F03 类目浏览</span><span class="mini-tag tag-brand">F04 关键词搜索</span></div>
+      </div>
+      <div class="map-item">
+        <div class="src">来自 京东</div>
+        <div class="ins"><b>订单状态要透明</b>：用时间线直接告诉用户「订单走到哪一步了」。</div>
+        <div class="arr">→</div>
+        <div class="dec">订单详情用 5 段状态时间线呈现进度，支持按状态筛选<span class="mini-tag tag-brand">F11 订单列表与状态跟踪</span></div>
+      </div>
+      <div class="map-item">
+        <div class="src">来自 拼多多</div>
+        <div class="ins"><b>优惠券是转化的抓手</b>，结算时要让优惠一眼可见、自动抵扣。</div>
+        <div class="arr">→</div>
+        <div class="dec">设置优惠券中心，结算页自动匹配最优可用券<span class="mini-tag tag-brand">F08 优惠券领取与使用</span></div>
+      </div>
+      <div class="map-item">
+        <div class="src">来自 得物</div>
+        <div class="ins"><b>评价与晒单能建立信任</b>，要引导用户完成评价、沉淀真实反馈。</div>
+        <div class="arr">→</div>
+        <div class="dec">详情页展示评分与评价摘要，收货后引导打分晒单<span class="mini-tag tag-brand">F05 商品详情</span><span class="mini-tag tag-brand">F12 评价晒单</span></div>
+      </div>
+      <div class="map-item">
+        <div class="src">反向决策</div>
+        <div class="ins"><b>直播带货、内容社区、会员体系</b>超出原型阶段的验证范围，硬做会让主链路失焦。</div>
+        <div class="arr">→</div>
+        <div class="dec">本期不做，集中把 12 项关键功能和主链路做完整<span class="mini-tag tag-gray">范围控制</span></div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <span class="tk">结论</span>
+      <p>以「<b>货架搜索 + 效率优先</b>」的综合电商为定位，聚焦 <b>12 项关键功能</b>，把体验重点放在「<b>找得到 → 买得顺 → 查得清 → 评得了</b>」的完整购物闭环上。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 目标用户与人物角色 ================= -->
+<section class="sec" id="users">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div>
+        <div class="eyebrow">TARGET USERS &amp; PERSONAS</div>
+        <h2>目标用户与人物角色：为谁设计，在什么场景下用</h2>
+        <p class="sec-sub">结合竞品分析结论，把目标用户锁定在 18–30 岁、习惯移动端购物、对价格和效率都敏感的年轻群体。为了让需求讨论有具体对象，我编写了 3 个典型人物角色（Persona）和 3 个高频功能场景。</p>
+      </div>
+    </div>
+
+    <div class="target-band">
+      <div class="tband"><i>核心人群</i><b>18–30 岁学生 &amp; 初入职场人群</b></div>
+      <div class="tband"><i>共同特征</i><b>移动端高频购物、预算敏感、习惯对比价格和评价</b></div>
+      <div class="tband"><i>高频品类</i><b>日用百货、食品饮料、数码配件、服饰、个护</b></div>
+      <div class="tband"><i>核心诉求</i><b>找得快、买得省、流程顺、订单透明</b></div>
+    </div>
+
+    <div class="block-title" style="margin-top:0">人物角色 Persona：3 个典型用户，代表 3 种购物方式</div>
+    <div class="persona-grid">
+      <article class="persona">
+        <div class="p-head">
+          <div class="p-avatar a">陈</div>
+          <div><div class="p-name">陈屿 · 19 岁</div><div class="p-role">在校大学生 · 月生活费 2000 元</div></div>
+        </div>
+        <div class="p-quote">“生活费有限，下单前会先比价、找券，能省一点是一点。”</div>
+        <div class="p-row"><div class="k">行为特征</div><div class="v">每天都会打开购物 App 逛一逛；习惯先搜索再下单；对价格、满减和包邮门槛很敏感。</div></div>
+        <div class="p-row"><div class="k">痛点</div><div class="v">凑单算价麻烦；商品太多挑得眼花；担心评价不真实。</div></div>
+        <div class="p-row"><div class="k">目标</div><div class="v">用更少的钱，买到靠谱的日用品。</div></div>
+        <div class="p-chips"><span class="p-chip">关键词搜索</span><span class="p-chip">优惠券</span><span class="p-chip">购物车</span><span class="p-chip">收藏</span><span class="p-chip">评价晒单</span></div>
+      </article>
+      <article class="persona">
+        <div class="p-head">
+          <div class="p-avatar b">林</div>
+          <div><div class="p-name">林可 · 24 岁</div><div class="p-role">职场新人 · 互联网公司运营</div></div>
+        </div>
+        <div class="p-quote">“下班后只想快速下单，最好第二天就能到。”</div>
+        <div class="p-row"><div class="k">行为特征</div><div class="v">目标明确，常用搜索和分类直达商品；习惯看销量、评分和评价；会反复查看订单进度。</div></div>
+        <div class="p-row"><div class="k">痛点</div><div class="v">下班晚，没时间慢慢挑；页面信息乱，找不到重点；下单步骤太多。</div></div>
+        <div class="p-row"><div class="k">目标</div><div class="v">3 分钟内完成一次下单，随时知道订单进度。</div></div>
+        <div class="p-chips"><span class="p-chip">首页推荐</span><span class="p-chip">类目浏览</span><span class="p-chip">商品详情</span><span class="p-chip">订单跟踪</span><span class="p-chip">地址管理</span></div>
+      </article>
+      <article class="persona">
+        <div class="p-head">
+          <div class="p-avatar c">周</div>
+          <div><div class="p-name">周敏 · 31 岁</div><div class="p-role">家庭采购者 · 已婚上班族</div></div>
+        </div>
+        <div class="p-quote">“家里的日用品和零食基本都在网上买，要一次买齐，还要划算。”</div>
+        <div class="p-row"><div class="k">行为特征</div><div class="v">批量购买、一次买多件；会凑满减用券；收货后会认真评价。</div></div>
+        <div class="p-row"><div class="k">痛点</div><div class="v">品类不全要换平台；凑单门槛算不清；有问题不知道找谁。</div></div>
+        <div class="p-row"><div class="k">目标</div><div class="v">一次买齐、凑满减、买得放心。</div></div>
+        <div class="p-chips"><span class="p-chip">类目浏览</span><span class="p-chip">购物车</span><span class="p-chip">优惠券</span><span class="p-chip">订单列表</span><span class="p-chip">评价晒单</span></div>
+      </article>
+    </div>
+
+    <div class="block-title">功能场景：3 个高频场景串起主链路</div>
+    <div class="scene-grid">
+      <div class="scene">
+        <div class="sn">SCENE 01</div>
+        <h4>课间 10 分钟，搜索比价下单</h4>
+        <div class="who">陈屿 · 在校大学生</div>
+        <p>课间想在宿舍听歌，陈屿打开 App 搜索「蓝牙耳机」，在结果里对比价格与销量，进入详情页选好颜色，用券后直接支付。</p>
+        <div class="steps">
+          <span class="st">搜索</span><span class="st-arr">→</span>
+          <span class="st">结果列表</span><span class="st-arr">→</span>
+          <span class="st">商品详情</span><span class="st-arr">→</span>
+          <span class="st">选规格</span><span class="st-arr">→</span>
+          <span class="st">优惠券</span><span class="st-arr">→</span>
+          <span class="st">支付</span>
+        </div>
+        <div class="sf">涉及功能：F04 · F05 · F08 · F10</div>
+      </div>
+      <div class="scene">
+        <div class="sn">SCENE 02</div>
+        <h4>下班后补货，一次买齐</h4>
+        <div class="who">林可 · 职场新人</div>
+        <p>林可下班后想补货，从首页分类入口进入家居类目，把保温杯和挂耳咖啡加入购物车，勾选后用满减券结算，第二天在订单里查看进度。</p>
+        <div class="steps">
+          <span class="st">首页</span><span class="st-arr">→</span>
+          <span class="st">分类</span><span class="st-arr">→</span>
+          <span class="st">商品详情</span><span class="st-arr">→</span>
+          <span class="st">加购</span><span class="st-arr">→</span>
+          <span class="st">购物车</span><span class="st-arr">→</span>
+          <span class="st">确认订单</span><span class="st-arr">→</span>
+          <span class="st">订单跟踪</span>
+        </div>
+        <div class="sf">涉及功能：F02 · F03 · F05 · F07 · F08 · F11</div>
+      </div>
+      <div class="scene">
+        <div class="sn">SCENE 03</div>
+        <h4>收货之后，评价晒单</h4>
+        <div class="who">周敏 · 家庭采购者</div>
+        <p>周敏收到货后觉得保温杯不错，在订单列表点开「待评价」，打 5 星并写下使用感受，提交后订单状态变为「已完成」。</p>
+        <div class="steps">
+          <span class="st">订单列表</span><span class="st-arr">→</span>
+          <span class="st">待评价</span><span class="st-arr">→</span>
+          <span class="st">评价晒单</span><span class="st-arr">→</span>
+          <span class="st">提交</span>
+        </div>
+        <div class="sf">涉及功能：F11 · F12</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 功能架构 ================= -->
+<section class="sec alt" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div>
+        <div class="eyebrow">FEATURE ARCHITECTURE</div>
+        <h2>功能架构：12 项关键功能，覆盖完整购物主链路</h2>
+        <p class="sec-sub">把竞品可借鉴点和用户场景落到功能上，按「浏览 → 决策 → 购买 → 履约 → 评价」的购物链路梳理出 12 项关键功能，并划分为 P0（主链路必备）、P1（体验增强）、P2（锦上添花）三个优先级。</p>
+      </div>
+    </div>
+
+    <div class="ia-core"><span>优选生活 App · 5 个一级模块</span></div>
+    <div class="ia">
+      <div class="ia-col">
+        <div class="ia-t"><span class="ic">🏠</span>首页</div>
+        <ul><li>搜索入口</li><li>轮播 Banner</li><li>5 个类目入口</li><li>优惠券入口</li><li>猜你喜欢商品流</li></ul>
+      </div>
+      <div class="ia-col">
+        <div class="ia-t"><span class="ic">🗂️</span>分类</div>
+        <ul><li>左侧一级类目</li><li>右侧类目商品</li><li>类目切换联动</li></ul>
+      </div>
+      <div class="ia-col">
+        <div class="ia-t"><span class="ic">🔍</span>搜索</div>
+        <ul><li>搜索输入框</li><li>搜索历史</li><li>热门搜索</li><li>搜索结果列表</li><li>无结果空态</li></ul>
+      </div>
+      <div class="ia-col">
+        <div class="ia-t"><span class="ic">🛒</span>购物车</div>
+        <ul><li>单选 / 全选</li><li>修改数量</li><li>删除商品</li><li>合计金额</li><li>去结算</li></ul>
+      </div>
+      <div class="ia-col">
+        <div class="ia-t"><span class="ic">👤</span>我的</div>
+        <ul><li>订单快捷入口</li><li>我的收藏</li><li>优惠券</li><li>收货地址</li><li>客服 / 设置</li></ul>
+      </div>
+    </div>
+
+    <div class="prio-sum">
+      <span>优先级规则：</span>
+      <span><b>P0</b> 主链路必备 · 7 项</span>
+      <span><b>P1</b> 体验增强 · 4 项</span>
+      <span><b>P2</b> 锦上添花 · 1 项</span>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F01</span><span class="prio p0">P0</span></div>
+        <h4>登录注册</h4>
+        <p>手机号 + 验证码一键登录；未登录时可先以游客身份浏览，加购时再引导登录。</p>
+        <button class="feat-link" onclick="protoJump('login')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F02</span><span class="prio p0">P0</span></div>
+        <h4>首页推荐</h4>
+        <p>搜索框、轮播 Banner、5 个类目入口与「猜你喜欢」商品流，一屏内进入主要入口。</p>
+        <button class="feat-link" onclick="protoJump('home')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F03</span><span class="prio p0">P0</span></div>
+        <h4>类目浏览</h4>
+        <p>左侧一级类目、右侧对应商品列表，点击类目联动刷新，快速缩小选择范围。</p>
+        <button class="feat-link" onclick="protoJump('category')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F04</span><span class="prio p1">P1</span></div>
+        <h4>关键词搜索</h4>
+        <p>支持搜索历史与热门搜索词，实时展示匹配结果；无结果时给出空态提示与推荐词。</p>
+        <button class="feat-link" onclick="protoJump('search')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F05</span><span class="prio p0">P0</span></div>
+        <h4>商品详情与规格选择</h4>
+        <p>展示主图、价格、销量与评价；点击加购或立即购买，从底部弹层选择规格与数量。</p>
+        <button class="feat-link" onclick="protoJump('detail',{id:2})">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F06</span><span class="prio p2">P2</span></div>
+        <h4>收藏商品</h4>
+        <p>详情页一键收藏；个人中心收藏夹可统一查看，并支持取消收藏。</p>
+        <button class="feat-link" onclick="protoJump('favorites')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F07</span><span class="prio p0">P0</span></div>
+        <h4>购物车管理</h4>
+        <p>多商品勾选、修改数量、删除；合计金额实时计算，未勾选商品时结算按钮置灰。</p>
+        <button class="feat-link" onclick="protoJump('cart')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F08</span><span class="prio p1">P1</span></div>
+        <h4>优惠券领取与使用</h4>
+        <p>优惠券中心可领取满减券；结算页自动匹配优惠金额最大的已领取券，也可手动切换。</p>
+        <button class="feat-link" onclick="protoJump('coupons')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F09</span><span class="prio p1">P1</span></div>
+        <h4>收货地址管理</h4>
+        <p>支持新增地址、切换默认地址；订单确认页自动带入默认地址，可切换其他地址。</p>
+        <button class="feat-link" onclick="protoJump('address')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F10</span><span class="prio p0">P0</span></div>
+        <h4>订单提交与支付</h4>
+        <p>确认商品、地址、优惠券与支付方式，模拟支付成功后生成待发货订单。</p>
+        <button class="feat-link" onclick="protoJump('checkout',{from:'cart'})">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F11</span><span class="prio p0">P0</span></div>
+        <h4>订单列表与状态跟踪</h4>
+        <p>按待付款 / 待发货 / 待收货 / 待评价筛选；订单详情用 5 段状态时间线展示进度。</p>
+        <button class="feat-link" onclick="protoJump('orders')">在原型中体验 →</button>
+      </div>
+      <div class="feat">
+        <div class="feat-top"><span class="fno">F12</span><span class="prio p1">P1</span></div>
+        <h4>评价晒单</h4>
+        <p>支持 1–5 星评分与文字评价；提交后订单流转为已完成，并标记「已评价」。</p>
+        <button class="feat-link" onclick="protoJump('review')">在原型中体验 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 可交互原型 ================= -->
+<section class="sec dark" id="prototype">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div>
+        <div class="eyebrow">INTERACTIVE PROTOTYPE</div>
+        <h2>可交互原型：16 张页面，从登录到评价都点得通</h2>
+        <p class="sec-sub">这是在 Figma 可交互建模基础上复刻的网页版原型：搜索、选规格、加购、用券、支付、订单状态与评价都是真实可操作的。按左侧推荐路径体验，或点「显示可点击热区」查看所有可点击的位置。</p>
+      </div>
+    </div>
+
+    <div class="proto-layout">
+      <div class="proto-left">
+        <h3>推荐体验路径 <small>点击任一步，直接跳到对应页面</small></h3>
+        <div class="psteps">
+          <button class="pstep" onclick="protoJump('login')"><span class="n">1</span><b>手机号登录</b><span>验证码一键登录</span></button>
+          <button class="pstep" onclick="protoJump('search')"><span class="n">2</span><b>搜索「耳机」</b><span>搜索结果与商品详情</span></button>
+          <button class="pstep" onclick="protoJump('detail',{id:2})"><span class="n">3</span><b>选规格、加购物车</b><span>底部规格弹层</span></button>
+          <button class="pstep" onclick="protoJump('cart')"><span class="n">4</span><b>购物车结算</b><span>勾选 / 改数量 / 合计</span></button>
+          <button class="pstep" onclick="protoJump('checkout',{from:'cart'})"><span class="n">5</span><b>确认订单</b><span>地址 / 优惠券 / 金额</span></button>
+          <button class="pstep" onclick="protoJump('pay')"><span class="n">6</span><b>模拟支付</b><span>选择支付方式</span></button>
+          <button class="pstep" onclick="protoJump('orders')"><span class="n">7</span><b>订单与评价</b><span>状态跟踪 / 评价晒单</span></button>
+        </div>
+        <div class="proto-tools">
+          <button class="tool" id="hotBtn" onclick="toggleHot()">显示可点击热区</button>
+          <button class="tool" onclick="resetDemo()">重置演示数据</button>
+          <button class="tool" onclick="protoJump('home')">回到首页</button>
+        </div>
+        <div class="proto-meta">
+          <div class="pm"><i>交互页面</i><b>16 张</b></div>
+          <div class="pm"><i>关键功能</i><b>12 项</b></div>
+          <div class="pm"><i>主链路</i><b>登录 → 下单 → 评价</b></div>
+          <div class="pm"><i>原型方式</i><b>Figma 可交互建模</b></div>
+        </div>
+        <p class="proto-note"><b>说明：</b>页面中的用户「陈屿」、收货地址、购物车、订单、优惠券都是内置的演示数据，打开就能完整体验。点「重置演示数据」可恢复初始状态；刷新页面也会回到初始状态。</p>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone" id="phone">
+          <div class="p-notch"></div>
+          <div class="p-status"><span>21:30</span><span class="sr">5G &nbsp;▮▮▮&nbsp; 92%</span></div>
+          <div id="screen"></div>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- ================= 05 PRD 需求文档 ================= -->
+<section class="sec alt" id="prd">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div>
+        <div class="eyebrow">PRODUCT REQUIREMENT DOCUMENT</div>
+        <h2>PRD 需求文档：12 项需求，每一项都能验收</h2>
+        <p class="sec-sub">《优选生活 App 产品需求文档 V1.0》于 2025.06 定稿，包含项目背景与目标、用户与场景、功能需求清单、核心流程、异常流程、非功能需求与数据埋点 7 个部分。</p>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-head">
+        <div>
+          <div class="dh-t">PRODUCT REQUIREMENT DOCUMENT · V1.0</div>
+          <h3>优选生活 · 综合电商 App 产品需求文档</h3>
+        </div>
+        <div class="doc-meta"><span>版本 V1.0</span><span>状态：定稿</span><span>2025.06</span><span>个人独立完成</span></div>
+      </div>
+      <div class="doc-body">
+
+        <div class="doc-sec">
+          <h4><span>01</span>项目背景与目标</h4>
+          <p>移动端购物已成为日常消费的主要入口，用户对「找得快、买得省、流程顺」的要求越来越高。本项目希望独立完成一个综合电商 App 的原型设计，验证完整的产品设计方法，并为后续迭代提供可演示、可讨论的样本。</p>
+          <ul class="doc-ul">
+            <li><b>目标一：</b>跑通「搜索 / 浏览 → 商品详情 → 加购 → 下单 → 支付 → 订单 → 评价」的完整主链路。</li>
+            <li><b>目标二：</b>聚焦 12 项关键功能，输出可点击的 Figma 可交互原型。</li>
+            <li><b>目标三：</b>通过 200 份有效问卷验证功能满足度、易用性与使用价值。</li>
+          </ul>
+        </div>
+
+        <div class="doc-sec">
+          <h4><span>02</span>用户角色与典型场景</h4>
+          <div class="two-col">
+            <div class="doc-box">
+              <h5>目标用户</h5>
+              <p>18–30 岁、习惯移动端购物、预算敏感、看重效率的学生与初入职场人群。</p>
+            </div>
+            <div class="doc-box">
+              <h5>典型场景</h5>
+              <ul>
+                <li>课间 10 分钟：搜索比价，用券后快速下单</li>
+                <li>下班后补货：分类浏览，多件加购一次买齐</li>
+                <li>收货之后：确认收货，打分评价晒单</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-sec">
+          <h4><span>03</span>功能需求清单（12 项关键功能）</h4>
+          <div class="tbl-wrap" style="border-radius:12px">
+            <table class="prd">
+              <thead>
+                <tr><th>编号</th><th>模块</th><th>需求描述（用户故事）</th><th style="text-align:center">优先级</th><th>验收标准</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="id">F01</td><td class="mod">登录注册</td>
+                  <td class="story">作为新用户，我希望用手机号 + 验证码快速登录，以便开始购物。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 输入 11 位合法手机号可获取验证码；② 登录后自动返回登录前的页面，可继续加购或下单；③ 手机号按 138****8000 格式脱敏展示。</td>
+                </tr>
+                <tr>
+                  <td class="id">F02</td><td class="mod">首页推荐</td>
+                  <td class="story">作为用户，我希望首页集中展示搜索、类目、优惠券与推荐商品，以便快速找到入口。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 一屏内展示搜索框、Banner、5 个类目入口与猜你喜欢；② 点击任一入口可跳转对应页面；③ 商品卡片展示主图、名称、价格三要素。</td>
+                </tr>
+                <tr>
+                  <td class="id">F03</td><td class="mod">类目浏览</td>
+                  <td class="story">作为目标明确的用户，我希望按类目浏览商品，以便快速缩小选择范围。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 左侧显示一级类目，点击后右侧联动刷新；② 右侧商品卡片可进入详情页；③ 当前选中类目高亮显示。</td>
+                </tr>
+                <tr>
+                  <td class="id">F04</td><td class="mod">关键词搜索</td>
+                  <td class="story">作为用户，我希望输入关键词搜索商品，并看到搜索历史和热门搜索。</td>
+                  <td class="pr"><span class="prio p1">P1</span></td>
+                  <td class="ac">① 输入关键词实时展示匹配结果；② 无结果时展示空态与推荐词；③ 搜索历史最多保留 5 条，可点击复用。</td>
+                </tr>
+                <tr>
+                  <td class="id">F05</td><td class="mod">商品详情</td>
+                  <td class="story">作为用户，我希望在详情页看清价格、销量、评价，并选择规格与数量。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 点击「加入购物车 / 立即购买」弹出规格选择弹层；② 切换规格更新已选状态；③ 确认后数量正确写入购物车或进入结算。</td>
+                </tr>
+                <tr>
+                  <td class="id">F06</td><td class="mod">收藏商品</td>
+                  <td class="story">作为用户，我希望收藏感兴趣的商品，方便之后回来查看。</td>
+                  <td class="pr"><span class="prio p2">P2</span></td>
+                  <td class="ac">① 详情页点击收藏星标可切换状态；② 个人中心收藏夹展示收藏商品；③ 可在收藏夹取消收藏。</td>
+                </tr>
+                <tr>
+                  <td class="id">F07</td><td class="mod">购物车</td>
+                  <td class="story">作为用户，我希望在购物车勾选商品、修改数量，并看到合计金额。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 单个勾选与全选联动；② 数量可增减且不少于 1；③ 合计金额随勾选与数量实时变化；④ 未勾选商品时结算按钮置灰。</td>
+                </tr>
+                <tr>
+                  <td class="id">F08</td><td class="mod">优惠券</td>
+                  <td class="story">作为用户，我希望领取满减券，并在结算时自动抵扣。</td>
+                  <td class="pr"><span class="prio p1">P1</span></td>
+                  <td class="ac">① 优惠券中心展示可用券并可领取；② 结算页自动匹配优惠金额最大的已领取券；③ 支持手动切换优惠券或不使用。</td>
+                </tr>
+                <tr>
+                  <td class="id">F09</td><td class="mod">收货地址</td>
+                  <td class="story">作为用户，我希望管理收货地址并设置默认地址。</td>
+                  <td class="pr"><span class="prio p1">P1</span></td>
+                  <td class="ac">① 支持新增地址（收货人、手机号、地区、详细地址）；② 可切换默认地址；③ 确认订单页自动带入默认地址。</td>
+                </tr>
+                <tr>
+                  <td class="id">F10</td><td class="mod">订单与支付</td>
+                  <td class="story">作为用户，我希望确认订单后选择支付方式完成支付。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 确认订单页展示商品、地址、优惠券与合计金额；② 提交后生成待付款订单；③ 支付成功生成待发货订单并展示支付成功页。</td>
+                </tr>
+                <tr>
+                  <td class="id">F11</td><td class="mod">订单跟踪</td>
+                  <td class="story">作为用户，我希望按状态查看订单，并看到订单当前进度。</td>
+                  <td class="pr"><span class="prio p0">P0</span></td>
+                  <td class="ac">① 订单列表支持全部 / 待付款 / 待发货 / 待收货 / 待评价筛选；② 订单详情用时间线展示 5 个节点；③ 待收货订单可确认收货。</td>
+                </tr>
+                <tr>
+                  <td class="id">F12</td><td class="mod">评价晒单</td>
+                  <td class="story">作为用户，我希望收货后对商品打分并写下评价。</td>
+                  <td class="pr"><span class="prio p1">P1</span></td>
+                  <td class="ac">① 支持 1–5 星评分；② 支持文字评价（选填）；③ 提交后订单状态变为已完成并标记已评价。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="doc-sec">
+          <h4><span>04</span>核心主流程</h4>
+          <div class="flow-chips">
+            <span class="fc">登录 / 浏览</span><span class="fc-ar">→</span>
+            <span class="fc">搜索 / 分类</span><span class="fc-ar">→</span>
+            <span class="fc">商品详情</span><span class="fc-ar">→</span>
+            <span class="fc">选规格</span><span class="fc-ar">→</span>
+            <span class="fc">加入购物车</span><span class="fc-ar">→</span>
+            <span class="fc">确认订单</span><span class="fc-ar">→</span>
+            <span class="fc">选择地址 / 优惠券</span><span class="fc-ar">→</span>
+            <span class="fc acc">支付</span><span class="fc-ar">→</span>
+            <span class="fc">订单跟踪</span><span class="fc-ar">→</span>
+            <span class="fc">确认收货</span><span class="fc-ar">→</span>
+            <span class="fc acc">评价晒单</span>
+          </div>
+        </div>
+
+        <div class="doc-sec">
+          <h4><span>05</span>异常与边界流程</h4>
+          <div class="two-col">
+            <div class="doc-box">
+              <h5>异常流程</h5>
+              <ul>
+                <li>未登录点击加购 / 立即购买 → 引导登录，登录后回到原页面</li>
+                <li>搜索无结果 → 展示空态，并推荐热门搜索词</li>
+                <li>优惠券不满足门槛 → 结算页自动匹配可用券，也可选择不使用</li>
+                <li>支付失败 → 停留在支付页，可重新支付</li>
+              </ul>
+            </div>
+            <div class="doc-box">
+              <h5>边界规则</h5>
+              <ul>
+                <li>购物车未勾选任何商品 → 结算按钮置灰不可点</li>
+                <li>商品数量下限为 1，减到 1 后不再减少</li>
+                <li>订单满 59 元免运费，未满收取 6 元运费</li>
+                <li>搜索历史最多保留 5 条，重复搜索置顶</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-sec">
+          <h4><span>06</span>非功能需求</h4>
+          <div class="two-col">
+            <div class="doc-box">
+              <h5>性能与兼容</h5>
+              <ul>
+                <li>首屏加载 ≤ 2 秒，列表滚动流畅</li>
+                <li>适配主流 iOS / Android 屏幕宽度</li>
+                <li>核心操作路径不超过 5 步</li>
+              </ul>
+            </div>
+            <div class="doc-box">
+              <h5>安全与隐私</h5>
+              <ul>
+                <li>手机号按 138****8000 格式脱敏展示</li>
+                <li>支付密码加密传输，不在本地留存</li>
+                <li>收货地址仅用于订单履约</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-sec">
+          <h4><span>07</span>数据埋点</h4>
+          <div class="tbl-wrap" style="border-radius:12px">
+            <table class="prd" style="min-width:640px">
+              <thead><tr><th>关注指标</th><th>埋点事件</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td class="mod">搜索转化率</td><td>搜索曝光 → 结果点击</td><td>评估搜索排序与关键词推荐的效果</td></tr>
+                <tr><td class="mod">详情加购率</td><td>详情页曝光 → 加入购物车</td><td>评估详情页信息与规格选择的转化</td></tr>
+                <tr><td class="mod">购物车支付转化</td><td>去结算 → 支付成功</td><td>定位结算流程中的流失节点</td></tr>
+                <tr><td class="mod">评价率</td><td>确认收货 → 提交评价</td><td>衡量用户反馈活跃度与内容供给</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 问卷调研 ================= -->
+<section class="sec" id="survey">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div>
+        <div class="eyebrow">SURVEY &amp; DATA ANALYSIS</div>
+        <h2>问卷调研：200 份有效样本，4 个维度验证设计</h2>
+        <p class="sec-sub">原型完成后，我用线上问卷收集了 200 份有效样本，从「使用价值、功能满足度、操作易用性、界面与信息设计」4 个维度检验这套原型是否真的解决了问题。</p>
+      </div>
+    </div>
+
+    <div class="sv-kpis">
+      <div class="kpi"><b>200<span>份</span></b><i>有效问卷样本</i></div>
+      <div class="kpi"><b>4<span>个</span></b><i>数据分析维度</i></div>
+      <div class="kpi hl"><b>95<span>%</span></b><i>认为对生活有用，并提高了生活质量</i></div>
+      <div class="kpi"><b>4.40<span>/5</span></b><i>四个维度平均得分</i></div>
+    </div>
+
+    <div class="sv-grid">
+      <div class="sv-card">
+        <h4>核心结论：95% 的用户给出正面评价</h4>
+        <div class="sv-sub">Q4 · 你认为这款产品对生活有用吗？是否提高了生活质量？</div>
+        <div class="donut-flex">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 180 180" aria-label="95% 正面评价">
+              <defs>
+                <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FF7A52"></stop>
+                  <stop offset="1" stop-color="#F0522D"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="90" cy="90" r="70" fill="none" stroke="#F3EFE7" stroke-width="20"></circle>
+              <circle cx="90" cy="90" r="70" fill="none" stroke="url(#dg)" stroke-width="20" stroke-linecap="round" stroke-dasharray="417.8 439.8" transform="rotate(-90 90 90)"></circle>
+            </svg>
+            <div class="donut-c"><b>95<small>%</small></b><span>正面评价</span></div>
+          </div>
+          <div class="donut-leg">
+            <div class="dleg"><span class="dot" style="background:#F0522D"></span>非常有用，明显提高生活质量<b class="pct">58%</b></div>
+            <div class="dleg"><span class="dot" style="background:#FF9A76"></span>比较有用，有一定帮助<b class="pct">37%</b></div>
+            <div class="dleg"><span class="dot" style="background:#D9D2C5"></span>一般<b class="pct">4%</b></div>
+            <div class="dleg"><span class="dot" style="background:#B7B1A6"></span>不太有用<b class="pct">1%</b></div>
+          </div>
+        </div>
+        <div class="stack-bar" aria-hidden="true">
+          <i style="width:58%;background:#F0522D"></i><i style="width:37%;background:#FF9A76"></i><i style="width:4%;background:#D9D2C5"></i><i style="width:1%;background:#B7B1A6"></i>
+        </div>
+        <div class="sv-quote"><b>解读：</b>「非常有用 + 比较有用」合计 95%，说明用户不仅认可功能，也认可产品对日常生活的实际价值。</div>
+      </div>
+
+      <div class="sv-card">
+        <h4>4 个维度的评分（满分 5 分）</h4>
+        <div class="sv-sub">各维度均分 &amp; 正向评价比例</div>
+        <div class="dim">
+          <div class="dim-h"><b>使用价值与生活质量</b><span>4.52<small>90.4% · 正向 95%</small></span></div>
+          <div class="dim-bar"><i style="width:90.4%"></i></div>
+          <p>95% 的用户给出正面评价，产品「对生活有用」的定位成立。</p>
+        </div>
+        <div class="dim">
+          <div class="dim-h"><b>功能满足度</b><span>4.44<small>88.8% · 正向 88%</small></span></div>
+          <div class="dim-bar"><i style="width:88.8%"></i></div>
+          <p>88% 的用户认为 12 项功能覆盖了日常购物的主要需求。</p>
+        </div>
+        <div class="dim">
+          <div class="dim-h"><b>操作易用性</b><span>4.36<small>87.2% · 正向 91%</small></span></div>
+          <div class="dim-bar"><i style="width:87.2%"></i></div>
+          <p>91% 的用户认为从搜索到下单的流程顺畅、容易上手。</p>
+        </div>
+        <div class="dim">
+          <div class="dim-h"><b>界面与信息设计</b><span>4.28<small>85.6% · 正向 87%</small></span></div>
+          <div class="dim-bar"><i style="width:85.6%"></i></div>
+          <p>87% 的用户认为价格、规格、按钮等关键信息清晰易读。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-grid2">
+      <div class="sv-card">
+        <h4>用户最看重的功能 TOP 6</h4>
+        <div class="sv-sub">Q5 · 你最看重这款产品的哪些功能？（多选）</div>
+        <div class="hbar top1"><span class="lb">关键词搜索</span><div class="tr"><i style="width:72%"></i></div><span class="vl">72%</span></div>
+        <div class="hbar"><span class="lb">购物车</span><div class="tr"><i style="width:68%"></i></div><span class="vl">68%</span></div>
+        <div class="hbar"><span class="lb">优惠券</span><div class="tr"><i style="width:61%"></i></div><span class="vl">61%</span></div>
+        <div class="hbar"><span class="lb">订单状态跟踪</span><div class="tr"><i style="width:54%"></i></div><span class="vl">54%</span></div>
+        <div class="hbar"><span class="lb">评价晒单</span><div class="tr"><i style="width:43%"></i></div><span class="vl">43%</span></div>
+        <div class="hbar"><span class="lb">收藏商品</span><div class="tr"><i style="width:28%"></i></div><span class="vl">28%</span></div>
+      </div>
+
+      <div class="sv-card">
+        <h4>样本构成</h4>
+        <div class="sv-sub">200 份有效样本的身份与年龄分布</div>
+        <div class="sample-row"><span class="sk">身份</span><span class="sv">在校学生</span><div class="sample-bar"><i style="width:58%"></i></div><b>58%</b></div>
+        <div class="sample-row"><span class="sk"></span><span class="sv">职场新人</span><div class="sample-bar"><i style="width:27%"></i></div><b>27%</b></div>
+        <div class="sample-row"><span class="sk"></span><span class="sv">其他</span><div class="sample-bar"><i style="width:15%"></i></div><b>15%</b></div>
+        <div class="sample-row" style="margin-top:6px"><span class="sk">年龄</span><span class="sv">18–24 岁</span><div class="sample-bar"><i style="width:62%"></i></div><b>62%</b></div>
+        <div class="sample-row"><span class="sk"></span><span class="sv">25–30 岁</span><div class="sample-bar"><i style="width:26%"></i></div><b>26%</b></div>
+        <div class="sample-row"><span class="sk"></span><span class="sv">31 岁及以上</span><div class="sample-bar"><i style="width:12%"></i></div><b>12%</b></div>
+        <div class="sv-quote" style="margin-top:12px"><b>说明：</b>样本以年轻用户为主，与目标用户（18–30 岁学生 &amp; 职场新人）的画像一致。</div>
+      </div>
+    </div>
+
+    <div class="sv-grid2">
+      <div class="sv-card">
+        <h4>问卷题目示例</h4>
+        <div class="sv-sub">从功能、流程、界面到使用价值，每个维度对应 1–2 道题</div>
+        <div class="q-items">
+          <div class="q-item"><b>Q1</b>这款产品的功能是否满足你日常购物的需求？（1–5 分）</div>
+          <div class="q-item"><b>Q2</b>从搜索到下单的流程是否顺畅、容易上手？（1–5 分）</div>
+          <div class="q-item"><b>Q3</b>界面的信息排布是否清晰易读？（1–5 分）</div>
+          <div class="q-item"><b>Q4</b>你认为这款产品对生活有用吗？是否提高了生活质量？（5 级）</div>
+          <div class="q-item"><b>Q5</b>你最看重这款产品的哪些功能？（多选）</div>
+        </div>
+      </div>
+      <div class="sv-card">
+        <h4>用户反馈与改进方向</h4>
+        <div class="sv-sub">问卷开放题中提到最多的 3 条建议</div>
+        <div class="doc-box" style="background:#FAF7F1">
+          <ul>
+            <li>希望增加物流详情页，能看到包裹走到哪里了</li>
+            <li>优惠券的满减门槛提示不够直观，凑单时不好算</li>
+            <li>希望搜索结果增加价格、销量等筛选条件</li>
+          </ul>
+        </div>
+        <div class="sv-quote" style="margin-top:12px"><b>下一步：</b>这三条都属于体验增强，已记录为下一轮迭代方向，本期原型保持 12 项关键功能的边界。</div>
+      </div>
+    </div>
+
+    <div class="verdicts">
+      <div class="verdict">
+        <div class="vk">H1 · 功能假设</div>
+        <h5>功能假设成立</h5>
+        <p>12 项关键功能覆盖了目标用户的高频需求；搜索、购物车、优惠券是用户最看重的三项功能。</p>
+      </div>
+      <div class="verdict">
+        <div class="vk">H2 · 易用性假设</div>
+        <h5>易用性假设成立</h5>
+        <p>主流程步骤清晰，91% 的用户能顺畅完成「浏览 → 下单 → 支付」，平均 4.36 分。</p>
+      </div>
+      <div class="verdict">
+        <div class="vk">H3 · 价值假设</div>
+        <h5>价值假设成立</h5>
+        <p>95% 的用户认为产品对生活有用，并提高了生活质量，验证了「效率 + 实用」的产品定位。</p>
+      </div>
+    </div>
+    <p class="sv-note">注：以上图表基于 200 份有效问卷的汇总结果；页面内数据为演示数据口径，用于呈现问卷分析结论。</p>
+  </div>
+</section>
+
+<!-- ================= 07 复盘 ================= -->
+<section class="sec alt" id="closing" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div>
+        <div class="eyebrow">REFLECTION</div>
+        <h2>复盘：做成了什么，还可以更好</h2>
+      </div>
+    </div>
+    <div class="retro">
+      <div class="rcard">
+        <div class="rk">WHAT WORKED</div>
+        <h4>做对了什么</h4>
+        <ul>
+          <li>先竞品后功能：每条功能都能追溯到竞品借鉴或用户场景</li>
+          <li>用 PRD 把 12 项功能写成有优先级、可验收的需求</li>
+          <li>原型主链路完整，打开就能从头点到尾</li>
+          <li>用 200 份问卷验证，让设计判断有数据支撑</li>
+        </ul>
+      </div>
+      <div class="rcard">
+        <div class="rk">TO IMPROVE</div>
+        <h4>还可以更好</h4>
+        <ul>
+          <li>物流详情与售后流程还没覆盖，可继续补全</li>
+          <li>优惠券目前只能选一张，叠加规则可以更完整</li>
+          <li>问卷样本以学生为主，可补充更多职场与家庭样本</li>
+        </ul>
+      </div>
+      <div class="rcard">
+        <div class="rk">TAKEAWAYS</div>
+        <h4>我的收获</h4>
+        <ul>
+          <li>完整走了一遍 0 → 1 的产品设计流程</li>
+          <li>学会用竞品矩阵做功能取舍，而不是什么都要</li>
+          <li>体会到问卷验证能让设计从主观变得有依据</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="check-list">
+      <div class="chk"><span class="ci">✓</span><div><b>竞品分析报告</b><span>4 款竞品 · 1 份报告</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>PRD 需求文档</b><span>12 项需求 · 7 个部分</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>Figma 可交互原型</b><span>16 张页面 · 12 项功能</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>问卷分析数据</b><span>200 份样本 · 4 个维度</span></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap fin">
+    <div><b>优选生活 · 综合电商平台交互原型</b>　|　电商平台项目作品集 · 2025.04 – 2025.06</div>
+    <div>章阳 · 产品设计作品集　|　<a href="https://yue1563.github.io/internship-projects/">实习项目作品集 →</a></div>
+  </div>
+</footer><script>
+/* ============================================================
+   数据：商品 / 类目 / 演示状态
+   ============================================================ */
+const PRODUCTS = [
+  {id:1, name:'轻量便携保温杯 500ml', cat:'家居', price:39, old:59, sales:2360, rate:'4.8', emoji:'🥤', bg:'#EAF1FF', desc:'316 不锈钢内胆，6 小时长效保温，杯身仅重 260g，上课通勤都好带。', specs:[{label:'颜色',opts:['奶油白','雾霭蓝','燕麦灰']},{label:'容量',opts:['350ml','500ml']}], tags:['包邮','7 天无理由','48 小时发货']},
+  {id:2, name:'主动降噪蓝牙耳机', cat:'数码', price:129, old:199, sales:4820, rate:'4.9', emoji:'🎧', bg:'#EDEBFF', desc:'40dB 主动降噪，单次续航 8 小时，配合充电仓可用 32 小时。', specs:[{label:'颜色',opts:['云岩白','曜石黑']}], tags:['包邮','热销 Top1','7 天无理由']},
+  {id:3, name:'纯棉基础款短袖 T 恤', cat:'服饰', price:49, old:79, sales:3120, rate:'4.7', emoji:'👕', bg:'#FFF0E8', desc:'100% 精梳棉，230g 重磅面料，宽松版型，日常百搭。', specs:[{label:'颜色',opts:['白色','黑色']},{label:'尺码',opts:['M','L','XL']}], tags:['包邮','7 天无理由']},
+  {id:4, name:'手冲挂耳咖啡 10 包', cat:'食品', price:29.9, old:39.9, sales:5210, rate:'4.8', emoji:'☕', bg:'#F6EADB', desc:'中度烘焙阿拉比卡豆，坚果与焦糖风味，办公室与宿舍都能手冲。', specs:[{label:'口味',opts:['原味','低因']},{label:'规格',opts:['10 包','20 包']}], tags:['包邮','新鲜烘焙']},
+  {id:5, name:'桌面多格收纳盒', cat:'家居', price:19.9, old:29.9, sales:1870, rate:'4.6', emoji:'🗂️', bg:'#EAF5EC', desc:'三格分区设计，可放文具、化妆品与数据线，桌面不再凌乱。', specs:[{label:'颜色',opts:['奶油白','浅灰']}], tags:['包邮','7 天无理由']},
+  {id:6, name:'10000mAh 快充充电宝', cat:'数码', price:79, old:109, sales:2950, rate:'4.8', emoji:'🔋', bg:'#EAF1FF', desc:'22.5W 双向快充，自带 Type-C 线，机身轻薄可上飞机。', specs:[{label:'颜色',opts:['白色','深空灰']}], tags:['包邮','3C 认证']},
+  {id:7, name:'控油蓬松洗发水 500ml', cat:'个护', price:45, old:69, sales:1640, rate:'4.6', emoji:'🧴', bg:'#F0EEFA', desc:'无硅油配方，温和清洁头皮，洗后蓬松不扁塌。', specs:[{label:'规格',opts:['500ml']}], tags:['包邮','7 天无理由']},
+  {id:8, name:'大容量帆布托特包', cat:'服饰', price:35, old:55, sales:980, rate:'4.5', emoji:'👜', bg:'#FFF1E8', desc:'14 英寸电脑可放，加厚帆布耐磨耐脏，通勤上课两用。', specs:[{label:'颜色',opts:['米白','黑色']}], tags:['包邮']},
+  {id:9, name:'每日坚果 7 袋装', cat:'食品', price:25, old:32, sales:4030, rate:'4.7', emoji:'🥜', bg:'#F7EEDF', desc:'6 种坚果果干科学配比，独立小包装，每天一袋刚刚好。', specs:[{label:'规格',opts:['7 袋装','30 袋装']}], tags:['包邮','热销']},
+  {id:10, name:'雪松香薰蜡烛', cat:'家居', price:32, old:49, sales:760, rate:'4.6', emoji:'🕯️', bg:'#F4EEE8', desc:'天然大豆蜡，雪松木质香，燃烧约 25 小时，睡前放松好物。', specs:[{label:'香型',opts:['雪松','白茶']}], tags:['包邮']},
+  {id:11, name:'运动棉袜 3 双装', cat:'服饰', price:22, old:36, sales:2210, rate:'4.5', emoji:'🧦', bg:'#EDF3F5', desc:'精梳棉透气吸汗，罗口不勒脚，日常运动都舒服。', specs:[{label:'颜色',opts:['混色','黑白']}], tags:['包邮']},
+  {id:12, name:'国家 AA 级护眼台灯', cat:'家居', price:99, old:149, sales:1320, rate:'4.8', emoji:'💡', bg:'#FFF6DE', desc:'国 AA 级照度，无可视频闪，三档色温，宿舍书桌也够用。', specs:[{label:'颜色',opts:['白色']}], tags:['包邮','2 年质保']}
+];
+const CATS = ['数码','服饰','食品','家居','个护'];
+const CAT_IC = {'数码':'🎧','服饰':'👕','食品':'☕','家居':'🏠','个护':'🧴'};
+const HOT = ['蓝牙耳机','保温杯','每日坚果','香薰蜡烛','T 恤'];
+const REVIEWS = [
+  {user:'陈**', date:'2025-06-12', text:'性价比很高，做工和描述一致，物流也快，下次还会回购。'},
+  {user:'林**', date:'2025-06-03', text:'用了几天才来评价，整体符合预期，包装完好，值得推荐。'}
+];
+
+function seedDB(){
+  return {
+    cart:[
+      {pid:1, spec:'奶油白 / 500ml', qty:1, checked:true},
+      {pid:4, spec:'原味 / 10 包', qty:2, checked:true}
+    ],
+    fav:[2,10],
+    coupons:[
+      {id:'c1', amount:8, threshold:59, title:'满 59 减 8', desc:'全场通用 · 领取后 7 天内有效', claimed:true},
+      {id:'c2', amount:15, threshold:99, title:'满 99 减 15', desc:'全场通用 · 领取后 7 天内有效', claimed:false},
+      {id:'c3', amount:5, threshold:0, title:'无门槛 5 元券', desc:'新人专享 · 全场通用', claimed:false}
+    ],
+    addresses:[
+      {name:'陈屿', phone:'138****8000', region:'浙江省 杭州市 西湖区', detail:'文三路 199 号 2 幢 502 室', def:true},
+      {name:'陈屿', phone:'138****8000', region:'浙江省 杭州市 滨江区', detail:'江南大道 588 号 1101 室', def:false}
+    ],
+    orders:[
+      {id:'YX20250618-0412', status:'待收货', time:'2025-06-18 20:14', pay:'微信支付', items:[{pid:2, spec:'云岩白', qty:1}], discount:0, shipping:0, reviewed:false, addr:{name:'陈屿', phone:'138****8000', region:'浙江省 杭州市 西湖区', detail:'文三路 199 号 2 幢 502 室'}},
+      {id:'YX20250610-0087', status:'待评价', time:'2025-06-10 12:32', pay:'支付宝', items:[{pid:1, spec:'奶油白 / 500ml', qty:1},{pid:4, spec:'原味 / 10 包', qty:1}], discount:0, shipping:0, reviewed:false, addr:{name:'陈屿', phone:'138****8000', region:'浙江省 杭州市 西湖区', detail:'文三路 199 号 2 幢 502 室'}}
+    ],
+    history:['蓝牙耳机','保温杯','挂耳咖啡']
+  };
+}
+function freshUi(){
+  return {screen:'login', params:{}, prev:[], loggedIn:false, guest:false, afterLogin:false, q:'', cat:'数码', ordersTab:'all', rating:5, sheet:null, pickCoupon:false, addrForm:false, showHot:false, banner:0, codeSent:false, payMethod:'微信支付', couponSel:'auto', buyNow:null};
+}
+let DB = seedDB();
+let ui = freshUi();
+
+/* ============================================================
+   工具函数
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const P = id => PRODUCTS.find(p => p.id === id);
+const round2 = n => Math.round(n * 100) / 100;
+function fmt(n){ const v = round2(n); return '¥' + (Number.isInteger(v) ? v : v.toFixed(2)); }
+function h(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function stamp(){ const d = new Date(); return '' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()); }
+function nowStr(){ const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function newOrderId(){ return 'YX' + stamp() + '-' + (1000 + Math.floor(Math.random() * 9000)); }
+function defAddr(){ return DB.addresses.find(a => a.def) || DB.addresses[0]; }
+function couponById(id){ return DB.coupons.find(c => c.id === id); }
+function sumItems(items){ return round2(items.reduce((s,it) => s + P(it.pid).price * it.qty, 0)); }
+function orderSubtotal(o){ return sumItems(o.items); }
+function orderTotal(o){ return Math.max(0, round2(orderSubtotal(o) - (o.discount || 0) + (o.shipping || 0))); }
+
+function cartInfo(){
+  let subtotal = 0, count = 0, checkedCount = 0;
+  DB.cart.forEach(it => {
+    if(it.checked){
+      subtotal += P(it.pid).price * it.qty;
+      count += it.qty;
+      checkedCount++;
+    }
+  });
+  return {subtotal: round2(subtotal), count, checkedCount, all: DB.cart.length > 0 && DB.cart.every(i => i.checked)};
+}
+function bestCoupon(subtotal){
+  const list = DB.coupons.filter(c => c.claimed && subtotal >= c.threshold).sort((a,b) => b.amount - a.amount);
+  return list[0] || null;
+}
+function checkoutItems(){
+  if(ui.params.from === 'buy' && ui.buyNow) return [ui.buyNow];
+  return DB.cart.filter(i => i.checked).map(i => ({pid:i.pid, spec:i.spec, qty:i.qty}));
+}
+
+/* ============================================================
+   路由 / 渲染
+   ============================================================ */
+let lastScreen = null, lastScroll = 0;
+let toastTimer = null;
+function showToast(msg){
+  const t = $('toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+function render(){
+  const pb = document.querySelector('#screen .pbody');
+  if(pb && ui.screen === lastScreen) lastScroll = pb.scrollTop; else lastScroll = 0;
+  $('screen').innerHTML = (SCREENS[ui.screen] || SCREENS.home)();
+  const nb = document.querySelector('#screen .pbody');
+  if(nb && ui.screen === lastScreen) nb.scrollTop = lastScroll;
+  lastScreen = ui.screen;
+}
+function go(name, params, opts){
+  params = params || {};
+  if(opts && opts.prev) ui.prev = opts.prev;
+  else if(opts && opts.reset) ui.prev = [];
+  else ui.prev.push({name:ui.screen, params:ui.params});
+  ui.screen = name; ui.params = params;
+  ui.sheet = null; ui.pickCoupon = false; ui.addrForm = false;
+  render();
+}
+function back(){
+  const p = ui.prev.pop();
+  if(!p){ tabGo('home'); return; }
+  ui.screen = p.name; ui.params = p.params;
+  ui.sheet = null; ui.pickCoupon = false; ui.addrForm = false;
+  render();
+}
+function tabGo(name, params){
+  ui.prev = []; ui.screen = name; ui.params = params || {};
+  ui.sheet = null; ui.pickCoupon = false; ui.addrForm = false;
+  render();
+}
+function scrollProto(){
+  const el = document.getElementById('prototype');
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function protoJump(name, params){
+  params = params || {};
+  ui.prev = [];
+  if(name === 'review'){
+    const o = DB.orders.find(x => x.status === '待评价') || DB.orders[0];
+    params = o ? {id:o.id} : {};
+  }
+  if(name === 'detail' && !params.id) params = {id:2};
+  if(name === 'checkout'){
+    const from = params.from || 'cart';
+    if(from === 'cart' && !DB.cart.some(i => i.checked)) DB.cart.forEach(i => i.checked = true);
+    enterCheckout(from);
+    scrollProto();
+    return;
+  }
+  if(name === 'pay'){ protoPay(); return; }
+  ui.guest = false;
+  ui.loggedIn = (name !== 'login');
+  ui.afterLogin = false;
+  ui.screen = name; ui.params = params;
+  ui.sheet = null; ui.pickCoupon = false; ui.addrForm = false;
+  if(name === 'search') ui.q = '';
+  if(name === 'orders') ui.ordersTab = 'all';
+  render();
+  scrollProto();
+}
+function protoPay(){
+  let o = DB.orders.find(x => x.status === '待付款');
+  if(!o){
+    let items = DB.cart.filter(i => i.checked).map(i => ({pid:i.pid, spec:i.spec, qty:i.qty}));
+    if(!items.length) items = [{pid:2, spec:'云岩白', qty:1}];
+    const subtotal = sumItems(items);
+    o = {id:newOrderId(), status:'待付款', time:nowStr(), pay:'微信支付', items, discount:0, shipping: subtotal >= 59 ? 0 : 6, reviewed:false};
+    DB.orders.unshift(o);
+  }
+  ui.prev = []; ui.screen = 'pay'; ui.params = {id:o.id};
+  ui.sheet = null; render(); scrollProto();
+}
+function toggleHot(){
+  ui.showHot = !ui.showHot;
+  const ph = $('phone'), btn = $('hotBtn');
+  if(ph) ph.classList.toggle('hot', ui.showHot);
+  if(btn){ btn.classList.toggle('on', ui.showHot); btn.textContent = ui.showHot ? '隐藏可点击热区' : '显示可点击热区'; }
+}
+function resetDemo(){
+  DB = seedDB(); ui = freshUi(); lastScreen = null;
+  const ph = $('phone'), btn = $('hotBtn');
+  if(ph) ph.classList.remove('hot');
+  if(btn){ btn.classList.remove('on'); btn.textContent = '显示可点击热区'; }
+  render(); showToast('已重置演示数据');
+}
+
+/* ============================================================
+   通用小部件
+   ============================================================ */
+function tabbar(active){
+  const cnt = cartInfo().count;
+  return `<div class="ptab">
+    <button class="${active==='home'?'on':''}" onclick="tabGo('home')"><span class="ti">🏠</span>首页</button>
+    <button class="${active==='category'?'on':''}" onclick="tabGo('category')"><span class="ti">🗂️</span>分类</button>
+    <button class="${active==='cart'?'on':''}" onclick="tabGo('cart')"><span class="ti">🛒</span>购物车${cnt>0?`<span class="pbadge">${cnt}</span>`:''}</button>
+    <button class="${active==='profile'?'on':''}" onclick="tabGo('profile')"><span class="ti">👤</span>我的</button>
+  </div>`;
+}
+function prodCard(p){
+  return `<button class="pitem" onclick="go('detail',{id:${p.id}})">
+    <div class="img" style="background:${p.bg}">${p.emoji}</div>
+    <div class="inf">
+      <div class="nm">${p.name}</div>
+      <div class="pr"><b><small>¥</small>${p.price}</b><s>¥${p.old}</s><em>${p.sales}+ 人付款</em></div>
+    </div>
+  </button>`;
+}
+function orderCard(o){
+  const p0 = P(o.items[0].pid);
+  const more = o.items.length > 1 ? ` 等 ${o.items.length} 件` : '';
+  const statusCls = (o.status === '已完成' || o.status === '待评价') ? 'done' : (o.status === '待付款' ? 'wait' : '');
+  let btns = '';
+  if(o.status === '待付款'){
+    btns = `<button class="pbtn ghost sm" onclick="delOrder('${o.id}')">取消订单</button><button class="pbtn sm" onclick="go('pay',{id:'${o.id}'})">去支付</button>`;
+  } else if(o.status === '待发货'){
+    btns = `<button class="pbtn ghost sm" onclick="go('orderDetail',{id:'${o.id}'})">查看详情</button>`;
+  } else if(o.status === '待收货'){
+    btns = `<button class="pbtn ghost sm" onclick="go('orderDetail',{id:'${o.id}'})">查看详情</button><button class="pbtn sm" onclick="confirmReceive('${o.id}')">确认收货</button>`;
+  } else if(o.status === '待评价'){
+    btns = `<button class="pbtn ghost sm" onclick="go('orderDetail',{id:'${o.id}'})">查看详情</button><button class="pbtn sm" onclick="go('review',{id:'${o.id}'})">去评价</button>`;
+  } else {
+    btns = `<button class="pbtn ghost sm" onclick="go('orderDetail',{id:'${o.id}'})">查看详情</button>`;
+  }
+  return `<div class="ord" onclick="go('orderDetail',{id:'${o.id}'})">
+    <div class="ord-h"><b>优选生活自营</b><span class="${statusCls}">${o.status}${o.reviewed?' · 已评价':''}</span></div>
+    <div class="ord-g">
+      <span class="pthumb" style="background:${p0.bg}">${p0.emoji}</span>
+      <span class="on">${p0.name}${more}<i>${o.time} · 共 ${o.items.reduce((s,i)=>s+i.qty,0)} 件</i></span>
+      <span class="op">${fmt(orderTotal(o))}</span>
+    </div>
+    <div class="ord-btns" onclick="event.stopPropagation()">${btns}</div>
+  </div>`;
+}
+
+/* ============================================================
+   原型页面：16 张
+   ============================================================ */
+
+/* ----- 1. 登录 / 注册 ----- */
+function login(){
+  return `<div class="scr">
+    <div class="login-wrap">
+      <div class="login-logo">优</div>
+      <h2>欢迎来到优选生活</h2>
+      <div class="lg-sub">把日常所需的，放进一次下单</div>
+      <div class="lg-field">
+        <div class="lf">手机号</div>
+        <input type="tel" id="lgPhone" value="138 0013 8000" maxlength="13">
+      </div>
+      <div class="lg-field">
+        <div class="lf">验证码</div>
+        <div class="lg-code">
+          <input type="text" id="lgCode" value="1234" maxlength="6">
+          <button onclick="getCode()">${ui.codeSent ? '已发送 · 59s 后重发' : '获取验证码'}</button>
+        </div>
+      </div>
+      <button class="lg-btn" onclick="doLogin()">登录 / 注册</button>
+      <button class="lg-ghost" onclick="guestGo()">先随便逛逛 →</button>
+      <div class="lg-agree">登录即代表同意 <b>《用户协议》</b> 与 <b>《隐私政策》</b><br>演示原型 · 验证码已预填，直接点登录即可</div>
+    </div>
+  </div>`;
+}
+function getCode(){
+  if(ui.codeSent) return;
+  ui.codeSent = true; render(); showToast('验证码已发送（演示：1234）');
+}
+function guestGo(){ ui.guest = true; ui.loggedIn = false; tabGo('home'); }
+function doLogin(){
+  const ph = $('lgPhone') ? $('lgPhone').value.replace(/\s/g,'') : '';
+  if(ph.length !== 11){ showToast('请输入 11 位手机号'); return; }
+  ui.codeSent = false; ui.loggedIn = true; ui.guest = false;
+  if(ui.afterLogin){ ui.afterLogin = false; back(); showToast('登录成功，继续购物吧'); return; }
+  tabGo('home');
+  showToast('登录成功，欢迎回来');
+}
+
+/* ----- 2. 首页 ----- */
+function home(){
+  const banner = ui.banner === 0
+    ? `<div class="bn b1" onclick="go('coupons')"><div class="bt">新人专享 · 无门槛 5 元券</div><div class="bs">全场通用 · 领取后下单立减</div><span class="bb">去领券 →</span><span class="bemo">🎟️</span></div>`
+    : `<div class="bn b2" onclick="go('category',{cat:'家居'})"><div class="bt">夏日焕新 · 满 99 减 15</div><div class="bs">家居好物 · 满减叠加优惠券</div><span class="bb">去逛逛 →</span><span class="bemo">🛍️</span></div>`;
+  return `<div class="scr">
+    <div class="pbody" style="padding-bottom:76px">
+      <div class="hhead">
+        <div class="hhi">
+          <div><div class="t1">优选生活</div><div class="t2">把日常所需的，放进一次下单</div></div>
+          <button class="hcoupon" onclick="go('coupons')">领券中心 ›</button>
+        </div>
+        <button class="hsearch" onclick="go('search')"><span>🔍</span><span>搜索 蓝牙耳机 / 保温杯 / 每日坚果</span></button>
+      </div>
+      ${banner}
+      <div class="bn-dots">
+        <button class="${ui.banner===0?'on':''}" onclick="setBanner(0)" aria-label="第 1 张"></button>
+        <button class="${ui.banner===1?'on':''}" onclick="setBanner(1)" aria-label="第 2 张"></button>
+      </div>
+      <div class="pcard" style="padding:14px 8px 10px">
+        <div class="cats">
+          ${CATS.map(c => `<button onclick="go('category',{cat:'${c}'})"><span class="cat-ic">${CAT_IC[c]}</span>${c}</button>`).join('')}
+        </div>
+      </div>
+      <div class="sec-t"><b>猜你喜欢</b><span>为你推荐 ${PRODUCTS.length} 件好物</span></div>
+      <div class="pgrid">${PRODUCTS.map(p => prodCard(p)).join('')}</div>
+      <div style="text-align:center;font-size:11px;color:#A5A9B2;padding:14px 0 4px">— 已经到底啦 —</div>
+    </div>
+    ${tabbar('home')}
+  </div>`;
+}
+function setBanner(i){ ui.banner = i; render(); }
+
+/* ----- 3. 分类 ----- */
+function category(){
+  const cat = (ui.params && ui.params.cat) || ui.cat || '数码';
+  ui.cat = cat;
+  const list = PRODUCTS.filter(p => p.cat === cat);
+  return `<div class="scr">
+    <div class="pnav">
+      <span class="tt left" style="padding-left:8px">分类</span>
+      <button class="bk" onclick="go('search')" aria-label="搜索">🔍</button>
+    </div>
+    <div class="cat-lay">
+      <div class="cat-side">
+        ${CATS.map(c => `<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+      </div>
+      <div class="cat-main">
+        <div class="cm-t">${cat} · ${list.length} 件商品</div>
+        ${list.map(p => `<button class="cat-p" onclick="go('detail',{id:${p.id}})">
+          <span class="pthumb" style="background:${p.bg}">${p.emoji}</span>
+          <span style="flex:1;min-width:0">
+            <span class="nm" style="display:block">${p.name}</span>
+            <span class="pr" style="display:block">¥${p.price} <s style="color:#A5AAB3;font-size:10px;font-weight:500">¥${p.old}</s></span>
+          </span>
+        </button>`).join('')}
+      </div>
+    </div>
+    ${tabbar('category')}
+  </div>`;
+}
+function setCat(c){ ui.params = {cat:c}; ui.cat = c; render(); }
+
+/* ----- 4. 搜索 ----- */
+function search(){
+  return `<div class="scr">
+    <div class="sr-bar">
+      <button style="font-size:22px;line-height:1;width:24px;color:#14151A" onclick="back()">‹</button>
+      <div class="box">
+        <span>🔍</span>
+        <input id="searchInput" value="${h(ui.q)}" placeholder="搜索商品名称或类目" oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter'){doSearch()}">
+        <button onclick="clearSearch()" style="color:#A5A9B2;font-size:13px">✕</button>
+      </div>
+      <button class="cancel" onclick="doSearch()">搜索</button>
+    </div>
+    <div class="pbody" style="padding-bottom:24px">
+      <div id="searchResults">${searchResultsHTML()}</div>
+    </div>
+  </div>`;
+}
+function searchResultsHTML(){
+  const q = ui.q.trim();
+  if(!q){
+    return `<div class="sr-block">
+        <div class="st">搜索历史 <span>最多保留 5 条</span></div>
+        <div class="chips-w">${DB.history.length ? DB.history.map(t => `<button class="qchip" onclick="pickQuery('${t}')">${t}</button>`).join('') : '<span style="font-size:12px;color:#A5A9B2">暂无搜索历史</span>'}</div>
+      </div>
+      <div class="sr-block">
+        <div class="st">热门搜索</div>
+        <div class="chips-w">${HOT.map(t => `<button class="qchip hot" onclick="pickQuery('${t}')">${t}</button>`).join('')}</div>
+      </div>`;
+  }
+  const res = PRODUCTS.filter(p => p.name.includes(q) || p.cat.includes(q));
+  if(!res.length){
+    return `<div class="sr-empty"><div class="em">🔍</div><b>没有找到「${h(q)}」相关的商品</b><p>换个关键词试试，比如「耳机」「保温杯」「坚果」</p></div>`;
+  }
+  return `<div style="font-size:11.5px;color:#8A9099;padding:2px 2px 9px">为你找到 ${res.length} 件相关商品</div>` + res.map(p => `<button class="sr-item" onclick="go('detail',{id:${p.id}})">
+    <span class="pthumb" style="background:${p.bg}">${p.emoji}</span>
+    <span class="inf">
+      <span class="nm" style="display:block">${p.name}</span>
+      <span class="meta" style="display:block">${p.cat} · 已售 ${p.sales}+ · 评分 ${p.rate}</span>
+      <span class="pr" style="display:block">¥${p.price} <s style="color:#A5AAB3;font-size:10.5px;font-weight:500;margin-left:4px">¥${p.old}</s></span>
+    </span>
+  </button>`).join('');
+}
+function onSearchInput(v){
+  ui.q = v;
+  const el = $('searchResults');
+  if(el) el.innerHTML = searchResultsHTML();
+}
+function clearSearch(){ ui.q = ''; render(); }
+function pickQuery(t){
+  ui.q = t;
+  const i = DB.history.indexOf(t);
+  if(i > -1) DB.history.splice(i,1);
+  DB.history.unshift(t);
+  DB.history = DB.history.slice(0,5);
+  render();
+}
+function doSearch(){
+  const t = ui.q.trim();
+  if(t){
+    const i = DB.history.indexOf(t);
+    if(i > -1) DB.history.splice(i,1);
+    DB.history.unshift(t);
+    DB.history = DB.history.slice(0,5);
+  }
+  render();
+}
+
+/* ----- 5. 商品详情 ----- */
+function detail(){
+  const p = P(ui.params.id) || PRODUCTS[1];
+  const fav = DB.fav.includes(p.id);
+  const c = cartInfo();
+  return `<div class="scr with-foot">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">商品详情</span></div>
+    <div class="pbody">
+      <div class="dhero" style="background:${p.bg}"><span class="htag">${p.tags[0]}</span>${p.emoji}</div>
+      <div class="pcard">
+        <div class="dprice"><b><small>¥</small>${p.price}</b><s>¥${p.old}</s><span class="save">省 ¥${round2(p.old - p.price)}</span></div>
+        <div class="dtitle">${p.name}</div>
+        <div class="dsub">已售 ${p.sales}+ · 评分 ${p.rate} · 好评率 98%</div>
+        <div class="dtags">${p.tags.map(t => `<span class="dtag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="pcard" style="padding:8px 14px">
+        <button class="drow" style="width:100%;text-align:left" onclick="openSheet(${p.id},'select')">
+          <span class="k">规格</span><span class="v">${p.specs.map(s => s.opts[0]).join(' / ')} 等可选</span><span class="ar">›</span>
+        </button>
+        <div class="pdiv"></div>
+        <button class="drow" style="width:100%;text-align:left" onclick="go('coupons')">
+          <span class="k">优惠</span><span class="v">满 59 减 8 · 满 99 减 15</span><span class="cp">领券</span>
+        </button>
+        <div class="pdiv"></div>
+        <div class="drow"><span class="k">配送</span><span class="v">现货 · 48 小时内发货 · 满 59 免运费</span></div>
+      </div>
+      <div class="pcard">
+        <div class="prow" style="margin-bottom:6px"><b style="font-size:13.5px">用户评价（${p.rate}）</b><span style="font-size:11px;color:#8A9099">共 1000+ 条</span></div>
+        ${REVIEWS.map(r => `<div class="cmt"><div class="ch"><b>${r.user}</b><span>${r.date}</span></div><div class="cs">★★★★★</div><p>${r.text}</p></div>`).join('')}
+      </div>
+    </div>
+    <div class="dfoot">
+      <button class="icbtn ${fav?'on':''}" onclick="toggleFav(${p.id})"><span>${fav?'★':'☆'}</span><em>收藏</em></button>
+      <button class="icbtn" onclick="tabGo('cart')"><span>🛒</span>${c.count?`<span class="hbadge" style="top:0;right:8px">${c.count}</span>`:''}<em>购物车</em></button>
+      <button class="pbtn line" onclick="openSheet(${p.id},'cart')">加入购物车</button>
+      <button class="pbtn" onclick="openSheet(${p.id},'buy')">立即购买</button>
+    </div>
+    ${ui.sheet ? skuSheet() : ''}
+  </div>`;
+}
+function toggleFav(id){
+  const i = DB.fav.indexOf(id);
+  if(i > -1){ DB.fav.splice(i,1); showToast('已取消收藏'); }
+  else { DB.fav.push(id); showToast('已收藏'); }
+  render();
+}
+function openSheet(id, action){
+  const p = P(id);
+  ui.sheet = {pid:id, action, sel:p.specs.map(() => 0), qty:1};
+  render();
+}
+function closeSheet(){ ui.sheet = null; render(); }
+function sheetPick(i, j){
+  if(!ui.sheet) return;
+  ui.sheet.sel[i] = j; render();
+}
+function sheetQty(d){
+  if(!ui.sheet) return;
+  ui.sheet.qty = Math.max(1, ui.sheet.qty + d); render();
+}
+function skuSheet(){
+  const s = ui.sheet; const p = P(s.pid);
+  const specStr = p.specs.map((sp,i) => sp.opts[s.sel[i]]).join(' / ');
+  const btnText = s.action === 'cart' ? '加入购物车' : (s.action === 'buy' ? '立即购买' : '确认选择');
+  return `<div class="sheet-mask" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet">
+      <div class="sh-head">
+        <span class="pthumb" style="background:${p.bg}">${p.emoji}</span>
+        <div style="flex:1;min-width:0">
+          <div class="nm">${p.name}</div>
+          <div class="pr">${fmt(p.price)}</div>
+          <div style="font-size:10.5px;color:#8A9099;margin-top:3px">已选：${specStr} × ${s.qty}</div>
+        </div>
+        <button class="close" onclick="closeSheet()">✕</button>
+      </div>
+      ${p.specs.map((sp,i) => `<div class="sh-label">${sp.label}</div><div class="sh-opts">${sp.opts.map((o,j) => `<button class="sh-opt ${s.sel[i]===j?'on':''}" onclick="sheetPick(${i},${j})">${o}</button>`).join('')}</div>`).join('')}
+      <div class="sh-qty">
+        <span class="sh-label" style="margin:0">购买数量</span>
+        <span class="step" style="margin-left:auto"><button onclick="sheetQty(-1)">−</button><span>${s.qty}</span><button onclick="sheetQty(1)">+</button></span>
+      </div>
+      <button class="sh-btn" onclick="confirmSheet()">${btnText}</button>
+    </div>
+  </div>`;
+}
+function confirmSheet(){
+  const s = ui.sheet; if(!s) return;
+  if(ui.guest && !ui.loggedIn && (s.action === 'cart' || s.action === 'buy')){
+    ui.sheet = null; ui.afterLogin = true;
+    go('login'); showToast('请先登录后再购买'); return;
+  }
+  const p = P(s.pid);
+  const spec = p.specs.map((sp,i) => sp.opts[s.sel[i]]).join(' / ');
+  if(s.action === 'cart'){
+    const ex = DB.cart.find(i => i.pid === p.id && i.spec === spec);
+    if(ex) ex.qty += s.qty;
+    else DB.cart.unshift({pid:p.id, spec, qty:s.qty, checked:true});
+    ui.sheet = null; render(); showToast('已加入购物车');
+  } else if(s.action === 'buy'){
+    ui.buyNow = {pid:p.id, spec, qty:s.qty};
+    ui.sheet = null;
+    enterCheckout('buy');
+  } else {
+    ui.sheet = null; render();
+  }
+}
+
+/* ----- 6. 购物车 ----- */
+function cart(){
+  const info = cartInfo();
+  if(!DB.cart.length){
+    return `<div class="scr with-tab">
+      <div class="pnav"><span class="tt left" style="padding-left:8px">购物车</span></div>
+      <div class="pbody">
+        <div class="cart-empty"><div class="em">🛒</div><b>购物车还是空的</b><p>去首页逛逛，挑几件喜欢的吧</p><button class="pbtn" onclick="tabGo('home')">去逛逛</button></div>
+      </div>
+      ${tabbar('cart')}
+    </div>`;
+  }
+  return `<div class="scr with-tab with-foot">
+    <div class="pnav">
+      <span class="tt left" style="padding-left:8px">购物车（${DB.cart.length}）</span>
+      <button style="font-size:12px;color:#8A9099;font-weight:600;padding:4px 6px" onclick="clearCart()">清空</button>
+    </div>
+    <div class="pbody">
+      ${DB.cart.map((it,idx) => { const p = P(it.pid); return `<div class="cart-item">
+        <button class="ck ${it.checked?'on':''}" onclick="toggleCart(${idx})">✓</button>
+        <span class="pthumb" style="background:${p.bg}" onclick="go('detail',{id:${p.id}})">${p.emoji}</span>
+        <div class="inf">
+          <div class="nm" onclick="go('detail',{id:${p.id}})">${p.name}</div>
+          <div class="sp">${it.spec}</div>
+          <div class="cr">
+            <span class="pprice"><small>¥</small>${p.price}</span>
+            <span style="display:flex;align-items:center;gap:8px">
+              <button class="rm" onclick="removeCart(${idx})">删除</button>
+              <span class="step"><button onclick="cartQty(${idx},-1)">−</button><span>${it.qty}</span><button onclick="cartQty(${idx},1)">+</button></span>
+            </span>
+          </div>
+        </div>
+      </div>`; }).join('')}
+      <div class="pcard slim" style="margin-top:4px;display:flex;align-items:center;gap:8px">
+        <span style="font-size:14px">🎟️</span>
+        <span style="font-size:12px;color:#4C505A;font-weight:600;flex:1">优惠券：已领取「满 59 减 8」，结算时可抵扣</span>
+        <button style="font-size:11px;color:var(--brand);font-weight:700" onclick="go('coupons')">领券 ›</button>
+      </div>
+    </div>
+    <div class="pfoot">
+      <button class="ck ${info.all?'on':''}" onclick="toggleAll()">✓</button>
+      <span style="font-size:12px;color:#6E737D;font-weight:600">全选</span>
+      <div class="pf-sum" style="text-align:right;padding-right:4px">
+        <div class="amt">${fmt(info.subtotal)}</div>
+        <div class="tip">已选 ${info.count} 件 · 满 59 免运费</div>
+      </div>
+      <button class="pbtn ${info.checkedCount?'':'dis'}" onclick="enterCheckout('cart')">去结算（${info.count}）</button>
+    </div>
+    ${tabbar('cart')}
+  </div>`;
+}
+function toggleCart(idx){ DB.cart[idx].checked = !DB.cart[idx].checked; render(); }
+function toggleAll(){ const all = cartInfo().all; DB.cart.forEach(i => i.checked = !all); render(); }
+function cartQty(idx, d){
+  const it = DB.cart[idx];
+  if(d < 0 && it.qty <= 1){ showToast('数量不能少于 1 件'); return; }
+  it.qty = Math.max(1, it.qty + d); render();
+}
+function removeCart(idx){ DB.cart.splice(idx,1); render(); showToast('已删除商品'); }
+function clearCart(){ DB.cart = []; render(); showToast('购物车已清空'); }
+
+/* ----- 7. 确认订单 ----- */
+function enterCheckout(from){
+  ui.couponSel = 'auto'; ui.pickCoupon = false;
+  go('checkout', {from: from || 'cart'});
+}
+function checkout(){
+  const items = checkoutItems();
+  if(!items.length){
+    return `<div class="scr with-foot">
+      <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">确认订单</span></div>
+      <div class="pbody">
+        <div class="cart-empty"><div class="em">🛍️</div><b>还没有选择要结算的商品</b><p>先去购物车勾选商品吧</p><button class="pbtn" onclick="tabGo('cart')">去购物车</button></div>
+      </div>
+    </div>`;
+  }
+  const subtotal = sumItems(items);
+  const addr = defAddr();
+  let cp = null;
+  if(ui.couponSel === 'none') cp = null;
+  else if(ui.couponSel && ui.couponSel !== 'auto'){
+    const c = couponById(ui.couponSel);
+    cp = (c && c.claimed && subtotal >= c.threshold) ? c : bestCoupon(subtotal);
+  } else cp = bestCoupon(subtotal);
+  const discount = cp ? cp.amount : 0;
+  const shipping = subtotal >= 59 ? 0 : 6;
+  const total = Math.max(0, round2(subtotal - discount + shipping));
+  const count = items.reduce((s,it) => s + it.qty, 0);
+  const claimed = DB.coupons.filter(c => c.claimed);
+  const picker = ui.pickCoupon ? `<div style="margin-top:8px">
+    ${claimed.map(c => {
+      const ok = subtotal >= c.threshold;
+      const on = cp && cp.id === c.id;
+      return `<button class="cp-opt ${on?'on':''}" onclick="${ok ? `selectCoupon('${c.id}')` : `showToast('未达到该券的使用门槛')`}">
+        <span class="rd"></span><b>${c.title}</b><span>${ok ? '−' + fmt(c.amount) : '满 ' + c.threshold + ' 可用'}</span>
+      </button>`;
+    }).join('')}
+    <button class="cp-opt ${!cp?'on':''}" onclick="selectCoupon('none')"><span class="rd"></span><b>不使用优惠券</b><span></span></button>
+  </div>` : '';
+  return `<div class="scr with-foot">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">确认订单</span></div>
+    <div class="pbody">
+      <button class="pcard ck-addr" onclick="go('address',{select:true})">
+        <span class="pin">📍</span>
+        <span style="flex:1;min-width:0">
+          <span class="a1" style="display:block">${addr ? addr.name : '请添加收货地址'}<span style="font-weight:600;font-size:12px;color:#6E737D;margin-left:6px">${addr ? addr.phone : ''}</span></span>
+          <span class="a2" style="display:block">${addr ? addr.region + ' ' + addr.detail : '点击新增收货地址'}</span>
+          <span class="a3" style="display:block">${addr && addr.def ? '默认地址 · 点击切换' : '点击选择地址'}</span>
+        </span>
+        <span style="color:#B7BAC2">›</span>
+      </button>
+      <div class="pcard">
+        <div class="prow" style="margin-bottom:4px"><b style="font-size:13px">优选生活自营</b><span class="plabel">共 ${count} 件</span></div>
+        ${items.map(it => { const p = P(it.pid); return `<div class="ck-item">
+          <span class="pthumb" style="background:${p.bg}">${p.emoji}</span>
+          <div style="flex:1;min-width:0"><div class="nm">${p.name}</div><div class="qt">${it.spec} × ${it.qty}</div></div>
+          <div class="pr">${fmt(p.price * it.qty)}</div>
+        </div>`; }).join('')}
+      </div>
+      <div class="pcard">
+        <button class="cp-row" onclick="toggleCouponPick()">
+          <span style="color:#6E737D">优惠券</span>
+          <span class="cp ${cp?'':'off'}">${cp ? cp.title + '  −' + fmt(cp.amount) : '不使用优惠券'}</span>
+          <span style="color:#B7BAC2;margin-left:4px">›</span>
+        </button>
+        ${picker}
+        <div class="pdiv"></div>
+        <div class="prow"><span style="color:#6E737D;font-size:12.5px">配送方式</span><span class="pval">普通配送 · 48 小时内发货</span></div>
+        <div class="pdiv"></div>
+        <div class="prow"><span style="color:#6E737D;font-size:12.5px">运费</span><span class="pval">${shipping ? fmt(shipping) : '免运费'}</span></div>
+      </div>
+      <div class="pcard" style="padding:10px 14px">
+        <div class="prow"><span class="plabel">商品金额</span><span class="pval">${fmt(subtotal)}</span></div>
+        <div class="prow" style="margin-top:6px"><span class="plabel">优惠券抵扣</span><span class="pval" style="color:var(--brand)">−${fmt(discount)}</span></div>
+        <div class="prow" style="margin-top:6px"><span class="plabel">运费</span><span class="pval">${shipping ? fmt(shipping) : '¥0'}</span></div>
+      </div>
+    </div>
+    <div class="pfoot">
+      <div class="pf-sum"><div class="amt">${fmt(total)}</div><div class="tip">共 ${count} 件 · 已优惠 ${fmt(discount)}</div></div>
+      <button class="pbtn" onclick="submitOrder()">提交订单</button>
+    </div>
+  </div>`;
+}
+function toggleCouponPick(){ ui.pickCoupon = !ui.pickCoupon; render(); }
+function selectCoupon(id){ ui.couponSel = id; ui.pickCoupon = false; render(); }
+function submitOrder(){
+  const items = checkoutItems();
+  if(!items.length){ showToast('请先勾选要结算的商品'); return; }
+  if(!defAddr()){ showToast('请先添加收货地址'); return; }
+  const subtotal = sumItems(items);
+  let cp = null;
+  if(ui.couponSel === 'none') cp = null;
+  else if(ui.couponSel && ui.couponSel !== 'auto'){
+    const c = couponById(ui.couponSel);
+    cp = (c && c.claimed && subtotal >= c.threshold) ? c : bestCoupon(subtotal);
+  } else cp = bestCoupon(subtotal);
+  const discount = cp ? cp.amount : 0;
+  const shipping = subtotal >= 59 ? 0 : 6;
+  const id = newOrderId();
+  const order = {id, status:'待付款', time:nowStr(), pay:ui.payMethod, items, discount, shipping, reviewed:false, addr:Object.assign({}, defAddr())};
+  DB.orders.unshift(order);
+  if(ui.params.from !== 'buy') DB.cart = DB.cart.filter(i => !i.checked);
+  ui.buyNow = null;
+  go('pay', {id}, {prev:[{name:'orders', params:{}}]});
+}
+
+/* ----- 8. 收银台 / 支付 ----- */
+function pay(){
+  const o = DB.orders.find(x => x.id === ui.params.id) || DB.orders.find(x => x.status === '待付款');
+  if(!o) return orders();
+  const methods = [
+    {n:'微信支付', i:'💬', bg:'#1AAD19'},
+    {n:'支付宝', i:'支', bg:'#1677FF'},
+    {n:'银行卡', i:'💳', bg:'#F5A623'}
+  ];
+  return `<div class="scr with-foot">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">收银台</span></div>
+    <div class="pbody">
+      <div class="pay-top">
+        <div class="pt-l">待支付金额</div>
+        <div class="pt-amt"><small>¥</small>${orderTotal(o)}</div>
+        <div style="font-size:11px;color:#8A9099;margin-top:6px">订单号 ${o.id}</div>
+      </div>
+      <div class="pcard">
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:2px">选择支付方式</div>
+        ${methods.map(m => `<button class="pm-row ${ui.payMethod===m.n?'on':''}" onclick="setPayMethod('${m.n}')">
+          <span class="pmi" style="background:${m.bg}">${m.i}</span>${m.n}<span class="rd"></span>
+        </button>`).join('')}
+      </div>
+      <div class="pcard slim"><div style="font-size:11px;color:#8A9099;line-height:1.7">🛡️ 演示原型：点击「立即支付」将模拟支付成功，不会产生真实扣款。</div></div>
+    </div>
+    <div class="pfoot"><button class="pbtn block" onclick="payNow()">立即支付 ${fmt(orderTotal(o))}</button></div>
+  </div>`;
+}
+function setPayMethod(m){ ui.payMethod = m; render(); }
+function payNow(){
+  const o = DB.orders.find(x => x.id === ui.params.id);
+  if(!o) return;
+  o.status = '待发货'; o.pay = ui.payMethod;
+  go('success', {id:o.id}, {prev:[]});
+}
+
+/* ----- 9. 支付成功 ----- */
+function success(){
+  const o = DB.orders.find(x => x.id === ui.params.id);
+  return `<div class="scr">
+    <div class="pbody" style="padding:0 14px">
+      <div class="suc-wrap">
+        <div class="suc-ic">✓</div>
+        <h2>支付成功</h2>
+        <div class="sa">${o ? fmt(orderTotal(o)) : ''}</div>
+        <div class="so">订单号 ${o ? o.id : ''}<br>商家将在 48 小时内发货，可在「订单」中查看进度</div>
+        <div class="suc-btns">
+          <button class="pbtn ghost" onclick="tabGo('home')">继续逛逛</button>
+          <button class="pbtn" onclick="viewOrderFromSuccess()">查看订单</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function viewOrderFromSuccess(){
+  go('orderDetail', {id:ui.params.id}, {prev:[{name:'orders', params:{}}]});
+}
+
+/* ----- 10. 订单列表 ----- */
+function orders(){
+  const tabs = ['全部','待付款','待发货','待收货','待评价'];
+  const tab = ui.ordersTab || 'all';
+  const list = DB.orders.filter(o => tab === 'all' || o.status === tab);
+  return `<div class="scr with-tab">
+    <div class="pnav"><span class="tt left" style="padding-left:8px">我的订单</span></div>
+    <div class="otabs">
+      ${tabs.map(t => { const k = t === 'all' ? 'all' : t; return `<button class="${tab===k?'on':''}" onclick="setOrderTab('${k}')">${t}</button>`; }).join('')}
+    </div>
+    <div class="pbody">
+      ${list.length ? list.map(o => orderCard(o)).join('') : `<div class="cart-empty"><div class="em">📦</div><b>暂无相关订单</b><p>换个状态看看，或者先去下一单吧</p><button class="pbtn" onclick="tabGo('home')">去逛逛</button></div>`}
+    </div>
+    ${tabbar('profile')}
+  </div>`;
+}
+function setOrderTab(t){ ui.ordersTab = t; render(); }
+function openOrders(t){ ui.ordersTab = t; tabGo('orders'); }
+function delOrder(id, fromDetail){
+  DB.orders = DB.orders.filter(o => o.id !== id);
+  if(fromDetail) tabGo('orders'); else render();
+  showToast('订单已取消');
+}
+function confirmReceive(id){
+  const o = DB.orders.find(x => x.id === id);
+  if(!o) return;
+  o.status = '待评价';
+  render(); showToast('已确认收货，快来评价吧');
+}
+function demoShip(id){
+  const o = DB.orders.find(x => x.id === id);
+  if(!o) return;
+  o.status = '待收货';
+  render(); showToast('商家已发货（演示）');
+}
+
+/* ----- 11. 订单详情 ----- */
+function orderDetail(){
+  const o = DB.orders.find(x => x.id === ui.params.id) || DB.orders[0];
+  if(!o) return orders();
+  const steps = ['提交订单','支付成功','商家发货','确认收货','评价晒单'];
+  const stepMap = {'待付款':1, '待发货':2, '待收货':3, '待评价':4, '已完成':5};
+  const doneN = stepMap[o.status] || 1;
+  const descMap = {
+    '待付款':'订单已提交，请尽快完成支付',
+    '待发货':'支付成功，商家正在备货',
+    '待收货':'商家已发货，包裹正在路上',
+    '待评价':'已确认收货，期待你的评价',
+    '已完成':'交易完成，感谢你的评价'
+  };
+  const statusDesc = descMap[o.status] || '';
+  const addr = o.addr || defAddr();
+  const subtotal = orderSubtotal(o);
+  let foot = '';
+  if(o.status === '待付款'){
+    foot = `<div class="pfoot"><button class="pbtn ghost" style="flex:1" onclick="delOrder('${o.id}',true)">取消订单</button><button class="pbtn" style="flex:1" onclick="go('pay',{id:'${o.id}'})">去支付 ${fmt(orderTotal(o))}</button></div>`;
+  } else if(o.status === '待发货'){
+    foot = `<div class="pfoot"><button class="pbtn block" onclick="demoShip('${o.id}')">模拟商家发货（演示）</button></div>`;
+  } else if(o.status === '待收货'){
+    foot = `<div class="pfoot"><button class="pbtn block" onclick="confirmReceive('${o.id}')">确认收货</button></div>`;
+  } else if(o.status === '待评价'){
+    foot = `<div class="pfoot"><button class="pbtn block" onclick="go('review',{id:'${o.id}'})">去评价晒单</button></div>`;
+  }
+  return `<div class="scr ${foot?'with-foot':''}">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">订单详情</span></div>
+    <div class="pbody">
+      <div class="od-hero"><div class="oh1">${o.status}${o.reviewed?' · 已评价':''}</div><div class="oh2">${statusDesc}</div></div>
+      <div class="pcard">
+        ${steps.map((s,i) => `<div class="tl-item ${i<doneN?'done':''}">
+          <div class="rail"><span class="nd"></span><span class="ln"></span></div>
+          <div class="tx"><b>${s}</b><span>${i < doneN ? (i === doneN - 1 ? statusDesc : '已完成') : '等待中'}</span></div>
+        </div>`).join('')}
+      </div>
+      <div class="pcard">
+        <div class="prow" style="margin-bottom:4px"><b style="font-size:13px">优选生活自营</b><span class="plabel">${o.id}</span></div>
+        ${o.items.map(it => { const p = P(it.pid); return `<div class="ck-item">
+          <span class="pthumb" style="background:${p.bg}">${p.emoji}</span>
+          <div style="flex:1;min-width:0"><div class="nm">${p.name}</div><div class="qt">${it.spec} × ${it.qty}</div></div>
+          <div class="pr">${fmt(p.price * it.qty)}</div>
+        </div>`; }).join('')}
+        <div class="pdiv"></div>
+        <div class="prow"><span class="plabel">商品金额</span><span class="pval">${fmt(subtotal)}</span></div>
+        <div class="prow" style="margin-top:5px"><span class="plabel">优惠券抵扣</span><span class="pval" style="color:var(--brand)">−${fmt(o.discount || 0)}</span></div>
+        <div class="prow" style="margin-top:5px"><span class="plabel">运费</span><span class="pval">${(o.shipping || 0) ? fmt(o.shipping) : '¥0'}</span></div>
+        <div class="pdiv"></div>
+        <div class="prow"><span style="font-size:12.5px;font-weight:700">实付款</span><span class="pprice" style="font-size:17px">${fmt(orderTotal(o))}</span></div>
+      </div>
+      <div class="pcard">
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">收货信息</div>
+        <div style="font-size:12px;color:#4C505A;line-height:1.7">${addr ? addr.name + '　' + addr.phone + '<br>' + addr.region + ' ' + addr.detail : '—'}</div>
+        <div class="pdiv"></div>
+        <div class="prow"><span class="plabel">支付方式</span><span class="pval">${o.pay || '—'}</span></div>
+        <div class="prow" style="margin-top:5px"><span class="plabel">下单时间</span><span class="pval">${o.time}</span></div>
+      </div>
+      ${o.reviewed && o.reviewText ? `<div class="pcard"><div style="font-size:12.5px;font-weight:800;margin-bottom:4px">我的评价 · ${'★'.repeat(o.rating||5)}</div><div style="font-size:12px;color:#4C505A;line-height:1.7">${h(o.reviewText)}</div></div>` : ''}
+    </div>
+    ${foot}
+  </div>`;
+}
+
+/* ----- 12. 评价晒单 ----- */
+function review(){
+  const o = DB.orders.find(x => x.id === ui.params.id) || DB.orders.find(x => x.status === '待评价') || DB.orders[0];
+  if(!o) return orders();
+  const p0 = P(o.items[0].pid);
+  const comments = ['', '很不满意，体验一般', '不太满意，有待改进', '感觉一般，中规中矩', '比较满意，符合预期', '非常满意，值得回购！'];
+  const tags = ['性价比高','物流很快','质感不错','包装完好','会回购'];
+  return `<div class="scr with-foot">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">评价晒单</span></div>
+    <div class="pbody">
+      <div class="pcard">
+        <div class="rv-prod">
+          <span class="pthumb" style="background:${p0.bg}">${p0.emoji}</span>
+          <div><div class="nm">${p0.name}</div><div class="sp">${o.items[0].spec} × ${o.items[0].qty}</div></div>
+        </div>
+      </div>
+      <div class="pcard">
+        <div style="text-align:center;font-size:13px;font-weight:700;padding-top:2px">商品满意度</div>
+        <div class="stars">${[1,2,3,4,5].map(i => `<button class="${i <= ui.rating ? 'on' : ''}" onclick="setRating(${i})">★</button>`).join('')}</div>
+        <div class="rv-hint">${comments[ui.rating]}</div>
+      </div>
+      <div class="pcard">
+        <textarea class="rv-text" id="reviewText" placeholder="说说这件商品的使用感受吧（选填）">${o.reviewText ? h(o.reviewText) : ''}</textarea>
+        <div class="rv-tags">${tags.map(t => `<button class="qchip" onclick="addReviewTag('${t}')">${t}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="pfoot"><button class="pbtn block" onclick="submitReview('${o.id}')">提交评价</button></div>
+  </div>`;
+}
+function setRating(i){ ui.rating = i; render(); }
+function addReviewTag(t){
+  const ta = $('reviewText');
+  if(!ta) return;
+  ta.value = ta.value ? ta.value.replace(/[，,]\s*$/, '') + '，' + t : t;
+}
+function submitReview(id){
+  const o = DB.orders.find(x => x.id === id);
+  if(!o) return;
+  const ta = $('reviewText');
+  const txt = ta ? ta.value.trim() : '';
+  o.reviewed = true;
+  o.status = '已完成';
+  o.reviewText = txt || '很好用，值得回购！';
+  o.rating = ui.rating;
+  ui.rating = 5; ui.ordersTab = 'all';
+  tabGo('orders');
+  showToast('评价已提交，感谢你的反馈');
+}
+
+/* ----- 13. 我的 ----- */
+function profile(){
+  const cnt = {'待付款':0, '待发货':0, '待收货':0, '待评价':0};
+  DB.orders.forEach(o => { if(cnt[o.status] !== undefined) cnt[o.status]++; });
+  const favN = DB.fav.length;
+  const doneN = DB.orders.filter(o => o.status === '已完成' || o.status === '待评价').length;
+  return `<div class="scr with-tab">
+    <div class="pbody">
+      <div class="me-head">
+        <div class="me-av">屿</div>
+        <div style="flex:1"><div class="me-nm">陈屿</div><div class="me-sub">优选会员 · 已完成 ${doneN} 单</div></div>
+        <button style="font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px" onclick="showToast('个人资料编辑为演示占位')">编辑</button>
+      </div>
+      <div class="me-stats">
+        <button onclick="openOrders('待付款')"><span class="si">💳</span>待付款${cnt['待付款']?`<span class="cnt">${cnt['待付款']}</span>`:''}</button>
+        <button onclick="openOrders('待发货')"><span class="si">📦</span>待发货${cnt['待发货']?`<span class="cnt">${cnt['待发货']}</span>`:''}</button>
+        <button onclick="openOrders('待收货')"><span class="si">🚚</span>待收货${cnt['待收货']?`<span class="cnt">${cnt['待收货']}</span>`:''}</button>
+        <button onclick="openOrders('待评价')"><span class="si">💬</span>待评价${cnt['待评价']?`<span class="cnt">${cnt['待评价']}</span>`:''}</button>
+      </div>
+      <div class="me-list">
+        <button class="me-row" onclick="go('favorites')"><span class="mi">⭐</span>我的收藏<span class="rt">${favN} 件商品</span><span class="ar">›</span></button>
+        <button class="me-row" onclick="go('coupons')"><span class="mi">🎟️</span>优惠券<span class="rt">已领 ${DB.coupons.filter(c=>c.claimed).length} 张</span><span class="ar">›</span></button>
+        <button class="me-row" onclick="go('address')"><span class="mi">📍</span>收货地址<span class="rt">${DB.addresses.length} 个地址</span><span class="ar">›</span></button>
+        <button class="me-row" onclick="showToast('客服会话为演示占位')"><span class="mi">🎧</span>联系客服<span class="ar">›</span></button>
+        <button class="me-row" onclick="showToast('设置页为演示占位')"><span class="mi">⚙️</span>设置<span class="ar">›</span></button>
+      </div>
+      <div style="text-align:center;padding:16px 0 4px"><button style="font-size:11.5px;color:#A5A9B2;font-weight:600" onclick="logout()">退出登录</button></div>
+    </div>
+    ${tabbar('profile')}
+  </div>`;
+}
+function logout(){ ui.codeSent = false; tabGo('login'); showToast('已退出登录'); }
+
+/* ----- 14. 我的收藏 ----- */
+function favorites(){
+  const list = DB.fav.map(id => P(id)).filter(Boolean);
+  return `<div class="scr">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">我的收藏</span></div>
+    <div class="pbody" style="padding-bottom:24px">
+      ${list.length ? list.map(p => `<div class="fav-item">
+        <span class="pthumb" style="background:${p.bg}" onclick="go('detail',{id:${p.id}})">${p.emoji}</span>
+        <div class="inf" onclick="go('detail',{id:${p.id}})"><div class="nm">${p.name}</div><div class="pr">¥${p.price} <s style="color:#A5AAB3;font-size:10.5px;font-weight:500;margin-left:4px">¥${p.old}</s></div></div>
+        <button class="pbtn ghost sm" style="flex-shrink:0" onclick="toggleFav(${p.id})">取消收藏</button>
+      </div>`).join('') : `<div class="cart-empty"><div class="em">⭐</div><b>还没有收藏的商品</b><p>在商品详情页点「收藏」就能收藏到这里</p><button class="pbtn" onclick="tabGo('home')">去逛逛</button></div>`}
+    </div>
+  </div>`;
+}
+
+/* ----- 15. 优惠券中心 ----- */
+function coupons(){
+  return `<div class="scr">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">优惠券中心</span></div>
+    <div class="pbody" style="padding-bottom:24px">
+      <div style="font-size:11.5px;color:#8A9099;padding:0 2px 10px;line-height:1.6">已领取的优惠券会在结算时自动匹配最优惠的一张，也可以在下单页手动切换。</div>
+      ${DB.coupons.map(c => `<div class="cpn">
+        <div class="cl"><b><small>¥</small>${c.amount}</b><span>${c.threshold ? '满 ' + c.threshold + ' 可用' : '无门槛'}</span></div>
+        <div class="cr">
+          <b>${c.title}</b><span>${c.desc}</span>
+          ${c.claimed
+            ? `<button class="pbtn ghost" onclick="tabGo('home')">去使用</button>`
+            : `<button class="pbtn" onclick="claimCoupon('${c.id}')">立即领取</button>`}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+function claimCoupon(id){
+  const c = couponById(id);
+  if(c && !c.claimed){ c.claimed = true; render(); showToast('领取成功，结算时可抵扣'); }
+}
+
+/* ----- 16. 收货地址 ----- */
+function address(){
+  const selectMode = !!(ui.params && ui.params.select);
+  return `<div class="scr">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">收货地址</span></div>
+    <div class="pbody" style="padding-bottom:24px">
+      ${DB.addresses.map((a,idx) => `<button class="addr-item ${a.def?'on':''}" onclick="pickAddr(${idx})">
+        <span class="rd"></span>
+        <span style="flex:1;min-width:0">
+          <span class="nm" style="display:block">${a.name}<span>${a.phone}</span>${a.def ? '<span class="mini-tag tag-brand" style="margin-left:6px">默认</span>' : ''}</span>
+          <span class="dt" style="display:block">${a.region} ${a.detail}</span>
+        </span>
+      </button>`).join('')}
+      ${ui.addrForm ? `<div class="pcard">
+        <div style="font-size:13px;font-weight:800;margin-bottom:10px">新增收货地址</div>
+        <div class="fld"><label>收货人</label><input id="aName" placeholder="请输入收货人姓名"></div>
+        <div class="fld"><label>手机号</label><input id="aPhone" placeholder="请输入手机号" maxlength="11"></div>
+        <div class="fld"><label>所在地区</label><input id="aRegion" placeholder="例如：浙江省 杭州市 西湖区"></div>
+        <div class="fld"><label>详细地址</label><input id="aDetail" placeholder="街道、门牌号、楼栋房间号"></div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="pbtn ghost sm" style="flex:1;height:38px" onclick="ui.addrForm=false;render()">取消</button>
+          <button class="pbtn sm" style="flex:1;height:38px" onclick="saveAddr()">保存地址</button>
+        </div>
+      </div>` : ''}
+      <button class="pbtn block" onclick="ui.addrForm=true;render()">＋ 新增收货地址</button>
+      ${selectMode ? '<div style="text-align:center;font-size:11px;color:#A5A9B2;padding-top:12px">点击地址即可设为默认，并返回订单确认页</div>' : ''}
+    </div>
+  </div>`;
+}
+function pickAddr(idx){
+  DB.addresses.forEach((a,i) => a.def = (i === idx));
+  if(ui.params && ui.params.select){
+    back();
+    showToast('已切换收货地址');
+  } else {
+    render(); showToast('已设为默认地址');
+  }
+}
+function saveAddr(){
+  const name = $('aName').value.trim(), phone = $('aPhone').value.trim();
+  const region = $('aRegion').value.trim(), detail = $('aDetail').value.trim();
+  if(!name || !phone || !region || !detail){ showToast('请把收货人、手机号、地区和详细地址填写完整'); return; }
+  if(!/^1\d{10}$/.test(phone)){ showToast('请输入 11 位手机号'); return; }
+  DB.addresses.forEach(a => a.def = false);
+  const masked = phone.slice(0,3) + '****' + phone.slice(7);
+  DB.addresses.push({name, phone:masked, region, detail, def:true});
+  ui.addrForm = false; render(); showToast('地址已保存并设为默认');
+}
+
+/* ============================================================
+   页面映射 & 启动
+   ============================================================ */
+const SCREENS = {login, home, category, search, detail, cart, checkout, pay, success, orders, orderDetail, review, profile, favorites, coupons, address};
+render();
+</script>
+</body>
+</html>
