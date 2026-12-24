@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>章阳 · 实习项目作品集｜爱奇艺 × 微博 六个案例复盘</title>
+<meta name="description" content="章阳的实习项目作品集：爱奇艺产品经理实习（2025.07–2025.09）与微博运营实习（2024.07–2024.09）的六个案例复盘——页面设计、首播转化漏斗、会员推荐策略、活动方案、需求闭环与达人生态。">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+/* ============================================================
+   全局
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F6F4EF; --paper:#FFFFFF; --ink:#14151A; --ink2:#4C505A; --ink3:#8B8F99;
+  --line:#E7E2D8; --line2:#EFEBE3;
+  --brand:#F0522D; --brand-ink:#B9391B; --brand-soft:#FFEFE8; --brand-mid:#FFD8CB;
+  --green:#12885B; --green-soft:#E9F6EF; --green-line:#C9E7D8;
+  --violet:#6556D8; --violet-soft:#F0EEFF; --violet-line:#D9D4FF;
+  --amber:#A96A12; --amber-soft:#FFF4DE; --amber-line:#F5DFB0;
+  --blue:#1F63D6; --blue-soft:#EAF1FE; --blue-line:#C8DBFA;
+  --dark:#131419;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.68;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+ul{list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+::selection{background:#FFD8CB}
+
+/* ============================================================
+   顶部导航
+   ============================================================ */
+.topnav{position:sticky;top:0;z-index:300;background:rgba(246,244,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,21,26,.08)}
+.topnav .in{max-width:1160px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;gap:18px}
+.tn-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.01em;white-space:nowrap;flex-shrink:0}
+.tn-mark{width:24px;height:24px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;line-height:1}
+.tn-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tn-links::-webkit-scrollbar{display:none}
+.tn-links a{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;transition:.15s}
+.tn-links a:hover{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(20,21,26,.06)}
+.tn-links a.on{background:var(--ink);color:#fff}
+.tn-back{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;flex-shrink:0;transition:.15s}
+.tn-back:hover{border-color:var(--ink);color:var(--ink)}
+@media (max-width:880px){.tn-brand .b-txt{display:none}}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;padding:70px 0 52px}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(760px 460px at 88% -5%, rgba(240,82,45,.46), transparent 65%),
+  radial-gradient(560px 460px at -5% 105%, rgba(101,86,216,.30), transparent 62%);}
+.hero:after{content:"INTERNSHIP";position:absolute;right:-30px;bottom:-44px;font-size:clamp(84px,15vw,220px);font-weight:900;letter-spacing:-.04em;color:rgba(255,255,255,.035);white-space:nowrap;line-height:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pill{font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.86)}
+.pill b{color:#fff}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,6.2vw,74px);line-height:1.16;letter-spacing:-.01em}
+.hero h1 .thin{display:block;font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.5);margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{margin-top:22px;max-width:730px;font-size:16.5px;color:rgba(255,255,255,.82)}
+.hero-lead b{color:#fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:700;transition:.18s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 28px rgba(240,82,45,.35)}
+.btn.primary:hover{transform:translateY(-1px);background:#ff5f3a}
+.btn.ghost{border:1px solid rgba(255,255,255,.24);color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;margin-top:42px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}
+.hm{background:#17181e;padding:17px 16px}
+.hm b{display:block;font-family:var(--serif);font-size:27px;line-height:1.1;white-space:nowrap}
+.hm b span{font-size:13px;margin-left:2px;color:rgba(255,255,255,.6);font-family:var(--sans);font-weight:600}
+.hm i{display:block;margin-top:6px;font-style:normal;font-size:12px;color:rgba(255,255,255,.55);line-height:1.4}
+.hero-note{margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.48);line-height:1.6;max-width:840px}
+
+/* ============================================================
+   通用 Section
+   ============================================================ */
+.sec{padding:80px 0}
+.sec.alt{background:#F1EEE6}
+.sec-head{display:flex;gap:22px;align-items:flex-start;margin-bottom:34px}
+.sec-no{font-family:var(--serif);font-size:50px;font-weight:900;color:var(--brand);line-height:1;opacity:.92;flex-shrink:0}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.2em;color:var(--ink3)}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(25px,3.2vw,36px);line-height:1.28;margin-top:6px}
+.sec-sub{margin-top:10px;color:var(--ink2);max-width:800px}
+.sec-head .sh-main{flex:1}
+
+/* ============================================================
+   00 概览：两段实习卡
+   ============================================================ */
+.intern-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.intern{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.intern:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.intern.a:before{background:var(--brand)}
+.intern.b:before{background:var(--violet)}
+.intern-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.intern-tag{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--ink3)}
+.intern-time{font-size:12.5px;font-weight:700;color:var(--ink2);background:#F4F1E9;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.intern h3{font-family:var(--serif);font-weight:900;font-size:26px;margin-top:12px;line-height:1.25}
+.intern h3 small{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink2);margin-left:8px}
+.intern-blurb{margin-top:8px;color:var(--ink2);font-size:14px}
+.intern-list{margin-top:16px;border-top:1px dashed var(--line);padding-top:6px;flex:1}
+.il{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);align-items:flex-start}
+.il:last-child{border-bottom:none}
+.il-no{font-family:var(--serif);font-weight:900;font-size:15px;color:var(--brand);flex-shrink:0;width:28px;line-height:1.5}
+.intern.b .il-no{color:var(--violet)}
+.il-body{flex:1}
+.il-body b{display:block;font-size:14.5px;font-weight:800;line-height:1.45}
+.il-body span{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.il-res{flex-shrink:0;font-size:12.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);border-radius:999px;padding:3px 9px;white-space:nowrap;margin-top:2px}
+.il:hover .il-body b{color:var(--brand-ink)}
+.intern.b .il:hover .il-body b{color:#4A3CC4}
+.intern-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:800;color:var(--brand-ink)}
+.intern.b .intern-more{color:#4A3CC4}
+
+/* 七个结果 */
+.res-band{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 30px}
+.res-band h4{font-size:14px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.res-band h4 small{font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:0}
+.res-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
+.rg{background:var(--green-soft);border:1px solid var(--green-line);border-radius:14px;padding:13px 12px}
+.rg b{display:block;font-family:var(--serif);font-size:23px;color:var(--green);line-height:1.15;white-space:nowrap}
+.rg span{display:block;font-size:12px;color:#2E6C52;line-height:1.4;margin-top:4px}
+.rg i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:6px}
+
+.ov-note{margin-top:18px;font-size:12.5px;color:var(--ink3);line-height:1.65}
+
+/* ============================================================
+   Part Band
+   ============================================================ */
+.part-band{border-radius:24px;padding:36px 40px;color:#fff;position:relative;overflow:hidden;background:var(--dark)}
+.part-band:before{content:"";position:absolute;inset:0}
+.part-band.a:before{background:radial-gradient(620px 300px at 92% 0%, rgba(240,82,45,.5), transparent 70%),radial-gradient(420px 280px at 0% 120%, rgba(101,86,216,.28), transparent 70%)}
+.part-band.b:before{background:radial-gradient(620px 300px at 92% 0%, rgba(101,86,216,.55), transparent 70%),radial-gradient(420px 280px at 0% 120%, rgba(240,82,45,.26), transparent 70%)}
+.part-band>*{position:relative;z-index:1}
+.pb-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:12px;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.55)}
+.pb-top .pb-time{letter-spacing:.04em;font-weight:700}
+.part-band h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.4vw,48px);margin-top:12px;line-height:1.2}
+.part-band h2 small{font-family:var(--sans);font-size:15px;font-weight:600;color:rgba(255,255,255,.72);margin-left:12px;letter-spacing:.02em}
+.p-desc{margin-top:12px;color:rgba(255,255,255,.8);max-width:720px;font-size:15px}
+.p-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.p-chip{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.84)}
+
+/* ============================================================
+   Case 卡片
+   ============================================================ */
+.case{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px 36px;box-shadow:0 24px 60px -42px rgba(20,21,26,.35)}
+.case-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.case-no{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand-ink);background:var(--brand-soft);border:1px solid var(--brand-mid);padding:4px 11px;border-radius:999px}
+.part-b .case-no{color:#4A3CC4;background:var(--violet-soft);border-color:var(--violet-line)}
+.case-type{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.06em}
+.case h3{font-family:var(--serif);font-weight:900;font-size:clamp(21px,2.5vw,29px);line-height:1.32}
+.case h3 .sub{color:var(--ink3);font-weight:700;font-size:.72em;margin-left:8px}
+.case-lead{margin-top:10px;color:var(--ink2);max-width:880px;font-size:14.5px}
+.case-meta{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink2)}
+.case-meta b{color:var(--ink);font-weight:700;margin-right:4px}
+.case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px;margin-top:22px;align-items:start}
+.case-grid.even{grid-template-columns:1fr 1fr}
+.case-grid.single{grid-template-columns:1fr}
+
+.blk{margin-bottom:14px}
+.blk-t{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--ink3);margin-bottom:5px}
+.blk p{font-size:14.5px;color:var(--ink2)}
+.blk p b{color:var(--ink)}
+.blk ul{margin-top:2px}
+.blk li{position:relative;padding-left:16px;font-size:14px;color:var(--ink2);margin-bottom:5px}
+.blk li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--brand)}
+.part-b .blk li:before{background:var(--violet)}
+
+.res-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rstat{flex:1 1 140px;background:var(--green-soft);border:1px solid var(--green-line);border-radius:14px;padding:12px 15px}
+.rstat b{display:block;font-family:var(--serif);font-size:25px;color:var(--green);line-height:1.15;white-space:nowrap}
+.rstat span{display:block;font-size:12px;color:#2E6C52;margin-top:3px;line-height:1.4}
+.rstat i{display:block;font-style:normal;font-size:11px;color:var(--ink3);margin-top:3px}
+
+.review{margin-top:20px;padding:15px 20px;border-left:3px solid var(--brand);background:#FAF8F3;border-radius:0 14px 14px 0;font-size:14px;color:var(--ink2)}
+.part-b .review{border-left-color:var(--violet)}
+.review b{color:var(--ink);font-weight:800;margin-right:4px}
+
+/* 流程条 */
+.strip{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:20px}
+.strip .st{flex:1 1 150px;background:#FAF8F3;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.4}
+.strip .st i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--ink);width:20px;height:20px;border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.strip .ar{align-self:center;color:var(--ink3);font-size:14px;flex-shrink:0}
+.part-b .strip .st i{background:var(--violet)}
+
+/* ============================================================
+   交互演示公用
+   ============================================================ */
+.demo{background:#FAF8F3;border:1px solid var(--line);border-radius:20px;padding:20px}
+.demo-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.demo-h b{font-size:13px;font-weight:800}
+.demo-h span{font-size:11.5px;color:var(--ink3)}
+.demo-note{font-size:11.5px;color:var(--ink3);margin-top:12px;line-height:1.55}
+.detail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.detail .k{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--brand-ink);margin-bottom:4px}
+.part-b .detail .k{color:#4A3CC4}
+.detail h4{font-size:15.5px;font-weight:800;margin-bottom:5px;line-height:1.35}
+.detail p{font-size:13px;color:var(--ink2);line-height:1.62}
+.detail .pt{margin-top:10px;font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:9px}
+.detail .pt b{color:var(--ink)}
+
+/* ============================================================
+   A1：影视衍生内容页 线框图
+   ============================================================ */
+.wf-wrap{display:grid;grid-template-columns:212px 1fr;gap:16px;align-items:start}
+.wf-phone{background:#fff;border:1px solid var(--line);border-radius:20px;padding:11px 10px 12px;box-shadow:0 14px 30px -24px rgba(20,21,26,.5)}
+.wf-bar{width:56px;height:4px;border-radius:99px;background:#E4DFD3;margin:0 auto 9px}
+.wf-item{border:1.5px solid transparent;border-radius:11px;cursor:pointer;transition:.15s;position:relative;font-family:inherit;color:inherit}
+.wf-item:hover{border-color:var(--brand-mid)}
+.wf-item.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.wf-hero{display:block;width:100%;text-align:left;height:68px;border-radius:11px;background:linear-gradient(135deg,#2B2D36,#4A4E5C);color:rgba(255,255,255,.88);padding:8px 10px;font-size:11px;font-weight:700;line-height:1.35}
+.wf-hero small{display:block;font-weight:500;font-size:10px;color:rgba(255,255,255,.55);margin-top:2px}
+.wf-tabs{display:flex;gap:5px;margin-top:8px}
+.wf-tab{flex:1;text-align:center;font-size:11px;font-weight:700;padding:6px 0;border-radius:8px;background:#F2EFE8;color:var(--ink2);border:1.5px solid transparent;cursor:pointer;transition:.15s}
+.wf-tab:hover{border-color:var(--brand-mid)}
+.wf-tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.wf-feed{display:block;width:100%;text-align:left;margin-top:8px;padding:6px;border-radius:11px;cursor:pointer}
+.wf-feed .wf-feed-in{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wf-card{border:1px solid var(--line);border-radius:9px;padding:6px;background:#fff}
+.wf-cover{height:38px;border-radius:6px;margin-bottom:5px}
+.wf-cover.c1{background:linear-gradient(135deg,#FFD8CB,#FFB39B)}
+.wf-cover.c2{background:linear-gradient(135deg,#D9D4FF,#B9B0FF)}
+.wf-cover.c3{background:linear-gradient(135deg,#F5DFB0,#F2C97D)}
+.wf-cover.c4{background:linear-gradient(135deg,#C9E7D8,#9ED6BB)}
+.wf-line{height:4px;border-radius:99px;background:#E7E2D8}
+.wf-line + .wf-line{margin-top:4px}
+.wf-line.s{width:62%}
+.wf-cta{display:block;width:100%;margin-top:8px;border-radius:10px;background:var(--dark);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:8px 0;cursor:pointer;border:1.5px solid transparent;transition:.15s}
+.wf-cta:hover{border-color:var(--brand)}
+.wf-cta.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.wf-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:10.5px;color:var(--ink3)}
+.wf-legend i{font-style:normal;color:var(--brand-ink);font-weight:700}
+.wf-side{display:flex;flex-direction:column;gap:10px}
+.wf-tip{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.wf-tip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);display:inline-block;flex-shrink:0}
+
+/* ============================================================
+   A2：漏斗
+   ============================================================ */
+.fun-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.fun{display:flex;flex-direction:column;gap:7px;align-items:center;padding:4px 0}
+.fun-goal{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink3);margin-bottom:2px}
+.fun-step{display:flex;align-items:center;justify-content:space-between;gap:8px;width:var(--w,100%);min-width:150px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:.16s;text-align:left}
+.fun-step .fn{font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.08em;display:block}
+.fun-step .ft{font-size:15px;font-weight:800;display:block;line-height:1.3}
+.fun-step:hover{border-color:var(--brand-mid)}
+.fun-step.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(240,82,45,.12)}
+.fun-step.drop{border-style:dashed;border-color:#F0B45A}
+.fun-step.drop.on{border-style:solid;border-color:var(--brand)}
+.drop-b{font-size:10.5px;font-weight:800;color:#92540A;background:#FFF4DE;border:1px solid #F5DFB0;border-radius:999px;padding:3px 8px;white-space:nowrap;flex-shrink:0}
+.fun-arrow{font-size:12px;color:var(--ink3);line-height:1}
+.fun-detail{min-height:172px}
+.fun-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fb{font-size:11.5px;font-weight:700;color:var(--ink2);background:#F4F1E9;border-radius:999px;padding:4px 10px}
+.fb.hot{color:#92540A;background:#FFF4DE;border:1px solid #F5DFB0}
+
+/* ============================================================
+   A3：双侧策略图
+   ============================================================ */
+.strat{display:flex;flex-direction:column;align-items:center;gap:0}
+.snode{width:100%;max-width:520px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;text-align:left;cursor:pointer;transition:.16s}
+.snode:hover{border-color:var(--brand-mid)}
+.snode.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(240,82,45,.12)}
+.snode .sk{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--brand-ink);display:block;margin-bottom:2px}
+.snode .st{font-size:14.5px;font-weight:800;display:block;line-height:1.4}
+.snode .sd{font-size:12.5px;color:var(--ink2);display:block;margin-top:2px}
+.sarrow{width:2px;height:16px;background:var(--line);position:relative}
+.sarrow:after{content:"";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:4px solid transparent;border-top-color:#CFC8B8;border-bottom:none}
+.sbranch{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:2px}
+.sbranch .snode{max-width:none}
+.strat-res{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;width:100%}
+.strat-res .rstat{flex:1 1 96px;padding:10px 12px}
+.strat-res .rstat b{font-size:22px}
+.strat-res .rstat span{font-size:11.5px}
+.strat-detail{margin-top:14px;width:100%}
+
+/* ============================================================
+   B1：活动时间轴
+   ============================================================ */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:4px}
+.tl-step{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:11px 12px;cursor:pointer;transition:.15s;position:relative}
+.tl-step:hover{border-color:var(--violet-line)}
+.tl-step .tn{font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.08em}
+.tl-step .tt{font-size:13.5px;font-weight:800;margin-top:2px;line-height:1.35}
+.tl-step .tg{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:var(--ink3);background:#F3F0E8;border-radius:999px;padding:2px 8px}
+.tl-step.on{border-color:var(--violet);background:var(--violet-soft)}
+.tl-step.on .tg{color:#4A3CC4;background:#E4E0FF}
+.tl-step.on .tn{color:#4A3CC4}
+.tl-detail{margin-top:12px}
+.tl-progress{display:flex;gap:5px;margin-top:12px}
+.tl-progress i{flex:1;height:4px;border-radius:99px;background:var(--line);transition:.2s}
+.tl-progress i.on{background:var(--violet)}
+
+/* ============================================================
+   B2：需求闭环
+   ============================================================ */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lp{position:relative;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 14px 13px;cursor:pointer;transition:.15s}
+.lp:hover{border-color:var(--violet-line)}
+.lp.on{border-color:var(--violet);background:var(--violet-soft);box-shadow:0 0 0 3px rgba(101,86,216,.1)}
+.lp .ln{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink3)}
+.lp .ln i{font-style:normal;width:20px;height:20px;border-radius:7px;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:11px}
+.lp .lt{display:block;font-size:17px;font-weight:800;margin-top:7px;font-family:var(--serif)}
+.lp .ld{display:block;font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.loop-back{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:var(--ink3)}
+.loop-back .lb-line{flex:1;height:1px;border-top:1px dashed var(--line)}
+.loop-back b{font-weight:700;color:var(--ink2)}
+
+/* ============================================================
+   B3：Tab
+   ============================================================ */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink2);background:#F1EEE6;border:1px solid transparent;transition:.15s}
+.tab:hover{background:#fff;border-color:var(--line)}
+.tab.on{background:var(--ink);color:#fff}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.kv .kvi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.kv .kvi small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink3);margin-bottom:3px}
+.kv .kvi b{font-size:14px;font-weight:800;line-height:1.45}
+.kv .kvi.wide{grid-column:1/-1}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.chain .ci{flex:1 1 120px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;line-height:1.45}
+.chain .ci small{display:block;font-size:10.5px;color:var(--ink3);font-weight:800;letter-spacing:.08em;margin-bottom:2px}
+.chain .car{color:var(--ink3);font-size:14px;flex-shrink:0}
+
+/* ============================================================
+   收尾
+   ============================================================ */
+.take-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.take{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.take .tk{font-family:var(--serif);font-weight:900;font-size:30px;color:var(--brand);line-height:1}
+.take:nth-child(2) .tk{color:var(--violet)}
+.take:nth-child(3) .tk{color:var(--green)}
+.take h4{font-size:16.5px;font-weight:800;margin-top:8px}
+.take p{font-size:13.5px;color:var(--ink2);margin-top:6px}
+
+.decl{margin-top:18px;background:#FAF8F3;border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.decl h4{font-size:13px;font-weight:800;letter-spacing:.04em}
+.decl ul{margin-top:8px}
+.decl li{position:relative;padding-left:16px;font-size:13px;color:var(--ink2);margin-bottom:6px;line-height:1.6}
+.decl li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--ink3)}
+.decl li b{color:var(--ink)}
+
+.footer{border-top:1px solid var(--line);background:#F1EEE6}
+.footer .fin{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:26px 0;font-size:12.5px;color:var(--ink2)}
+.footer a{font-weight:700;color:var(--brand-ink)}
+.footer a:hover{text-decoration:underline}
+
+/* ============================================================
+   入场动效
+   ============================================================ */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:1060px){
+  .hero-metrics{grid-template-columns:repeat(3,1fr)}
+  .res-grid{grid-template-columns:repeat(4,1fr)}
+  .intern-grid{grid-template-columns:1fr}
+  .case-grid,.case-grid.even{grid-template-columns:1fr}
+  .take-grid{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .topnav .in{padding:0 18px;gap:10px}
+  .sec{padding:56px 0}
+  .sec-head{gap:12px}
+  .sec-no{font-size:36px}
+  .part-band{padding:26px 22px}
+  .case{padding:24px 20px}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:46px 0 40px}
+  .hero-metrics{grid-template-columns:repeat(2,1fr)}
+  .loop{grid-template-columns:repeat(2,1fr)}
+  .fun-wrap{grid-template-columns:1fr}
+  .wf-wrap{grid-template-columns:1fr}
+  .wf-phone{max-width:236px;margin:0 auto}
+  .sbranch{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+  .case-meta{gap:4px 14px}
+}
+@media (max-width:420px){
+  .tl{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:34px}
+}
+</style>
+</head><body>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="topnav">
+  <div class="in">
+    <a class="tn-brand" href="#top"><span class="tn-mark">实</span><span class="b-txt">章阳 · 实习项目作品集</span></a>
+    <nav class="tn-links" id="tnLinks">
+      <a href="#overview">概览</a>
+      <a href="#iqiyi">爱奇艺</a>
+      <a href="#weibo">微博</a>
+      <a href="#takeaways">收获</a>
+    </nav>
+    <a class="tn-back" href="../">主作品集 ↗</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-pills">
+      <span class="pill"><b>实习项目作品集</b> · 爱奇艺 × 微博</span>
+      <span class="pill">2024.07 – 2025.09</span>
+      <span class="pill">产品经理 / 运营实习</span>
+    </div>
+    <h1>
+      <span class="thin">INTERNSHIP CASE BOOK · 六个案例复盘</span>
+      两段实习<br>六个<em>产品与运营</em>案例
+    </h1>
+    <p class="hero-lead">2025 年夏天在爱奇艺做产品经理实习，2024 年夏天在微博做运营实习。这里把两段经历拆成 6 个可读的案例：每个案例都写清楚<b>当时面对什么问题、我做了什么、结果怎么样</b>，并配上可以点开的示意图。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#iqiyi">看爱奇艺 · 3 个产品案例 ↓</a>
+      <a class="btn ghost" href="#weibo">看微博 · 3 个运营案例 ↓</a>
+      <a class="btn ghost" href="../">回到主作品集 ↗</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="hm"><b>6<span>个</span></b><i>案例复盘</i></div>
+      <div class="hm"><b>2<span>段</span></b><i>互联网实习</i></div>
+      <div class="hm"><b>7<span>项</span></b><i>可量化结果</i></div>
+      <div class="hm"><b>+18<span>%</span></b><i>首周预约观看转化率</i></div>
+      <div class="hm"><b>+30<span>%</span></b><i>活动期间 GMV</i></div>
+      <div class="hm"><b>100<span>+</span></b><i>社群 · 一线反馈入口</i></div>
+    </div>
+    <p class="hero-note">说明：本页基于两段实习的真实经历整理，所有业务数据均引自个人简历；页面中的页面线框、漏斗与流程图为方法复盘的结构示意，不代表公司内部文档或线上页面截图，也不包含任何未公开信息。</p>
+  </div>
+</section>
+
+<!-- ================= 00 概览 ================= -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">00</div>
+      <div class="sh-main">
+        <div class="eyebrow">OVERVIEW</div>
+        <h2>先看全貌：两段实习，六个案例</h2>
+        <p class="sec-sub">一段在长视频平台做产品，一段在社交媒体平台做运营。两段经历里做的事情可以归成六个案例——前三个的关键词是「页面、漏斗、推荐」，后三个是「活动、需求、达人」。</p>
+      </div>
+    </div>
+
+    <div class="intern-grid">
+      <!-- 爱奇艺 -->
+      <div class="intern a rv">
+        <div class="intern-top">
+          <span class="intern-tag">PART A · 产品</span>
+          <span class="intern-time">2025.07 – 2025.09</span>
+        </div>
+        <h3>爱奇艺<small>产品经理实习生</small></h3>
+        <p class="intern-blurb">在长视频平台，围绕新业务页面、首播转化与会员推荐做的三件事。</p>
+        <div class="intern-list">
+          <a class="il" href="#a1">
+            <span class="il-no">A1</span>
+            <div class="il-body"><b>新业务页面设计与落地</b><span>新增影视衍生内容页（小说、漫画等周边内容）</span></div>
+            <span class="il-res">时长 +2.3%</span>
+          </a>
+          <a class="il" href="#a2">
+            <span class="il-no">A2</span>
+            <div class="il-body"><b>首播转化漏斗优化</b><span>拆解「预约 → 二次启动 → 曝光 → 首播」用户路径</span></div>
+            <span class="il-res">转化 +18%</span>
+          </a>
+          <a class="il" href="#a3">
+            <span class="il-no">A3</span>
+            <div class="il-body"><b>会员留存与内容推荐策略</b><span>调研付费月卡动机，产品 × 内容双侧优化</span></div>
+            <span class="il-res">uCTR +3.6%</span>
+          </a>
+        </div>
+        <a class="intern-more" href="#iqiyi">查看爱奇艺部分 →</a>
+      </div>
+
+      <!-- 微博 -->
+      <div class="intern b rv">
+        <div class="intern-top">
+          <span class="intern-tag">PART B · 运营</span>
+          <span class="intern-time">2024.07 – 2024.09</span>
+        </div>
+        <h3>微博<small>运营实习生</small></h3>
+        <p class="intern-blurb">在知识付费业务，围绕活动方案、用户需求与达人生态做的三件事。</p>
+        <div class="intern-list">
+          <a class="il" href="#b1">
+            <span class="il-no">B1</span>
+            <div class="il-body"><b>产品方案设计与迭代</b><span>独立发起知识付费活动产品方案，全程推进到复盘</span></div>
+            <span class="il-res">GMV +30%</span>
+          </a>
+          <a class="il" href="#b2">
+            <span class="il-no">B2</span>
+            <div class="il-body"><b>用户研究与需求闭环</b><span>服务商访谈 + 100+ 社群，整理需求清单并推动落地</span></div>
+            <span class="il-res">100+ 社群</span>
+          </a>
+          <a class="il" href="#b3">
+            <span class="il-no">B3</span>
+            <div class="il-body"><b>竞品分析与创作者生态建设</b><span>教育类达人方向：竞品结论 → 达人引入 → 数据跟踪</span></div>
+            <span class="il-res">20+ 博主</span>
+          </a>
+        </div>
+        <a class="intern-more" href="#weibo">查看微博部分 →</a>
+      </div>
+    </div>
+
+    <!-- 七个结果 -->
+    <div class="res-band rv">
+      <h4>七个可量化的结果<small>全部取自简历中的实习经历描述</small></h4>
+      <div class="res-grid">
+        <div class="rg"><b>+2.3%</b><span>人均使用时长</span><i>爱奇艺 · A1</i></div>
+        <div class="rg"><b>+1.6%</b><span>子业务收入</span><i>爱奇艺 · A1</i></div>
+        <div class="rg"><b>+18%</b><span>新片首周预约用户观看转化率</span><i>爱奇艺 · A2</i></div>
+        <div class="rg"><b>+3.6%</b><span>推荐位点击率 uCTR</span><i>爱奇艺 · A3</i></div>
+        <div class="rg"><b>+0.8%</b><span>人均播放时长</span><i>爱奇艺 · A3</i></div>
+        <div class="rg"><b>+0.9%</b><span>正片首播 UV</span><i>爱奇艺 · A3</i></div>
+        <div class="rg"><b>+30%</b><span>活动期间 GMV（较上一周期）</span><i>微博 · B1</i></div>
+      </div>
+    </div>
+
+    <p class="ov-note">怎么读：每个案例的结构都一样——<b>背景 → 我做了什么 → 怎么做的 → 结果 → 复盘</b>。页面里的线框图、漏斗、流程节点都可以点击，查看每一步的说明。</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     PART A · 爱奇艺
+     ============================================================ -->
+<section class="sec alt" id="iqiyi">
+  <div class="wrap">
+    <div class="part-band a rv">
+      <div class="pb-top"><span>PART A · PRODUCT</span><span class="pb-time">2025.07 – 2025.09 · 北京爱奇艺科技有限公司</span></div>
+      <h2>爱奇艺<small>产品经理实习生</small></h2>
+      <p class="p-desc">在长视频平台，围绕新业务页面、首播转化与会员推荐做的三件事：一个从 0 到 1 的衍生内容页、一条首播转化漏斗、一套会员推荐策略。</p>
+      <div class="p-chips">
+        <span class="p-chip">页面设计</span><span class="p-chip">需求文档</span><span class="p-chip">跨团队协作</span>
+        <span class="p-chip">漏斗分析</span><span class="p-chip">用户调研</span><span class="p-chip">推荐策略</span>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <article class="case rv" id="a1">
+      <div class="case-top">
+        <span class="case-no">案例 01 · A1</span>
+        <span class="case-type">新业务页面 / 从 0 到 1</span>
+      </div>
+      <h3>新业务页面设计与落地<span class="sub">新增「影视衍生内容页」</span></h3>
+      <p class="case-lead">主负责新增的影视衍生内容页——承载小说、漫画等多元周边内容，引导用户消费衍生内容；输出页面原型与需求文档，并联动设计、研发与内容团队推动上线。</p>
+      <div class="case-meta">
+        <span><b>角色</b>主负责</span>
+        <span><b>交付物</b>页面原型 · 需求文档</span>
+        <span><b>协作方</b>设计 · 研发 · 内容团队</span>
+        <span><b>结果</b>人均使用时长 +2.3% · 子业务收入 +1.6%</span>
+      </div>
+
+      <div class="case-grid">
+        <div>
+          <div class="blk">
+            <div class="blk-t">背景 / CONTEXT</div>
+            <p>平台要新增一个<b>影视衍生内容页</b>，用来承载小说、漫画等多元的周边内容，并引导用户消费这些衍生内容。这是一个新业务的页面，从页面长什么样、每个模块为什么存在，都需要先想清楚。</p>
+          </div>
+          <div class="blk">
+            <div class="blk-t">我做了什么 / WHAT I DID</div>
+            <ul>
+              <li>输出<b>页面原型</b>与<b>需求文档</b>，把页面结构与规则讲清楚</li>
+              <li>联动<b>设计、研发与内容团队</b>，推动页面按排期上线</li>
+              <li>上线后关注用户对衍生内容的消费表现</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <div class="blk-t">结果 / RESULT</div>
+            <div class="res-row">
+              <div class="rstat"><b>+2.3%</b><span>人均使用时长</span><i>上线后带动</i></div>
+              <div class="rstat"><b>+1.6%</b><span>子业务收入</span><i>上线后带动</i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 可点击线框示意 -->
+        <div class="demo">
+          <div class="demo-h"><b>影视衍生内容页 · 结构示意</b><span>点击左侧模块查看说明</span></div>
+          <div class="wf-wrap">
+            <div class="wf-phone" aria-label="影视衍生内容页结构示意">
+              <div class="wf-bar"></div>
+              <button class="wf-item wf-hero" data-wf="hero" type="button">影视剧集 · 头图区<small>剧集信息 / 入口</small></button>
+              <div class="wf-tabs">
+                <button class="wf-tab on" data-wf="novel" type="button">小说</button>
+                <button class="wf-tab" data-wf="comic" type="button">漫画</button>
+                <button class="wf-tab" data-wf="goods" type="button">周边</button>
+              </div>
+              <button class="wf-item wf-feed" data-wf="feed" type="button">
+                <span class="wf-feed-in">
+                  <span class="wf-card"><span class="wf-cover c1" style="display:block"></span><span class="wf-line" style="display:block"></span><span class="wf-line s" style="display:block"></span></span>
+                  <span class="wf-card"><span class="wf-cover c2" style="display:block"></span><span class="wf-line" style="display:block"></span><span class="wf-line s" style="display:block"></span></span>
+                  <span class="wf-card"><span class="wf-cover c3" style="display:block"></span><span class="wf-line" style="display:block"></span><span class="wf-line s" style="display:block"></span></span>
+                  <span class="wf-card"><span class="wf-cover c4" style="display:block"></span><span class="wf-line" style="display:block"></span><span class="wf-line s" style="display:block"></span></span>
+                </span>
+              </button>
+              <button class="wf-cta" data-wf="cta" type="button">去阅读 / 去看看 →</button>
+            </div>
+            <div class="wf-side">
+              <div class="wf-tip">点一下左边任意模块</div>
+              <div class="detail" id="wfDetail">
+                <div class="k" id="wfK">页面结构 · 示意</div>
+                <h4 id="wfH">影视衍生内容页</h4>
+                <p id="wfP">这个页面要同时回答两件事：给用户看什么（小说、漫画等多元周边内容），以及让用户做什么（消费衍生内容）。点击左侧模块，逐块查看。</p>
+                <div class="pt" id="wfPt"><b>我的交付：</b>页面原型 + 需求文档，并把设计、研发、内容团队拉到同一张图上。</div>
+              </div>
+            </div>
+          </div>
+          <p class="demo-note">注：以上为页面结构示意，用于说明各模块的产品考虑，不是线上原稿或内部文档截图。</p>
+        </div>
+      </div>
+
+      <div class="strip">
+        <span class="st"><i>1</i>输出页面原型与需求文档</span><span class="ar">→</span>
+        <span class="st"><i>2</i>联动设计 / 研发 / 内容团队</span><span class="ar">→</span>
+        <span class="st"><i>3</i>页面落地上线</span><span class="ar">→</span>
+        <span class="st"><i>4</i>人均使用时长 +2.3% · 子业务收入 +1.6%</span>
+      </div>
+      <div class="review"><b>复盘</b>做新业务页面，产品要先回答清楚每个模块「为什么存在」——原型和需求文档就是团队的共同语言；上线之后，真正要盯的是用户有没有去消费衍生内容。</div>
+    </article><!-- A2 -->
+    <article class="case rv" id="a2">
+      <div class="case-top">
+        <span class="case-no">案例 02 · A2</span>
+        <span class="case-type">用户路径 / 漏斗分析 / 增长</span>
+      </div>
+      <h3>首播转化漏斗优化<span class="sub">让预约用户真的看到新片</span></h3>
+      <p class="case-lead">以新片首播观看为目标，拆解「预约 → 二次启动 → 曝光 → 首播」的用户路径，定位预约用户在启动和曝光环节的流失点，通过优化站外引流与触达策略，使新片首周预约用户观看转化率提升 18%。</p>
+      <div class="case-meta">
+        <span><b>目标</b>新片首播观看</span>
+        <span><b>方法</b>路径拆解 · 漏斗分析</span>
+        <span><b>动作</b>站外引流 · 触达策略</span>
+        <span><b>结果</b>首周预约用户观看转化率 +18%</span>
+      </div>
+
+      <div class="case-grid">
+        <!-- 可点击漏斗 -->
+        <div class="demo">
+          <div class="demo-h"><b>首播转化路径 · 四段漏斗</b><span>点击每个环节查看说明</span></div>
+          <div class="fun">
+            <div class="fun-goal">GOAL · 新片首播观看</div>
+            <button class="fun-step on" data-fun="s1" style="--w:100%" type="button">
+              <span><span class="fn">01</span><span class="ft">预约</span></span>
+            </button>
+            <span class="fun-arrow">↓</span>
+            <button class="fun-step drop" data-fun="s2" style="--w:84%" type="button">
+              <span><span class="fn">02</span><span class="ft">二次启动</span></span>
+              <span class="drop-b">流失点</span>
+            </button>
+            <span class="fun-arrow">↓</span>
+            <button class="fun-step drop" data-fun="s3" style="--w:66%" type="button">
+              <span><span class="fn">03</span><span class="ft">曝光</span></span>
+              <span class="drop-b">流失点</span>
+            </button>
+            <span class="fun-arrow">↓</span>
+            <button class="fun-step" data-fun="s4" style="--w:48%" type="button">
+              <span><span class="fn">04</span><span class="ft">首播</span></span>
+            </button>
+          </div>
+          <p class="demo-note">注：环节宽度仅为示意，不代表真实比例或具体转化数值；虚线与「流失点」标记表示本次拆解定位到的流失环节。</p>
+        </div>
+
+        <div class="wf-side">
+          <div class="detail fun-detail" id="funDetail">
+            <div class="k" id="funK">环节 01</div>
+            <h4 id="funH">预约</h4>
+            <p id="funP">用户对新片产生观看意愿并预约——这是整条路径的起点，也是后续所有转化动作的基础。</p>
+            <div class="pt" id="funPt"><b>关注：</b>预约规模从哪里来，哪些用户愿意预约。</div>
+          </div>
+          <div class="wf-tip">每个环节都要能被定义、被观测</div>
+          <div class="fun-badge-row">
+            <span class="fb">预约</span><span class="fb hot">二次启动 · 流失点</span><span class="fb hot">曝光 · 流失点</span><span class="fb">首播</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <span class="st"><i>1</i>拆解用户路径：预约 → 二次启动 → 曝光 → 首播</span><span class="ar">→</span>
+        <span class="st"><i>2</i>定位流失点：启动环节、曝光环节</span><span class="ar">→</span>
+        <span class="st"><i>3</i>优化站外引流与触达策略</span><span class="ar">→</span>
+        <span class="st"><i>4</i>首周预约用户观看转化率 +18%</span>
+      </div>
+      <div class="review"><b>复盘</b>漏斗不只是画图。它的价值在于把一个「新片首播观看」的目标，拆成每一环都可以定义、可以观测的路径，再逐段去找流失点——先知道用户在哪一步掉队，策略才有的放矢。</div>
+    </article>
+
+    <!-- A3 -->
+    <article class="case rv" id="a3">
+      <div class="case-top">
+        <span class="case-no">案例 03 · A3</span>
+        <span class="case-type">用户调研 / 会员留存 / 推荐策略</span>
+      </div>
+      <h3>会员留存与内容推荐策略<span class="sub">从付费月卡的动机出发</span></h3>
+      <p class="case-lead">围绕会员付费与留存，通过用户调研提炼付费月卡的典型行为与付费动机，再从产品策略与内容策略两侧同时优化推荐播单、强化新片种草。</p>
+      <div class="case-meta">
+        <span><b>主题</b>会员付费与留存</span>
+        <span><b>方法</b>用户调研</span>
+        <span><b>动作</b>产品策略 × 内容策略</span>
+        <span><b>结果</b>uCTR +3.6% · 人均播放时长 +0.8% · 正片首播 UV +0.9%</span>
+      </div>
+
+      <div class="case-grid">
+        <div>
+          <div class="blk">
+            <div class="blk-t">背景 / CONTEXT</div>
+            <p>会员付费与留存是长视频平台的长期课题。要提升的不只是一个数字，而是「用户为什么愿意为会员付费、又为什么愿意持续看下去」。</p>
+          </div>
+          <div class="blk">
+            <div class="blk-t">我做了什么 / WHAT I DID</div>
+            <ul>
+              <li>做<b>用户调研</b>：提炼付费月卡的<b>典型行为</b>与<b>付费动机</b></li>
+              <li><b>产品策略侧</b>：优化推荐播单，让推荐更贴近付费月卡用户的偏好</li>
+              <li><b>内容策略侧</b>：强化新片种草，提前把用户对新片的兴趣养起来</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <div class="blk-t">结果 / RESULT</div>
+            <div class="res-row">
+              <div class="rstat"><b>+3.6%</b><span>推荐位点击率 uCTR</span></div>
+              <div class="rstat"><b>+0.8%</b><span>人均播放时长</span></div>
+              <div class="rstat"><b>+0.9%</b><span>正片首播 UV</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 双侧策略图 -->
+        <div class="demo">
+          <div class="demo-h"><b>从调研到双侧策略 · 结构示意</b><span>点击节点查看说明</span></div>
+          <div class="strat">
+            <button class="snode on" data-st="research" type="button">
+              <span class="sk">STEP 01 · 调研</span>
+              <span class="st">用户调研</span>
+              <span class="sd">提炼：付费月卡的典型行为 + 付费动机</span>
+            </button>
+            <span class="sarrow"></span>
+            <div class="sbranch">
+              <button class="snode" data-st="product" type="button">
+                <span class="sk">STEP 02A · 产品策略侧</span>
+                <span class="st">优化推荐播单</span>
+                <span class="sd">把合适的内容放到用户面前</span>
+              </button>
+              <button class="snode" data-st="content" type="button">
+                <span class="sk">STEP 02B · 内容策略侧</span>
+                <span class="st">强化新片种草</span>
+                <span class="sd">让用户提前对新片产生兴趣</span>
+              </button>
+            </div>
+            <div class="strat-res">
+              <div class="rstat"><b>+3.6%</b><span>推荐位点击率 uCTR</span></div>
+              <div class="rstat"><b>+0.8%</b><span>人均播放时长</span></div>
+              <div class="rstat"><b>+0.9%</b><span>正片首播 UV</span></div>
+            </div>
+          </div>
+          <div class="detail strat-detail" id="stratDetail">
+            <div class="k" id="stratK">STEP 01 · 调研</div>
+            <h4 id="stratH">用户调研</h4>
+            <p id="stratP">围绕会员付费与留存，通过用户调研提炼付费月卡的典型行为与付费动机——先弄清楚他们什么时候愿意付费、因为什么留下来。</p>
+          </div>
+          <p class="demo-note">注：以上为策略结构示意，用于说明调研结论与两侧动作之间的关系。</p>
+        </div>
+      </div>
+
+      <div class="review"><b>复盘</b>推荐策略不是「把内容推出去」这么简单。先搞清楚用户为什么付费、什么时候愿意看，再看产品侧（推什么）和内容侧（怎么种草）能不能对上——两侧同时使劲，效果才稳。</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================
+     PART B · 微博
+     ============================================================ -->
+<section class="sec" id="weibo">
+  <div class="wrap">
+    <div class="part-band b rv">
+      <div class="pb-top"><span>PART B · OPERATIONS</span><span class="pb-time">2024.07 – 2024.09 · 北京微博股份有限公司</span></div>
+      <h2>微博<small>运营实习生</small></h2>
+      <p class="p-desc">在微博的知识付费业务，围绕活动方案、用户需求与达人生态做的三件事：独立发起一场活动、把 100+ 社群的声音变成需求清单、把教育类达人引进来并跟下去。</p>
+      <div class="p-chips">
+        <span class="p-chip">活动策划</span><span class="p-chip">数据埋点</span><span class="p-chip">效果复盘</span>
+        <span class="p-chip">服务商访谈</span><span class="p-chip">社群运营</span><span class="p-chip">竞品分析</span><span class="p-chip">达人生态</span>
+      </div>
+    </div>
+
+    <!-- B1 -->
+    <article class="case rv" id="b1">
+      <div class="case-top">
+        <span class="case-no">案例 04 · B1</span>
+        <span class="case-type">活动产品方案 / 项目推进</span>
+      </div>
+      <h3>产品方案设计与迭代<span class="sub">独立发起一场知识付费活动</span></h3>
+      <p class="case-lead">面向知识付费业务独立发起活动产品方案：完成需求调研、目标拆解、玩法与规则设计、方案评审及上线推进；主导活动预热、数据埋点与效果复盘。</p>
+      <div class="case-meta">
+        <span><b>角色</b>独立发起</span>
+        <span><b>链路</b>需求调研 → 方案评审 → 上线推进 → 效果复盘</span>
+        <span><b>结果</b>活动期间 GMV 较上一周期 +30%</span>
+      </div>
+
+      <div class="case-grid single">
+        <div class="demo">
+          <div class="demo-h"><b>一场知识付费活动的完整流程 · 8 步</b><span>点击任意步骤查看说明</span></div>
+          <div class="tl" id="tlSteps">
+            <button class="tl-step on" data-tl="0" type="button"><span class="tn">STEP 01</span><span class="tt">需求调研</span><br><span class="tg">方案</span></button>
+            <button class="tl-step" data-tl="1" type="button"><span class="tn">STEP 02</span><span class="tt">目标拆解</span><br><span class="tg">方案</span></button>
+            <button class="tl-step" data-tl="2" type="button"><span class="tn">STEP 03</span><span class="tt">玩法与规则设计</span><br><span class="tg">方案</span></button>
+            <button class="tl-step" data-tl="3" type="button"><span class="tn">STEP 04</span><span class="tt">方案评审</span><br><span class="tg">推进</span></button>
+            <button class="tl-step" data-tl="4" type="button"><span class="tn">STEP 05</span><span class="tt">上线推进</span><br><span class="tg">推进</span></button>
+            <button class="tl-step" data-tl="5" type="button"><span class="tn">STEP 06</span><span class="tt">活动预热</span><br><span class="tg">上线</span></button>
+            <button class="tl-step" data-tl="6" type="button"><span class="tn">STEP 07</span><span class="tt">数据埋点</span><br><span class="tg">上线</span></button>
+            <button class="tl-step" data-tl="7" type="button"><span class="tn">STEP 08</span><span class="tt">效果复盘</span><br><span class="tg">复盘</span></button>
+          </div>
+          <div class="tl-progress" id="tlProg"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="detail tl-detail" id="tlDetail">
+            <div class="k" id="tlK">STEP 01 · 方案阶段</div>
+            <h4 id="tlH">需求调研</h4>
+            <p id="tlP">动手设计之前先做需求调研：了解知识付费业务的背景、用户与商家的真实诉求，作为整场活动的出发点。</p>
+          </div>
+          <p class="demo-note">注：流程按简历描述梳理；每一步的具体工作内容以方法复盘的口吻说明。</p>
+        </div>
+      </div>
+
+      <div class="res-row">
+        <div class="rstat" style="flex:1 1 220px"><b>+30%</b><span>活动期间 GMV · 较上一周期提升</span><i>主导活动预热、数据埋点与效果复盘</i></div>
+      </div>
+      <div class="review"><b>复盘</b>独立发起一个活动方案，意味着要自己把「为什么做 → 目标是什么 → 怎么玩 → 怎么上线 → 怎么复盘」整条链路想完整。方案评审和上线推进拼的不是点子，是把事情推动落地的能力。</div>
+    </article><!-- B2 -->
+    <article class="case rv" id="b2">
+      <div class="case-top">
+        <span class="case-no">案例 05 · B2</span>
+        <span class="case-type">用户研究 / 需求管理 / 社群运营</span>
+      </div>
+      <h3>用户研究与需求闭环<span class="sub">把 100+ 社群的声音变成需求清单</span></h3>
+      <p class="case-lead">对接知识付费服务商开展需求访谈，同时运营 100+ 社群作为一线用户反馈入口；负责内容触达、问题定位、流量投放与直播数据诊断，把收集到的高频诉求整理为需求清单，推动流程与功能优化并跟进落地。</p>
+      <div class="case-meta">
+        <span><b>反馈入口</b>服务商需求访谈 + 100+ 社群</span>
+        <span><b>日常工作</b>内容触达 · 问题定位 · 流量投放 · 直播数据诊断</span>
+        <span><b>产出</b>高频诉求 → 需求清单 → 推动落地</span>
+      </div>
+
+      <div class="case-grid single">
+        <div class="demo">
+          <div class="demo-h"><b>需求闭环 · 四步</b><span>点击每一步查看说明</span></div>
+          <div class="loop" id="loopSteps">
+            <button class="lp on" data-lp="0" type="button">
+              <span class="ln"><i>1</i>COLLECT</span>
+              <span class="lt">收集</span>
+              <span class="ld">服务商需求访谈<br>+ 运营 100+ 社群</span>
+            </button>
+            <button class="lp" data-lp="1" type="button">
+              <span class="ln"><i>2</i>DIAGNOSE</span>
+              <span class="lt">诊断</span>
+              <span class="ld">内容触达 · 问题定位<br>流量投放 · 直播数据诊断</span>
+            </button>
+            <button class="lp" data-lp="2" type="button">
+              <span class="ln"><i>3</i>ORGANIZE</span>
+              <span class="lt">整理</span>
+              <span class="ld">高频诉求<br>→ 需求清单</span>
+            </button>
+            <button class="lp" data-lp="3" type="button">
+              <span class="ln"><i>4</i>LAND</span>
+              <span class="lt">落地</span>
+              <span class="ld">推动流程与功能优化<br>并跟进落地</span>
+            </button>
+          </div>
+          <div class="loop-back"><span class="lb-line"></span><b>落地之后，继续在社群里听下一轮反馈</b><span class="lb-line"></span></div>
+          <div class="detail tl-detail" id="lpDetail">
+            <div class="k" id="lpK">STEP 01 · COLLECT</div>
+            <h4 id="lpH">收集</h4>
+            <p id="lpP">两个反馈入口：一是对接知识付费服务商，开展需求访谈；二是运营 100+ 社群，作为一线用户反馈的入口。</p>
+          </div>
+          <p class="demo-note">注：以上为需求闭环的方法示意，不代表公司内部需求清单原文。</p>
+        </div>
+      </div>
+
+      <div class="review"><b>复盘</b>做用户研究最容易停在「听到了什么」。把高频诉求整理成需求清单、再推动流程与功能优化并跟进落地，才算走完一个闭环——社群是入口，落地才是终点。</div>
+    </article>
+
+    <!-- B3 -->
+    <article class="case rv" id="b3">
+      <div class="case-top">
+        <span class="case-no">案例 06 · B3</span>
+        <span class="case-type">竞品分析 / 达人生态 / 数据跟踪</span>
+      </div>
+      <h3>竞品分析与创作者生态建设<span class="sub">教育类达人方向</span></h3>
+      <p class="case-lead">调研平台及竞品在教育类达人方向的产品策略与运营机制，输出竞品分析结论并支撑达人引入决策，推动 20+ 优质博主入驻；搭建达人直播数据跟踪机制，定期输出复盘报告，为后续产品与流量策略提供依据。</p>
+      <div class="case-meta">
+        <span><b>方向</b>教育类达人</span>
+        <span><b>产出</b>竞品分析结论 · 达人引入 · 直播数据跟踪机制</span>
+        <span><b>结果</b>推动 20+ 优质博主入驻</span>
+      </div>
+
+      <div class="case-grid single">
+        <div class="demo">
+          <div class="demo-h"><b>从分析到生态 · 三个模块</b><span>点击切换查看</span></div>
+          <div class="tabs" id="b3Tabs">
+            <button class="tab on" data-b3="0" type="button">01 竞品分析</button>
+            <button class="tab" data-b3="1" type="button">02 达人引入</button>
+            <button class="tab" data-b3="2" type="button">03 数据跟踪</button>
+          </div>
+          <div class="tabpane on" data-pane="0">
+            <div class="kv">
+              <div class="kvi"><small>调研范围</small><b>平台及竞品</b></div>
+              <div class="kvi"><small>方向</small><b>教育类达人</b></div>
+              <div class="kvi"><small>调研内容</small><b>产品策略 · 运营机制</b></div>
+              <div class="kvi"><small>产出</small><b>竞品分析结论</b></div>
+            </div>
+          </div>
+          <div class="tabpane" data-pane="1">
+            <div class="chain">
+              <div class="ci"><small>INPUT</small>竞品分析结论</div>
+              <span class="car">→</span>
+              <div class="ci"><small>DECISION</small>支撑达人引入决策</div>
+              <span class="car">→</span>
+              <div class="ci"><small>RESULT</small>推动 20+ 优质博主入驻</div>
+            </div>
+          </div>
+          <div class="tabpane" data-pane="2">
+            <div class="chain">
+              <div class="ci"><small>SET UP</small>搭建达人直播数据跟踪机制</div>
+              <span class="car">→</span>
+              <div class="ci"><small>ROUTINE</small>定期输出复盘报告</div>
+              <span class="car">→</span>
+              <div class="ci"><small>VALUE</small>为后续产品与流量策略提供依据</div>
+            </div>
+          </div>
+          <p class="demo-note">注：以上为工作方法的结构示意，不代表内部文档原文。</p>
+        </div>
+      </div>
+
+      <div class="res-row">
+        <div class="rstat" style="flex:1 1 220px"><b>20+</b><span>优质博主入驻 · 由竞品分析结论支撑达人引入决策</span></div>
+      </div>
+      <div class="review"><b>复盘</b>做达人生态，不是「把人拉进来」就结束了：先用竞品分析回答「引入谁、为什么」，再用数据跟踪机制持续看「引入了之后怎么样」——分析、引入、跟踪，三件事连起来才叫生态建设。</div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 收获 ================= -->
+<section class="sec alt" id="takeaways">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">07</div>
+      <div class="sh-main">
+        <div class="eyebrow">TAKEAWAYS</div>
+        <h2>带走的三个能力</h2>
+        <p class="sec-sub">两段实习、六个案例，沉淀下来的不只是简历上的几行字，而是三类可以带到下一份工作里的能力。</p>
+      </div>
+    </div>
+
+    <div class="take-grid">
+      <div class="take rv">
+        <div class="tk">01</div>
+        <h4>产品｜从页面到策略</h4>
+        <p>能独立输出页面原型与需求文档，也能拆用户路径、做漏斗分析、用调研结论支撑推荐策略——把想法落成可上线的方案。</p>
+      </div>
+      <div class="take rv">
+        <div class="tk">02</div>
+        <h4>运营｜从活动到闭环</h4>
+        <p>能独立发起活动产品方案，懂目标拆解、玩法与规则设计、数据埋点与效果复盘；用需求清单把用户声音推进落地。</p>
+      </div>
+      <div class="take rv">
+        <div class="tk">03</div>
+        <h4>协作｜把多方拉到同一张图上</h4>
+        <p>和设计、研发、内容团队一起推动上线；和服务商、社群用户保持沟通——产品与运营的工作，本质是和不同的人对齐同一件事。</p>
+      </div>
+    </div>
+
+    <div class="decl rv">
+      <h4>关于本作品集</h4>
+      <ul>
+        <li><b>数据来源：</b>页面中的业务数据（+2.3%、+1.6%、+18%、+3.6%、+0.8%、+0.9%、+30%、100+ 社群、20+ 博主）均引自个人简历中的实习经历描述。</li>
+        <li><b>示意说明：</b>页面中的页面线框、漏斗形状与流程节点均为方法复盘的结构示意，不代表公司内部文档或线上页面截图。</li>
+        <li><b>保密说明：</b>本页不包含任何公司内部资料、用户数据与未公开信息。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap fin">
+    <div><b>章阳 · 实习项目作品集</b>　|　爱奇艺 × 微博 · 六个案例复盘 · 2024.07 – 2025.09</div>
+    <div><a href="../">← 返回主作品集</a></div>
+  </div>
+</footer><script>
+/* ============================================================
+   1. A1 · 影视衍生内容页 线框交互
+   ============================================================ */
+(function(){
+  var WF = {
+    hero: {k:'页面入口 · ENTRY', h:'影视剧集 · 头图区', p:'衍生内容页承接自影视剧集：用户对剧集 IP 产生兴趣的地方，就是衍生内容最自然的入口。页面第一屏要先让用户明白「这里和这部剧有关」。', pt:'<b>页面原型要回答：</b>首屏的信息层级——剧集信息在上，衍生内容在下。'},
+    novel: {k:'内容模块 01 · NOVEL', h:'小说', p:'小说是影视衍生内容的第一类载体：看完剧还意犹未尽的用户，会愿意回到文字里继续读这个故事。', pt:'<b>页面原型要回答：</b>小说卡片的封面、标题、类型要一眼可读。'},
+    comic: {k:'内容模块 02 · COMIC', h:'漫画', p:'漫画等多元周边内容同页承载，形成「剧集 + 衍生」的内容矩阵，让不同偏好的用户都能找到想看的。', pt:'<b>需求文档要写清：</b>不同内容类型怎么在同一个页面共存、怎么分类。'},
+    goods: {k:'内容模块 03 · GOODS', h:'周边', p:'周边同样是衍生内容的一部分——页面不只服务「看」，也服务「消费」。', pt:'对应简历原文：承载小说、漫画等多元周边内容。'},
+    feed: {k:'内容卡片 · FEED', h:'多元周边内容卡片', p:'卡片区是用户消费衍生内容的落点：先让用户愿意点，才谈得上后面的消费与收入。', pt:'<b>关键：</b>卡片是「看到」到「点进去」之间的那一步。'},
+    cta: {k:'目标动作 · CTA', h:'引导消费衍生内容', p:'整个页面的最终目标：不只让用户「看到」衍生内容，而是引导他去消费。', pt:'<b>上线后观测：</b>人均使用时长 +2.3%、子业务收入 +1.6%。'}
+  };
+  var els = document.querySelectorAll('[data-wf]');
+  var K = document.getElementById('wfK'), H = document.getElementById('wfH'), P = document.getElementById('wfP'), PT = document.getElementById('wfPt');
+  els.forEach(function(el){
+    el.addEventListener('click', function(){
+      var d = WF[el.getAttribute('data-wf')];
+      if(!d) return;
+      els.forEach(function(x){ x.classList.remove('on'); });
+      el.classList.add('on');
+      K.textContent = d.k; H.textContent = d.h; P.textContent = d.p; PT.innerHTML = d.pt;
+    });
+  });
+})();
+
+/* ============================================================
+   2. A2 · 首播漏斗交互
+   ============================================================ */
+(function(){
+  var FUN = {
+    s1: {k:'环节 01 · 预约', h:'预约', p:'用户对新片产生观看意愿并预约——这是整条路径的起点，也是后续所有转化动作的基础。', pt:'<b>关注：</b>预约规模从哪里来、哪些用户愿意预约。'},
+    s2: {k:'环节 02 · 流失点', h:'二次启动', p:'预约之后，用户是否在首播前再次打开 App？拆解路径后发现：预约用户在这一环出现流失。', pt:'<b>对应动作：</b>优化站外引流与触达策略，把预约的用户「叫回来」。'},
+    s3: {k:'环节 03 · 流失点', h:'曝光', p:'用户启动之后，新片的信息有没有真正出现在他眼前？拆解发现：曝光环节同样存在流失。', pt:'<b>对应动作：</b>优化触达策略，让预约的新片被看见。'},
+    s4: {k:'环节 04 · 目标终点', h:'首播', p:'目标终点：用户在新片首播时真正观看——整条漏斗唯一的目的。', pt:'<b>结果：</b>新片首周预约用户观看转化率 +18%。'}
+  };
+  var steps = document.querySelectorAll('[data-fun]');
+  var K = document.getElementById('funK'), H = document.getElementById('funH'), P = document.getElementById('funP'), PT = document.getElementById('funPt');
+  steps.forEach(function(el){
+    el.addEventListener('click', function(){
+      var d = FUN[el.getAttribute('data-fun')];
+      if(!d) return;
+      steps.forEach(function(x){ x.classList.remove('on'); });
+      el.classList.add('on');
+      K.textContent = d.k; H.textContent = d.h; P.textContent = d.p; PT.innerHTML = d.pt;
+    });
+  });
+})();
+
+/* ============================================================
+   3. A3 · 双侧策略图交互
+   ============================================================ */
+(function(){
+  var ST = {
+    research: {k:'STEP 01 · 调研', h:'用户调研', p:'围绕会员付费与留存，通过用户调研提炼付费月卡的典型行为与付费动机——先弄清楚用户什么时候愿意付费、又因为什么留下来。'},
+    product: {k:'STEP 02A · 产品策略侧', h:'优化推荐播单', p:'产品策略侧：用调研得到的典型行为与付费动机反推推荐策略——优化推荐播单，把合适的内容放到用户面前。'},
+    content: {k:'STEP 02B · 内容策略侧', h:'强化新片种草', p:'内容策略侧：强化新片种草——用内容给新片提前加热，让用户在看之前就产生兴趣。'}
+  };
+  var nodes = document.querySelectorAll('[data-st]');
+  var K = document.getElementById('stratK'), H = document.getElementById('stratH'), P = document.getElementById('stratP');
+  nodes.forEach(function(el){
+    el.addEventListener('click', function(){
+      var d = ST[el.getAttribute('data-st')];
+      if(!d) return;
+      nodes.forEach(function(x){ x.classList.remove('on'); });
+      el.classList.add('on');
+      K.textContent = d.k; H.textContent = d.h; P.textContent = d.p;
+    });
+  });
+})();
+
+/* ============================================================
+   4. B1 · 活动时间轴交互
+   ============================================================ */
+(function(){
+  var TL = [
+    {k:'STEP 01 · 方案阶段', h:'需求调研', p:'动手设计前先做需求调研：了解知识付费业务的背景、用户与商家的真实诉求，把它作为整场活动的出发点。'},
+    {k:'STEP 02 · 方案阶段', h:'目标拆解', p:'把活动目标拆成可执行、可衡量的子目标——目标清楚了，后面的玩法设计才有依据。'},
+    {k:'STEP 03 · 方案阶段', h:'玩法与规则设计', p:'设计活动的玩法与规则：用户怎么参与、怎么获得奖励、规则边界在哪里。'},
+    {k:'STEP 04 · 推进阶段', h:'方案评审', p:'带着完整方案参加评审：把方案讲清楚，并根据评审意见完成修改。'},
+    {k:'STEP 05 · 推进阶段', h:'上线推进', p:'按排期推进上线：协调设计、研发与资源位，把纸面上的方案变成线上活动。'},
+    {k:'STEP 06 · 上线阶段', h:'活动预热', p:'主导活动预热：在活动正式开始前，把用户的注意力聚起来。'},
+    {k:'STEP 07 · 上线阶段', h:'数据埋点', p:'设计数据埋点：把关键行为定义清楚并埋下去，为后面的效果复盘准备数据。'},
+    {k:'STEP 08 · 复盘阶段', h:'效果复盘', p:'活动结束后看数据、做复盘：活动期间 GMV 较上一周期提升 30%——复盘结论也会继续用于下一轮迭代。'}
+  ];
+  var steps = document.querySelectorAll('[data-tl]');
+  var bars = document.querySelectorAll('#tlProg i');
+  var K = document.getElementById('tlK'), H = document.getElementById('tlH'), P = document.getElementById('tlP');
+  steps.forEach(function(el){
+    el.addEventListener('click', function(){
+      var i = +el.getAttribute('data-tl'), d = TL[i];
+      if(!d) return;
+      steps.forEach(function(x){ x.classList.remove('on'); });
+      el.classList.add('on');
+      bars.forEach(function(b, j){ b.classList.toggle('on', j <= i); });
+      K.textContent = d.k; H.textContent = d.h; P.textContent = d.p;
+    });
+  });
+})();
+
+/* ============================================================
+   5. B2 · 需求闭环交互
+   ============================================================ */
+(function(){
+  var LP = [
+    {k:'STEP 01 · COLLECT', h:'收集', p:'两个反馈入口：一是对接知识付费服务商，开展需求访谈；二是运营 100+ 社群，作为一线用户反馈的入口。'},
+    {k:'STEP 02 · DIAGNOSE', h:'诊断', p:'负责内容触达、问题定位、流量投放与直播数据诊断——把「用户说了什么」和「数据说明了什么」放在一起看。'},
+    {k:'STEP 03 · ORGANIZE', h:'整理', p:'把收集到的高频诉求整理为需求清单——把零散的声音归类、排序，变成可以去沟通的需求。'},
+    {k:'STEP 04 · LAND', h:'落地', p:'推动流程与功能优化，并跟进落地——需求清单不是终点，落地才算闭环。'}
+  ];
+  var steps = document.querySelectorAll('[data-lp]');
+  var K = document.getElementById('lpK'), H = document.getElementById('lpH'), P = document.getElementById('lpP');
+  steps.forEach(function(el){
+    el.addEventListener('click', function(){
+      var i = +el.getAttribute('data-lp'), d = LP[i];
+      if(!d) return;
+      steps.forEach(function(x){ x.classList.remove('on'); });
+      el.classList.add('on');
+      K.textContent = d.k; H.textContent = d.h; P.textContent = d.p;
+    });
+  });
+})();
+
+/* ============================================================
+   6. B3 · Tab 切换
+   ============================================================ */
+(function(){
+  var tabs = document.querySelectorAll('#b3Tabs .tab');
+  var panes = document.querySelectorAll('[data-pane]');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      var i = t.getAttribute('data-b3');
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      panes.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-pane') === i); });
+    });
+  });
+})();
+
+/* ============================================================
+   7. 入场动效
+   ============================================================ */
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.08, rootMargin:'0px 0px -30px 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* ============================================================
+   8. 导航高亮
+   ============================================================ */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tnLinks a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function update(){
+    var y = window.scrollY + 150;
+    var idx = -1;
+    for(var i = 0; i < secs.length; i++){
+      if(secs[i] && (secs[i].getBoundingClientRect().top + window.scrollY) <= y) idx = i;
+    }
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = links.length - 1;
+    links.forEach(function(a, j){ a.classList.toggle('on', j === idx); });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(function(){ update(); ticking = false; }); }
+  }, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
