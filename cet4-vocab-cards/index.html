@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2ea">
+<title>四级高频词汇卡 · CET-4 Vocab Cards</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f2ea; --card:#fff; --ink:#182235; --muted:#737b8c;
+  --line:#e9e4d9; --brand:#1f3a5f; --brand-2:#3a6396;
+  --accent:#ff6b4a; --accent-soft:#fff0eb;
+  --green:#0f9d58; --green-soft:#e7f7ee;
+  --red:#d93838; --red-soft:#fdecec;
+  --amber:#c97a08; --amber-soft:#fdf3df;
+  --blue-soft:#eaf1fb;
+  --radius:20px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(900px 500px at 88% -120px, rgba(255,107,74,.10), transparent 60%), radial-gradient(700px 420px at -10% 16%, rgba(31,58,95,.08), transparent 60%);
+  background-attachment:fixed;
+  min-height:100vh; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:940px;margin:0 auto;padding-left:20px;padding-right:20px}
+#app{padding-top:26px;padding-bottom:100px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(24,34,53,.06)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1f3a5f,#3a6396);color:#fff;display:grid;place-items:center;font-family:"Noto Serif SC",Georgia,serif;font-weight:900;font-size:21px;box-shadow:0 6px 14px -6px rgba(31,58,95,.6)}
+.brand-t{display:flex;flex-direction:column;line-height:1.15}
+.brand-t b{font-size:16px;font-weight:900;letter-spacing:.02em}
+.brand-t small{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.tabs{display:flex;gap:4px}
+.tabs a{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.15s}
+.tabs a:hover{color:var(--ink);background:rgba(24,34,53,.05)}
+.tabs a.on{background:var(--ink);color:#fff;font-weight:700}
+.bottomnav{display:none}
+@media (max-width:780px){ .tabs{display:none} }
+
+/* ---------- 通用 ---------- */
+.card{background:var(--card);border:1px solid rgba(24,34,53,.07);border-radius:var(--radius);box-shadow:0 12px 30px -18px rgba(24,34,53,.28)}
+.muted{color:var(--muted);font-size:13px}
+.phon{font-size:17px;color:var(--muted);margin-top:8px}
+.phon.sm{font-size:12.5px;margin-top:0}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.page-head h1{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:900;letter-spacing:.02em}
+.page-head h1 small{font-size:15px;color:var(--muted);font-weight:700;margin-left:4px}
+.page-head p{font-size:13px;color:var(--muted);margin-top:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;font-size:15px;font-weight:700;line-height:1.2;transition:.18s ease;border:1px solid transparent;white-space:nowrap;user-select:none}
+.btn.lg{padding:16px 26px;font-size:16px;border-radius:16px}
+.btn.sm{padding:9px 16px;font-size:13px;border-radius:12px}
+.btn.xs{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn.full{width:100%}
+.btn.primary{background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(24,34,53,.55)}
+.btn.primary:hover{transform:translateY(-1px);background:#0f1a2e}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:#cfc8b8;background:#fbf9f4}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 8px 18px -8px rgba(15,157,88,.5)}
+.btn.soft-red{background:var(--red-soft);color:var(--red);border-color:#f8d3d3}
+.btn:active{transform:scale(.98)}
+.speak{width:36px;height:36px;border-radius:50%;background:#f5f1e8;display:grid;place-items:center;font-size:15px;border:1px solid var(--line);flex:none}
+.speak:hover{background:#eee8da}
+.progress{height:8px;border-radius:999px;background:#e9e4d9;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ff9a6b);border-radius:999px;transition:width .3s}
+
+/* ---------- 首页 ---------- */
+.hero{padding:26px;display:flex;flex-direction:column;gap:22px;background:radial-gradient(420px 220px at 100% 0%, rgba(255,107,74,.14), transparent 70%), linear-gradient(180deg,#fff, #fdfbf7)}
+.hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--accent);margin-bottom:6px}
+.hero-title{font-family:"Noto Serif SC",serif;font-size:clamp(22px,4.6vw,28px);font-weight:800;letter-spacing:.02em}
+.streak-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--muted);box-shadow:0 4px 12px -8px rgba(0,0,0,.2)}
+.streak-chip b{color:var(--amber);font-size:16px}
+.goal{display:flex;align-items:center;gap:22px}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%), #efeade 0);display:grid;place-items:center;flex:none;transition:background .3s}
+.ring-in{width:82px;height:82px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ring-in b{font-size:28px;font-weight:900;font-family:"Noto Serif SC",serif}
+.ring-in span{font-size:11px;color:var(--muted)}
+.goal-info{flex:1;min-width:0}
+.goal-title{font-size:18px;font-weight:800}
+.goal-title b{color:var(--accent)}
+.goal-sub{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.goal-pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--muted)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{flex:1;min-width:140px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media (max-width:640px){ .stat-grid{grid-template-columns:repeat(2,1fr)} }
+.stat.mini{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;box-shadow:0 10px 22px -16px rgba(24,34,53,.3);transition:.15s}
+a.stat.mini:hover{transform:translateY(-2px)}
+.stat-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;margin-bottom:6px}
+.i-blue{background:var(--blue-soft)} .i-green{background:var(--green-soft)} .i-amber{background:var(--amber-soft)} .i-red{background:var(--accent-soft)}
+.stat b{font-size:26px;font-weight:900;font-family:"Noto Serif SC",serif;line-height:1.1}
+.stat b small{font-size:12px;color:var(--muted);font-weight:600}
+.stat>span:last-child{font-size:12px;color:var(--muted)}
+.preview{margin-top:16px;padding:22px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.card-head h2{font-size:17px;font-weight:800}
+.link{font-size:13px;color:var(--brand);font-weight:700}
+.pv-sub{margin-bottom:14px}
+.stack{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#efeade;margin-bottom:10px}
+.stack i{display:block;height:100%;transition:width .4s}
+.s-m{background:var(--green)} .s-l{background:var(--accent)} .s-n{background:#e4dfd3}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.lg-m{background:var(--green)} .lg-l{background:var(--accent)} .lg-n{background:#d8d2c4}
+.word-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.w-chip{font-size:12px;padding:5px 10px;border-radius:8px;background:#f6f3ec;border:1px solid var(--line);color:#4b5568;font-family:Georgia,serif}
+.foot-note{text-align:center;font-size:12px;color:#a3a89f;margin-top:22px}
+.time-line{font-size:13px;color:var(--muted);background:#faf7f0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center}
+.time-line b{color:var(--ink);font-weight:800}
+.time-line .dot{margin:0 8px;color:#c9c2b1}
+.stat-grid.six{grid-template-columns:repeat(3,1fr)}
+.stat b.txt{font-size:19px;font-family:"Noto Sans SC","PingFang SC",sans-serif;font-weight:900;line-height:1.5}
+@media (max-width:640px){ .stat-grid.six{grid-template-columns:repeat(2,1fr)} }
+
+/* ---------- 学习 ---------- */
+.study-wrap{max-width:600px;margin:0 auto}
+.study-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.study-bar b{color:var(--ink);font-size:15px}
+.flash{position:relative;padding:22px 24px 28px;min-height:340px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:box-shadow .2s;overflow:hidden}
+.flash:not(.revealed):hover{box-shadow:0 22px 46px -22px rgba(24,34,53,.4)}
+.flash-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
+.flash-cat{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+.cat-new{background:var(--blue-soft);color:#2f5fa8}
+.cat-learning{background:var(--accent-soft);color:#d0512f}
+.cat-mastered{background:var(--green-soft);color:#0b7a45}
+.word{font-family:"Noto Serif SC","Times New Roman",Georgia,serif;font-weight:900;font-size:clamp(40px,9vw,62px);line-height:1.15;letter-spacing:.01em;margin-top:12px;word-break:break-word}
+.hint{margin-top:auto;padding-top:24px;font-size:12.5px;color:#a6a196;letter-spacing:.02em}
+.reveal{width:100%;margin-top:18px;animation:rise .28s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.meaning{font-size:20px;font-weight:800;color:var(--ink)}
+.ex{margin-top:14px;padding:14px 16px;background:#faf7f0;border-radius:14px;text-align:left;border:1px dashed #e3dccd}
+.ex-en{font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.55;color:#2a3448}
+.ex-cn{font-size:13px;color:var(--muted);margin-top:6px}
+.study-actions{display:flex;gap:12px;margin-top:16px}
+.study-actions .btn{flex:1;padding:18px 10px;font-size:16px;border-radius:16px;flex-direction:column;gap:6px}
+.study-actions .btn small{font-size:10.5px;font-weight:600;opacity:.65}
+.kbd-tip{text-align:center;font-size:12px;color:#a6a196;margin-top:14px}
+
+/* ---------- 完成 / 结果 ---------- */
+.done{max-width:560px;margin:0 auto;padding:34px 26px;text-align:center}
+.done-emoji{font-size:46px;line-height:1}
+.done h2{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;margin-top:10px}
+.done>p{margin-top:8px}
+.done-stats{display:flex;justify-content:center;gap:12px;margin:20px 0 4px}
+.done-stats>div{flex:1;max-width:150px;background:#faf7f0;border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.done-stats b{font-size:22px;font-weight:900;font-family:"Noto Serif SC",serif}
+.done-stats span{font-size:12px;color:var(--muted)}
+.done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.score{font-family:"Noto Serif SC",serif;font-size:64px;font-weight:900;line-height:1.1;margin-top:8px;color:var(--brand)}
+.score small{font-size:26px;color:var(--muted)}
+.res-msg{margin-top:6px;font-weight:700}
+.recap{margin-top:18px;text-align:left;background:#faf7f0;border-radius:14px;padding:14px 16px;max-height:240px;overflow:auto}
+.recap-head{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.recap-item{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px dashed #e8e2d5;flex-wrap:wrap}
+.recap-item:last-child{border-bottom:0}
+.recap-item b{font-family:Georgia,serif;font-size:15px}
+.recap-item .rm{font-size:12.5px;color:var(--muted)}
+.allright{margin-top:14px;font-weight:700;color:var(--green)}
+
+/* ---------- 练习 ---------- */
+.quiz-set{max-width:520px;margin:0 auto;padding:26px;text-align:center}
+.seg{display:inline-flex;background:#f2eee4;border-radius:14px;padding:4px;gap:4px;margin-bottom:20px}
+.seg-btn{padding:10px 26px;border-radius:11px;font-size:14px;font-weight:700;color:var(--muted)}
+.seg-btn.on{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
+.qs-illu{font-size:46px}
+.quiz-set h2{font-family:"Noto Serif SC",serif;font-size:22px;margin:8px 0;font-weight:900}
+.qs-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.qs-meta span{font-size:12px;color:var(--muted);background:#f7f4ec;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.q-card{padding:26px 24px}
+.q-word{font-family:"Noto Serif SC",Georgia,serif;font-weight:900;font-size:clamp(32px,7vw,46px);text-align:center;line-height:1.2;word-break:break-word}
+.q-phon{text-align:center;color:var(--muted);font-size:16px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.q-phon .speak{width:30px;height:30px;font-size:13px}
+.q-ask{font-size:13px;color:var(--muted);text-align:center;margin:18px 0 10px;font-weight:700;letter-spacing:.04em}
+.q-ask.left{text-align:left;margin:0 0 8px;color:var(--accent);letter-spacing:.06em}
+.q-meaning{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:800;margin-bottom:8px}
+.q-hint{font-size:13px;color:var(--muted);margin-bottom:16px;letter-spacing:.06em}
+.spell-row{display:flex;gap:10px}
+.spell-input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:20px;font-family:Georgia,serif;letter-spacing:.04em;outline:none;background:#fff}
+.spell-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,58,95,.12)}
+.spell-input.ok{border-color:var(--green);background:var(--green-soft);color:#0b6b3d}
+.spell-input.bad{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:600;transition:.15s;line-height:1.4}
+.opt:hover:not(:disabled){border-color:#c9c2b1;background:#fcfaf5}
+.opt:disabled{cursor:default}
+.opt-key{width:28px;height:28px;border-radius:8px;background:#f2eee4;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted);flex:none}
+.opt-txt{flex:1}
+.opt-mark{font-weight:900;font-size:16px}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .opt-key{background:var(--green);color:#fff}
+.opt.correct .opt-mark{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .opt-key{background:var(--red);color:#fff}
+.opt.wrong .opt-mark{color:var(--red)}
+.opt.dim{opacity:.55}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 16px;text-align:left}
+.feedback.ok{background:var(--green-soft);border:1px solid #c5ebd6}
+.feedback.bad{background:var(--red-soft);border:1px solid #f6cfcf}
+.fb-title{font-weight:900;font-size:15px}
+.feedback.ok .fb-title{color:var(--green)}
+.feedback.bad .fb-title{color:var(--red)}
+.fb-ans{font-size:14px;margin-top:4px;font-weight:700}
+.fb-ex{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.q-foot{margin-top:16px}
+
+/* ---------- 错题本 ---------- */
+.w-item{padding:18px 20px;margin-bottom:12px}
+.w-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.w-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.w-title b{font-family:Georgia,serif;font-size:22px}
+.w-right{display:flex;align-items:center;gap:8px}
+.w-right .speak{width:30px;height:30px;font-size:13px}
+.badge{font-size:11.5px;font-weight:800;color:var(--red);background:var(--red-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.w-mean{font-size:15px;font-weight:700;margin-top:4px}
+.w-ex{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.w-foot{margin-top:10px;display:flex;justify-content:flex-end}
+.empty{max-width:520px;margin:0 auto;padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty-emoji{font-size:44px}
+.empty b{font-size:18px}
+.empty .btn{margin-top:12px}
+
+/* ---------- 统计 ---------- */
+.chart-card{margin-top:14px;padding:20px 22px}
+.chart-card h2{font-size:16px;font-weight:800}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:18px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar-val{font-size:11px;color:var(--muted);font-weight:700;min-height:14px}
+.bar-track{width:100%;max-width:34px;height:100px;display:flex;align-items:flex-end;background:#f6f3ec;border-radius:8px;overflow:hidden}
+.bar-track i{display:block;width:100%;background:linear-gradient(180deg,#ff8e6b,var(--accent));border-radius:8px 8px 0 0;transition:height .3s}
+.bar-col.today .bar-track i{background:linear-gradient(180deg,#3a6396,var(--brand))}
+.bar-label{font-size:11px;color:var(--muted)}
+.bar-col.today .bar-label{color:var(--ink);font-weight:800}
+.settings{margin-top:14px;padding:20px 22px}
+.settings h2{font-size:16px;font-weight:800;margin-bottom:8px}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px dashed var(--line);font-size:14px;flex-wrap:wrap}
+.set-row:first-of-type{border-top:0}
+
+/* ---------- 词库 ---------- */
+.w-tools{padding:16px 18px;margin-bottom:14px}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:#fcfaf6}
+.search input{flex:1;border:0;outline:none;background:transparent;font-size:15px;min-width:0;color:var(--ink)}
+.search span{font-size:14px;opacity:.6}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--muted)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.w-count{margin-top:10px}
+.word-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){ .word-list{grid-template-columns:1fr 1fr} }
+.word-item{padding:14px 18px;cursor:pointer;border-radius:16px;box-shadow:0 10px 22px -18px rgba(24,34,53,.3)}
+.word-item:hover{border-color:#d9d2c3}
+.wi-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wi-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wi-w{font-family:Georgia,"Times New Roman",serif;font-size:18px;letter-spacing:.01em}
+.status{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st-mastered{background:var(--green-soft);color:#0b7a45}
+.st-learning{background:var(--accent-soft);color:#d0512f}
+.st-new{background:#f1ede3;color:var(--muted)}
+.wi-mean{font-size:13px;color:#3d465c;margin-top:3px}
+.wi-ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+.wi-ex span{color:#9aa0ad}
+.online-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);background:#faf7f0;border:1px dashed #e3dccd;border-radius:14px;padding:11px 16px;margin-bottom:14px}
+.link-btn{font-size:13px;font-weight:800;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.online{padding:18px 20px;margin-bottom:14px;border-color:#d9e3f1;background:linear-gradient(180deg,#fff,#fbfdff)}
+.on-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.on-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.on-badge{font-size:10.5px;font-weight:800;color:#2f5fa8;background:var(--blue-soft);padding:3px 8px;border-radius:999px;letter-spacing:.04em}
+.on-word{font-family:Georgia,"Times New Roman",serif;font-size:24px}
+.on-zh{font-size:17px;font-weight:800;margin-top:10px;color:var(--ink)}
+.on-defs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.on-m{font-size:13px;color:#3d465c;line-height:1.6}
+.on-pos{display:inline-block;font-size:11px;font-weight:800;color:#2f5fa8;background:var(--blue-soft);border-radius:6px;padding:1px 6px;margin-right:6px}
+.on-ex{font-size:12.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);line-height:1.6}
+.on-src{margin-top:10px;font-size:11.5px;color:#a3a89f}
+.on-tip{font-size:12.5px;color:var(--amber);margin-top:8px;font-weight:700}
+.on-zh,.on-m,.on-ex,.on-tip{overflow-wrap:anywhere}
+.online-row span{flex:1;min-width:0}
+html,body{overflow-x:hidden}
+
+/* ---------- 提示 ---------- */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);background:rgba(24,34,53,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:780px){
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#98a0ae;font-weight:600;padding:6px 0;border-radius:12px}
+  .bottomnav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bottomnav a.on{color:var(--brand);font-weight:800}
+  #app{padding-bottom:130px}
+  .hero{padding:20px}
+  .goal{gap:16px}
+  .ring{width:88px;height:88px}
+  .ring-in{width:70px;height:70px}
+  .ring-in b{font-size:24px}
+  .study-actions .btn{padding:16px 8px}
+  .spell-row{flex-direction:column}
+  .kbd-tip{display:none}
+  .word-item{padding:13px 15px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/home" aria-label="四级词汇卡 首页">
+      <span class="logo">4</span>
+      <span class="brand-t"><b>四级词汇卡</b><small>CET-4 VOCAB CARDS</small></span>
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <a href="#/home" data-tab="home">首页</a>
+      <a href="#/study" data-tab="study">学习</a>
+      <a href="#/quiz" data-tab="quiz">练习</a>
+      <a href="#/wrong" data-tab="wrong">错题本</a>
+      <a href="#/stats" data-tab="stats">数据</a>
+      <a href="#/words" data-tab="words">词库</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<nav class="bottomnav" aria-label="底部导航">
+  <a href="#/home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>首页</a>
+  <a href="#/study" data-tab="study"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M8 3h13v13"/></svg>学习</a>
+  <a href="#/quiz" data-tab="quiz"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l4 4"/></svg>练习</a>
+  <a href="#/wrong" data-tab="wrong"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>错题</a>
+  <a href="#/stats" data-tab="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-7"/><path d="M12 20V4"/><path d="M19 20v-11"/><path d="M3 20h18"/></svg>数据</a>
+  <a href="#/words" data-tab="words"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>词库</a>
+</nav>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= 词库：200 个 CET-4 高频词 ================= */
+const RAW = [
+["abandon", "/əˈbændən/", "v. 放弃；抛弃", "He had to abandon the plan due to lack of money.", "由于缺钱，他不得不放弃这个计划。"],
+["ability", "/əˈbɪləti/", "n. 能力；才能", "She has the ability to solve problems quickly.", "她有快速解决问题的能力。"],
+["aboard", "/əˈbɔrd/", "adv. 在船上，上船", "", ""],
+["absolute", "/ˈæbsəlut/", "adj. 十足的，地道的；绝对的，完全的", "", ""],
+["absorb", "/əbˈzɔːb/", "v. 吸收；使专注", "Plants absorb water through their roots.", "植物通过根部吸收水分。"],
+["academic", "/ˌækəˈdemɪk/", "adj. 学术的；学院的", "He is doing well in his academic studies.", "他的学业表现很好。"],
+["academy", "/əˈkædəmi/", "n. 研究会，学会；专门学校", "", ""],
+["accent", "/ˈæksɛnt/", "n. 口音，腔调；重音", "", ""],
+["access", "/ˈækses/", "n. 通道；使用权 v. 访问", "Students have free access to the library.", "学生可以免费使用图书馆。"],
+["accident", "/ˈæksədənt/", "n. 意外，事故", "", ""],
+["accompany", "/əˈkʌmpəni/", "v. 陪伴；伴随", "I will accompany you to the station.", "我会陪你去车站。"],
+["accomplish", "/əˈkʌmplɪʃ/", "v. 完成；实现", "We accomplished the task ahead of time.", "我们提前完成了任务。"],
+["according", "/əˈkɔrdɪŋ/", "adj. 相等的，一致的，依…而定的", "", ""],
+["account", "/əˈkaʊnt/", "n. 账户；描述 v. 解释", "Please give an account of what happened.", "请说明一下发生了什么。"],
+["accurate", "/ˈækjərət/", "adj. 准确的；精确的", "The report gives an accurate picture of the situation.", "这份报告准确描述了情况。"],
+["achieve", "/əˈtʃiːv/", "v. 实现；达到", "She worked hard to achieve her goals.", "她努力工作以实现目标。"],
+["acquire", "/əˈkwaɪə(r)/", "v. 获得；学到", "He acquired a good knowledge of English.", "他学到了很好的英语知识。"],
+["action", "/ˈækʃən/", "n. 行动；已做的事", "", ""],
+["activity", "/ækˈtɪvətɪ/", "n. 活动；活力", "", ""],
+["adapt", "/əˈdæpt/", "v. 适应；改编", "Children adapt to new environments quickly.", "孩子们能很快适应新环境。"],
+["adequate", "/ˈædɪkwət/", "adj. 足够的；适当的", "The food supply is adequate for the winter.", "食物供应足够过冬。"],
+["adjust", "/əˈdʒʌst/", "v. 调整；适应", "You can adjust the height of the chair.", "你可以调节椅子的高度。"],
+["admit", "/ədˈmɪt/", "vt. 承认，供认；准许…进入", "", ""],
+["adopt", "/əˈdɒpt/", "v. 采用；收养", "The company adopted a new strategy.", "公司采用了新策略。"],
+["adult", "/ˈædʌlt/", "adj. 成年的；成年人的，适宜于成年人的", "", ""],
+["advantage", "/ədˈvɑːntɪdʒ/", "n. 优势；好处", "Speaking two languages is a great advantage.", "会说两种语言是很大的优势。"],
+["adventure", "/ədˈvɛntʃɚ/", "n. 奇遇；冒险，冒险活动", "", ""],
+["advocate", "/ˈædvəkeɪt/", "v. 提倡；拥护", "Many experts advocate a healthy diet.", "许多专家提倡健康饮食。"],
+["affect", "/əˈfekt/", "v. 影响；打动", "Smoking affects your health.", "吸烟影响健康。"],
+["afford", "/əˈfɔːd/", "v. 负担得起；提供", "We cannot afford to waste time.", "我们浪费不起时间。"],
+["agency", "/ˈedʒənsi/", "n. 经办，代理；代理处", "", ""],
+["agent", "/ˈedʒənt/", "n. 代理人，代理商；政府代表", "", ""],
+["aggressive", "/əˈɡresɪv/", "adj. 好斗的；有进取心的", "He is aggressive in pursuing his goals.", "他追求目标时很有进取心。"],
+["airport", "/ˈɛrpɔrt/", "n. 机场，航空港", "", ""],
+["alarm", "/əˈlɑrm/", "n. 惊恐；忧虑", "", ""],
+["alcohol", "/ˈælkəhɔl/", "n. 酒精，乙醇", "", ""],
+["alert", "/əˈlɝt/", "adj. 警觉的，留神的，注意的；vt. 使认识到，使意识到", "", ""],
+["allow", "/əˈlaʊ/", "v. 允许，准许；同意给", "", ""],
+["alternative", "/ɔːlˈtɜːnətɪv/", "n. 替代方案 adj. 可替代的", "We need to find an alternative to plastic.", "我们需要找到塑料的替代品。"],
+["ambitious", "/æmˈbɪʃəs/", "adj. 有雄心的；有野心的", "She is ambitious and wants to lead her own team.", "她很有抱负，想带领自己的团队。"],
+["ambulance", "/ˈæmbjələns/", "n. 救护车；野战医院", "", ""],
+["analyze", "/ˈænəlaɪz/", "v. 分析", "Scientists analyze the data carefully.", "科学家仔细分析数据。"],
+["ancient", "/ˈenʃənt/", "adj. 古代的，古老的；年老的，看上去很老的", "", ""],
+["angle", "/ˈæŋɡl/", "n. 角，角度；观点，立场", "", ""],
+["anniversary", "/,ænɪˈvɝsəri/", "n. 周年纪念日", "", ""],
+["annual", "/ˈænjuəl/", "adj. 每年的；年度的", "The annual meeting will be held in May.", "年会将在五月举行。"],
+["anticipate", "/ænˈtɪsɪpeɪt/", "v. 预期；预料", "We anticipate a rise in sales this year.", "我们预计今年销售额会上升。"],
+["anxiety", "/æŋˈzaɪəti/", "n. 焦虑；担心", "Exam anxiety affects many students.", "考试焦虑影响许多学生。"],
+["anyway", "/ˈɛnɪˈwe/", "adv. 无论如何，至少；不论以何种方式，无论从什么角度", "", ""],
+["apart", "/əˈpɑrt/", "adv. 成距离，相间隔；分开，除去", "", ""],
+["apartment", "/əˈpɑrtmənt/", "n. 一套公寓房间", "", ""],
+["apologize", "/əˈpɑlədʒaɪz/", "v. 道歉，谢罪，认错", "", ""],
+["apology", "/əˈpɑlədʒi/", "n. 道歉，认错，谢罪", "", ""],
+["apparent", "/əˈpærənt/", "adj. 明显的；表面上的", "It was apparent that she was tired.", "很明显她累了。"],
+["appeal", "/əˈpiːl/", "v./n. 吸引；呼吁", "The idea appeals to young people.", "这个想法吸引年轻人。"],
+["applause", "/əˈplɔz/", "n. 鼓掌，掌声", "", ""],
+["apply", "/əˈplaɪ/", "v. 申请；应用", "She applied for a job at the bank.", "她申请了银行的一份工作。"],
+["appointment", "/əˈpɔɪntmənt/", "n. 任命；约定", "", ""],
+["appreciate", "/əˈpriːʃieɪt/", "v. 感激；欣赏", "I really appreciate your help.", "我非常感谢你的帮助。"],
+["approach", "/əˈprəʊtʃ/", "n. 方法 v. 接近", "We need a new approach to the problem.", "我们需要解决问题的新方法。"],
+["appropriate", "/əˈprəʊpriət/", "adj. 合适的；恰当的", "Jeans are not appropriate for a formal party.", "牛仔裤不适合正式聚会。"],
+["approve", "/əˈpruːv/", "v. 批准；赞成", "The manager approved my proposal.", "经理批准了我的提议。"],
+["approximately", "/əˈprɒksɪmətli/", "adv. 大约", "The journey takes approximately two hours.", "旅程大约需要两小时。"],
+["argue", "/ˈɑrgjʊ/", "vi. 争辩，争论；vt. 争论，争辩，辩论", "", ""],
+["argument", "/ˈɑrɡjumənt/", "n. 争论，辩论；理由", "", ""],
+["arrange", "/əˈreɪndʒ/", "v. 安排；整理", "I will arrange a meeting for next week.", "我会安排下周开会。"],
+["arrest", "/əˈrɛst/", "vt. 逮捕，拘留；停止，阻止", "", ""],
+["artificial", "/ˌɑːtɪˈfɪʃl/", "adj. 人工的；人造的", "Artificial intelligence is changing our lives.", "人工智能正在改变我们的生活。"],
+["ashamed", "/əˈʃemd/", "adj. 惭愧的，羞耻的，害臊的", "", ""],
+["aside", "/əˈsaɪd/", "adv. 在旁边，到旁边", "", ""],
+["assess", "/əˈses/", "v. 评估；评价", "Teachers assess students' progress regularly.", "老师定期评估学生的进步。"],
+["assist", "/əˈsɪst/", "v. 协助；帮助", "A nurse assisted the doctor during the operation.", "手术时一名护士协助医生。"],
+["assistant", "/əˈsɪstənt/", "adj. 助理的，辅助的；n. 助手，助理，助教", "", ""],
+["associate", "/əˈsəʊʃieɪt/", "v. 联系；交往", "People often associate red with luck.", "人们常把红色与幸运联系在一起。"],
+["assume", "/əˈsjuːm/", "v. 假定；承担", "I assume you have read the report.", "我猜你已经读过报告了。"],
+["assure", "/əˈʃʊr/", "vt. 使确信；确保，向…保证", "", ""],
+["atmosphere", "/ˈætməsfɪr/", "n. 大气，空气；气氛，环境", "", ""],
+["attach", "/əˈtætʃ/", "v. 附上；系上", "Please attach your photo to the form.", "请把照片贴在表格上。"],
+["attack", "/əˈtæk/", "n. 攻击，打击；突然发作", "", ""],
+["attempt", "/əˈtempt/", "v./n. 尝试；试图", "He attempted to pass the exam again.", "他尝试再次通过考试。"],
+["attitude", "/ˈætɪtjuːd/", "n. 态度；看法", "A positive attitude helps you succeed.", "积极的态度有助于成功。"],
+["attorney", "/əˈtɝni/", "n. 律师，代理人", "", ""],
+["attract", "/əˈtrækt/", "v. 吸引", "The exhibition attracted thousands of visitors.", "展览吸引了数千名参观者。"],
+["attractive", "/əˈtræktɪv/", "adj. 有吸引力的，引起注意的", "", ""],
+["audience", "/ˈɔdɪəns/", "n. 听众，观众，读者", "", ""],
+["authority", "/ɔːˈθɒrəti/", "n. 权威；当局", "The local authority is responsible for the roads.", "地方当局负责道路事务。"],
+["available", "/əˈveɪləbl/", "adj. 可获得的；有空的", "Tickets are available at the box office.", "售票处有票。"],
+["average", "/ˈævərɪdʒ/", "adj. 平均的 n. 平均数", "The average temperature in July is high.", "七月的平均气温很高。"],
+["avoid", "/əˈvɔɪd/", "v. 避免；避开", "You should avoid eating too much sugar.", "你应该避免吃太多糖。"],
+["award", "/əˈwɔrd/", "n. 奖，奖品；判定", "", ""],
+["aware", "/əˈwɛr/", "adj. 知道的，意识到的", "", ""],
+["awareness", "/əˈweənəs/", "n. 意识；认识", "The campaign raised public awareness of health.", "这场活动提高了公众的健康意识。"],
+["awful", "/ˈɔfl/", "adj. 令人不愉快的，难过的；非常的，极大的", "", ""],
+["awkward", "/ˈɔkwɚd/", "adj. 笨拙的，尴尬的；难操纵的，使用不便的", "", ""],
+["background", "/ˈbækɡraʊnd/", "n. 出身背景，经历；背景资料", "", ""],
+["balance", "/ˈbæləns/", "n. 平衡 v. 使平衡", "It is important to keep a balance between work and rest.", "保持工作与休息的平衡很重要。"],
+["band", "/bænd/", "n. 乐队；群，伙", "", ""],
+["bang", "/bæŋ/", "vi. 猛击，猛撞；发出砰的一声，砰砰地响", "", ""],
+["barely", "/ˈbɛrli/", "adv. 仅仅，只不过，几乎不", "", ""],
+["barrier", "/ˈbæriə(r)/", "n. 障碍；屏障", "Language can be a barrier to communication.", "语言可能成为交流的障碍。"],
+["baseball", "/ˈbesbɔl/", "n. 棒球", "", ""],
+["basically", "/ˈbesɪkli/", "adv. 基本上，从根本上说", "", ""],
+["bat", "/bæt/", "n. 蝙蝠；球棒，球拍", "", ""],
+["bay", "/be/", "n. 湾；分隔间", "", ""],
+["beast", "/bist/", "n. 兽，野兽，牲畜；凶残的人，令人厌憎的人", "", ""],
+["behalf", "/bɪˈhæf/", "n. 利益", "", ""],
+["behave", "/bɪˈhev/", "v. 表现，举止；运转，作出反应", "", ""],
+["behavior", "/bɪˈhevjɚ/", "n. 行为，举止，表现", "", ""],
+["being", "/ˈbiɪŋ/", "n. 存在；生物，生命", "", ""],
+["beloved", "/bɪˈlʌvd/", "adj. 所钟爱的，所爱戴的", "", ""],
+["beneath", "/bɪˈniːθ/", "adv. 在下方，在底下；prep. 在…下方", "", ""],
+["benefit", "/ˈbenɪfɪt/", "n. 好处 v. 有益于", "Regular exercise benefits your health.", "经常锻炼有益健康。"],
+["besides", "/bɪˈsaɪdz/", "adv. 而且；prep. 除…之外", "", ""],
+["bet", "/bɛt/", "v. 打赌；敢说，确信", "", ""],
+["beyond", "/bɪˈjɑnd/", "adv. 在更远处，再往后；prep. 在…的那边，远于", "", ""],
+["Bible", "/ˈbaɪbl/", "n. 圣经", "", ""],
+["billion", "/ˈbɪljən/", "num. 十亿", "", ""],
+["blade", "/bled/", "n. 刀刃，刀片，叶片", "", ""],
+["blame", "/bleɪm/", "v./n. 责备；归咎", "Don't blame others for your mistakes.", "不要把自己的错误归咎于他人。"],
+["blast", "/blæst/", "n. 爆炸，冲击波；一阵", "", ""],
+["bloody", "/ˈblʌdi/", "adv. [用于加强语气]非常，很；adj. [用于加强语气]非常的", "", ""],
+["board", "/bɔrd/", "vi. 搭伙；膳宿", "", ""],
+["bond", "/bɑnd/", "v. 黏合，结合；n. 联结，联系", "", ""],
+["boom", "/buːm/", "v. 激增，繁荣，迅速发展；发出隆隆声", "", ""],
+["boost", "/buːst/", "v./n. 促进；提高", "The new policy boosted local tourism.", "新政策促进了当地旅游业。"],
+["border", "/ˈbɔrdɚ/", "n. 边，边缘，边界；v. 给…加上边，围", "", ""],
+["boring", "/ˈbɔrɪŋ/", "adj. 令人厌烦的，乏味的，无聊的", "", ""],
+["bound", "/baʊnd/", "vi. 跳跃；弹回，反跃", "", ""],
+["brand", "/brænd/", "n. 品牌；烙印", "", ""],
+["brave", "/brev/", "adj. 勇敢的；华丽的", "", ""],
+["bride", "/braɪd/", "n. 新娘", "", ""],
+["brief", "/briːf/", "adj. 简短的 n. 摘要", "Please give a brief introduction to yourself.", "请简单介绍一下自己。"],
+["brilliant", "/ˈbrɪljənt/", "adj. 光辉的；卓越的", "", ""],
+["budget", "/ˈbʌdʒɪt/", "n. 预算 v. 编预算", "We have a tight budget for this project.", "这个项目预算很紧。"],
+["bullet", "/ˈbʊlɪt/", "n. 枪弹，子弹，弹丸", "", ""],
+["bunch", "/bʌntʃ/", "vi. 集中，挤在一起；形成一束", "", ""],
+["burden", "/ˈbɜːdn/", "n. 负担；重担", "Heavy taxes are a burden on small businesses.", "重税是小企业的负担。"],
+["cabin", "/ˈkæbɪn/", "n. 小屋；船舱，机舱", "", ""],
+["calculate", "/ˈkælkjuleɪt/", "v. 计算；估计", "Please calculate the total cost.", "请计算总成本。"],
+["calm", "/kɑm/", "adj. 静的，平静的；v. 平静，镇静", "", ""],
+["campaign", "/kæmˈpeɪn/", "n. 运动；活动", "They launched a campaign against smoking.", "他们发起了一场反吸烟运动。"],
+["cancel", "/ˈkænsl/", "vt. 取消，撤销；删去", "", ""],
+["cancer", "/ˈkænsɚ/", "n. 癌，癌症；肿瘤", "", ""],
+["candy", "/ˈkændɪ/", "n. 糖果", "", ""],
+["capable", "/ˈkeɪpəbl/", "adj. 有能力的", "She is capable of managing the team.", "她有能力管理这个团队。"],
+["capacity", "/kəˈpæsəti/", "n. 容量；能力", "The hall has a seating capacity of 500.", "大厅可容纳500人就座。"],
+["capture", "/ˈkæptʃə(r)/", "v. 捕获；吸引", "The photo captures the beauty of the lake.", "这张照片捕捉到了湖的美。"],
+["career", "/kəˈrɪə(r)/", "n. 职业；生涯", "She has had a successful career in teaching.", "她在教学方面事业有成。"],
+["cash", "/kæʃ/", "n. 现金，现款；vt. 把…兑现", "", ""],
+["cast", "/kæst/", "vt. 投，扔，抛；浇铸", "", ""],
+["casual", "/ˈkæʒuəl/", "adj. 随意的；休闲的", "He wore casual clothes to the party.", "他穿着休闲服去参加聚会。"],
+["category", "/ˈkætəɡəri/", "n. 类别；范畴", "The books are divided into several categories.", "这些书被分成几个类别。"],
+["center", "/ˈsɛntɚ/", "n. 圆心，正中；中心", "", ""],
+["ceremony", "/ˈsɛrəˌmoʊni/", "n. 典礼，仪式，礼节", "", ""],
+["challenge", "/ˈtʃælɪndʒ/", "n./v. 挑战；质疑", "Learning a new language is a real challenge.", "学一门新语言是真正的挑战。"],
+["chamber", "/ˈtʃeɪmbər/", "n. 会议室，会所；房间", "", ""],
+["champion", "/ˈtʃæmpɪən/", "n. 冠军，得胜者；捍卫者，拥护者", "", ""],
+["channel", "/ˈtʃænl/", "n. 频道；渠道", "The news is broadcast on several channels.", "新闻在多个频道播出。"],
+["chaos", "/ˈkeɑs/", "n. 混乱，紊乱", "", ""],
+["character", "/ˈkærɪktɚ/", "n. 性格，特性；性质", "", ""],
+["characteristic", "/ˌkærəktəˈrɪstɪk/", "n. 特征 adj. 特有的", "Patience is a characteristic of good teachers.", "耐心是好老师的特征。"],
+["charge", "/tʃɑrdʒ/", "v. 索价；控告", "", ""],
+["charity", "/ˈtʃærəti/", "n. 救济金，施舍物；慈善团体，慈善事业", "", ""],
+["charm", "/tʃɑrm/", "n. 迷人的特性，魅力；符咒，咒文", "", ""],
+["chase", "/tʃeis/", "n&vt. 追逐，追赶；追求", "", ""],
+["cheat", "/tʃit/", "v. 欺骗；作弊", "", ""],
+["chest", "/tʃɛst/", "n. 胸腔，胸膛；箱子", "", ""],
+["chief", "/tʃif/", "adj. 主要的，为首的；总的", "", ""],
+["childhood", "/ˈtʃaɪldhʊd/", "n. 童年，幼年，早期", "", ""],
+["chill", "/tʃɪl/", "v. 变冷，感到冷；n. 寒冷，寒气", "", ""],
+["chip", "/tʃɪp/", "n. 屑片，碎片；炸土豆条", "", ""],
+["chop", "/tʃɑp/", "vt. 砍，劈；切细", "", ""],
+["Christ", "/kraist/", "n. 基督，救世主", "", ""],
+["Christian", "/ˈkrɪstʃən/", "adj. 基督教的；n. 基督教徒，信徒", "", ""],
+["cigarette", "/ˌsɪɡəˈrɛt, ˈsɪɡəˌrɛt/", "n. 香烟，纸烟，卷烟", "", ""],
+["circumstance", "/ˈsɜːkəmstəns/", "n. 情况；环境", "Under no circumstances should you give up.", "在任何情况下都不应放弃。"],
+["civil", "/ˈsɪvl/", "adj. 公民的；文职的", "", ""],
+["claim", "/kleɪm/", "v./n. 声称；索赔", "He claims that he saw the accident.", "他声称看到了那场事故。"],
+["classic", "/ˈklæsɪk/", "adj. 最优秀的，典型的，标准的；传统式样的，典雅的", "", ""],
+["classify", "/ˈklæsɪfaɪ/", "v. 分类；归类", "Scientists classify plants into groups.", "科学家把植物分类。"],
+["clay", "/kle/", "n. 黏土，泥土；肉体", "", ""],
+["client", "/ˈklaɪənt/", "n. 客户；委托人", "The lawyer met his client this morning.", "律师今早见了他的客户。"],
+["cliff", "/klɪf/", "n. 悬崖，峭壁", "", ""],
+["climate", "/ˈklaɪmət/", "n. 气候；风气", "The climate here is mild all year round.", "这里全年气候温和。"],
+["clue", "/klʊ/", "n. 线索，暗示，提示", "", ""],
+["coach", "/kotʃ/", "n. 长途公共汽车；教练，指导", "", ""],
+["collection", "/kəˈlɛkʃən/", "n. 搜集，聚集，积聚；收集，收取", "", ""],
+["command", "/kəˈmænd/", "n&vt. 命令，指挥，控制", "", ""],
+["commander", "/kəˈmændɚ/", "n. 司令官，指挥员", "", ""],
+["comment", "/ˈkɑmɛnt/", "v. 评论；n. 评论，意见，注释", "", ""],
+["commercial", "/kəˈmɝʃəl/", "adj. 商业的，商务的；商品化的，商业性的", "", ""],
+["commit", "/kəˈmɪt/", "v. 犯罪；承诺；投入", "He committed himself to the project.", "他全身心投入这个项目。"],
+["committee", "/kəˈmɪti/", "n. 委员会，全体委员", "", ""],
+["community", "/kəˈmjuːnəti/", "n. 社区；群体", "The community center offers free classes.", "社区中心提供免费课程。"],
+["compete", "/kəmˈpiːt/", "v. 竞争；比赛", "Small shops find it hard to compete with big stores.", "小店很难与大商店竞争。"],
+["competition", "/,kɑmpəˈtɪʃən/", "n. 竞争，比赛", "", ""],
+["complain", "/kəmˈplen/", "vi. 抱怨，诉苦；控告，投诉", "", ""],
+["complex", "/ˈkɒmpleks/", "adj. 复杂的 n. 综合体", "The problem is more complex than it seems.", "这个问题比看起来更复杂。"],
+["complicated", "/ˈkɑmplɪketɪd/", "adj. 复杂的，难懂的", "", ""],
+["concentrate", "/ˈkɒnsntreɪt/", "v. 集中；专心", "I can't concentrate with the TV on.", "电视开着我没法专心。"],
+["concept", "/ˈkɒnsept/", "n. 概念；观念", "The concept of time varies across cultures.", "时间观念因文化而异。"],
+["concern", "/kənˈsɜːn/", "n. 担忧 v. 涉及", "There is growing concern about air pollution.", "人们越来越担心空气污染。"],
+["conclude", "/kənˈkluːd/", "v. 得出结论；结束", "The study concluded that exercise improves sleep.", "研究得出结论，锻炼能改善睡眠。"],
+["condition", "/kənˈdɪʃən/", "n. 状况，状态；环境", "", ""],
+["conduct", "/kənˈdʌkt/", "v. 实施；指挥", "The researchers conducted a survey among students.", "研究人员在学生中做了一项调查。"],
+["conference", "/ˈkɑnfərəns/", "n. 会议，讨论会；讨论，商谈", "", ""],
+["confess", "/kənˈfɛs/", "v. 供认，坦白；承认", "", ""],
+["confidence", "/ˈkɒnfɪdəns/", "n. 信心；信任", "Practice builds confidence.", "练习能建立信心。"],
+["confident", "/ˈkɑnfɪdənt/", "adj. 确信的，肯定的；自信的", "", ""],
+["confirm", "/kənˈfɜːm/", "v. 确认；证实", "Please confirm your booking by email.", "请通过邮件确认预订。"],
+["conflict", "/ˈkɒnflɪkt/", "n. 冲突；矛盾", "There is a conflict between the two plans.", "两个计划之间存在冲突。"],
+["connection", "/kəˈnɛkʃən/", "n. 联系，关系；连接，衔接", "", ""],
+["conscience", "/ˈkɑːnʃəns/", "n. 良心，道德心", "", ""],
+["consequence", "/ˈkɒnsɪkwəns/", "n. 后果；结果", "He must accept the consequences of his actions.", "他必须承担自己行为的后果。"],
+["considering", "/kənˈsɪdərɪŋ/", "prep. 鉴于，考虑到，顾及", "", ""],
+["consist", "/kənˈsɪst/", "v. 由……组成", "The team consists of five members.", "团队由五名成员组成。"],
+["constant", "/ˈkɒnstənt/", "adj. 不断的；恒定的", "The baby needs constant care.", "婴儿需要持续的照顾。"],
+["construction", "/kənˈstrʌkʃən/", "n. 建造；建筑物", "", ""],
+["consume", "/kənˈsjuːm/", "v. 消耗；消费", "This machine consumes a lot of energy.", "这台机器耗能很多。"],
+["contact", "/ˈkɑntækt/", "n. 接触；联系，交往", "", ""],
+["contemporary", "/kənˈtemprəri/", "adj. 当代的；同时代的", "The museum displays contemporary art.", "博物馆展出当代艺术。"],
+["contest", "/kənˈtɛst/", "n. 竞赛，争夺；vt. 争夺，与…竞争", "", ""],
+["context", "/ˈkɒntekst/", "n. 语境；背景", "You can guess the meaning from the context.", "你可以从上下文猜出词义。"],
+["contract", "/ˈkɑntrækt/", "v. 缩小；订合同", "", ""],
+["contrast", "/ˈkɒntrɑːst/", "n. 对比 v. 对照", "In contrast to her sister, she is very quiet.", "与她姐姐相比，她很安静。"],
+["contribute", "/kənˈtrɪbjuːt/", "v. 贡献；促成", "Many factors contribute to success.", "很多因素促成成功。"],
+["convenient", "/kənˈviːniənt/", "adj. 方便的；便利的", "Online shopping is very convenient.", "网购非常方便。"],
+["convince", "/kənˈvɪns/", "v. 说服；使信服", "He convinced me to change my mind.", "他说服我改变了主意。"],
+["cooperate", "/kəʊˈɒpəreɪt/", "v. 合作；配合", "The two companies agreed to cooperate.", "两家公司同意合作。"],
+["cop", "/kɑp/", "n. 警察", "", ""],
+["cope", "/kəʊp/", "v. 应对；处理", "She found it hard to cope with the pressure.", "她发现很难应对压力。"],
+["core", "/kɔː(r)/", "n. 核心 adj. 核心的", "Honesty is the core of the company's values.", "诚实是公司价值观的核心。"],
+["council", "/ˈkaʊnsl/", "n. 理事会，委员会", "", ""],
+["county", "/ˈkaʊnti/", "n. 郡，县", "", ""],
+["court", "/kɔrt/", "n. 法院，法庭；庭院", "", ""],
+["crack", "/kræk/", "v. 爆裂；噼啪地响", "", ""],
+["crash", "/kræʃ/", "vi. 发出撞击声；垮台，破产", "", ""],
+["create", "/krɪˈet/", "vt. 创造；引起，产生", "", ""],
+["creature", "/ˈkritʃɚ/", "n. 创造物，产物；生物，动物，家畜", "", ""],
+["credit", "/ˈkrɛdɪt/", "n. 信贷，赊欠；赞扬，荣誉", "", ""],
+["crew", "/krʊ/", "n. 全体船员；一队工作人员", "", ""],
+["crime", "/kraɪm/", "n. 罪，罪行，犯罪", "", ""],
+["criminal", "/ˈkrɪmɪnl/", "adj. 犯罪的，刑事的；n. 犯人，罪犯，刑事犯", "", ""],
+["crisis", "/ˈkraɪsɪs/", "n. 危机，存亡之际；关键阶段", "", ""],
+["critical", "/ˈkrɪtɪkl/", "adj. 关键的；批评的", "Timing is critical to the success of the plan.", "时机对计划的成功至关重要。"],
+["crowd", "/kraʊd/", "v. 聚集；挤满", "", ""],
+["crown", "/kraʊn/", "n. 王冠，冕", "", ""],
+["crush", "/krʌʃ/", "v. 压碎，碾碎；摧毁，压垮", "", ""],
+["crystal", "/ˈkrɪstl/", "n. 水晶，结晶体，晶粒", "", ""],
+["cultivate", "/ˈkʌltɪveɪt/", "v. 培养；种植", "Reading helps cultivate good habits.", "阅读有助于培养好习惯。"],
+["culture", "/ˈkʌltʃɚ/", "n. 文化，文明；教养", "", ""],
+["curious", "/ˈkjʊrɪəs/", "adj. 好奇的；奇怪的", "", ""],
+["current", "/ˈkʌrənt/", "adj. 当前的 n. 水流", "The current situation is improving.", "目前的情况正在改善。"],
+["curse", "/kɝs/", "v. 诅咒，咒骂；n. 天谴", "", ""],
+["damn", "/dæm/", "int. 该死，见鬼〔表示很生气或失望〕；adv. 非常，很", "", ""],
+["data", "/ˈdetə/", "n. 资料，数据", "", ""],
+["deaf", "/dɛf/", "adj. 聋的；不愿听的", "", ""],
+["debate", "/dɪˈbeɪt/", "n./v. 辩论；争论", "The topic is still under debate.", "这个话题仍在争论中。"],
+["debt", "/dɛt/", "n. 债，债务，欠债", "", ""],
+["decent", "/ˈdisnt/", "adj. 像样的，过得去的，体面的；宽厚的，大方的", "", ""],
+["deck", "/dɛk/", "n. 甲板，舱面；层面", "", ""],
+["decline", "/dɪˈklaɪn/", "v./n. 下降；拒绝", "Sales declined sharply last year.", "去年销售额大幅下降。"],
+["defeat", "/dɪˈfit/", "n&vt. 战胜，挫败", "", ""],
+["define", "/dɪˈfaɪn/", "v. 定义；界定", "It is hard to define happiness.", "幸福很难定义。"],
+["definitely", "/ˈdɛfɪnətli/", "adv. 一定地，明确地", "", ""],
+["delicious", "/dɪˈlɪʃəs/", "adj. 美味的；芬芳的，怡人的", "", ""],
+["deliver", "/dɪˈlɪvə(r)/", "v. 递送；发表", "The package will be delivered tomorrow.", "包裹明天送到。"],
+["delivery", "/dɪˈlɪvəri/", "n. 投递，交付；分娩", "", ""],
+["demand", "/dɪˈmɑːnd/", "n./v. 需求；要求", "There is a growing demand for clean energy.", "对清洁能源的需求日益增长。"],
+["demonstrate", "/ˈdemənstreɪt/", "v. 证明；演示", "The experiment demonstrates how heat rises.", "这个实验演示了热如何上升。"],
+["deny", "/dɪˈnaɪ/", "v. 否认；拒绝", "He denied breaking the window.", "他否认打破了窗户。"],
+["depend", "/dɪˈpend/", "v. 依赖；取决于", "Success depends on hard work.", "成功取决于努力。"],
+["deputy", "/ˈdɛpjuti/", "n. 副职，副手；代表，代理人", "", ""],
+["describe", "/dɪˈskraɪb/", "vt. 形容；描写", "", ""],
+["deserve", "/dɪˈzɜːv/", "v. 值得；应得", "She deserves a second chance.", "她应该得到第二次机会。"],
+["design", "/dɪˈzaɪn/", "vt. 设计；预定，指定", "", ""],
+["desire", "/dɪˈzaɪɚ/", "vt. 渴望；要求", "", ""],
+["desperate", "/ˈdɛspərət/", "adj. 拼死的，不顾一切的；绝望的", "", ""],
+["despite", "/dɪˈspaɪt/", "prep. 尽管；不管", "Despite the rain, they went hiking.", "尽管下雨，他们还是去徒步了。"],
+["destruction", "/dɪˈstrʌkʃən/", "n. 破坏，毁灭，消灭", "", ""],
+["detail", "/dɪˈtel/", "n. 细节，枝节；零件", "", ""],
+["detect", "/dɪˈtekt/", "v. 发现；察觉", "The device can detect smoke.", "这个装置能探测烟雾。"],
+["detective", "/dɪˈtɛktɪv/", "n. 侦探，私人侦探", "", ""],
+["determine", "/dɪˈtɜːmɪn/", "v. 决定；确定", "Your attitude determines your future.", "你的态度决定你的未来。"],
+["device", "/dɪˈvaɪs/", "n. 设备；装置", "This device helps save electricity.", "这个设备有助于省电。"],
+["devil", "/ˈdɛvl/", "n. 魔鬼，恶魔；家伙，人", "", ""],
+["devote", "/dɪˈvəʊt/", "v. 投入；奉献", "She devoted her life to education.", "她把一生奉献给教育。"],
+["digital", "/ˈdɪdʒɪtl/", "adj. 数字的；数码的", "We live in a digital age.", "我们生活在数字时代。"],
+["directly", "/dəˈrektli/", "adv. 直接地；正好地，截然", "", ""],
+["dirt", "/dɝt/", "n. 灰尘，土；污物，污垢", "", ""],
+["disappear", "/ˈdɪsəˈpɪr/", "v. 不见，失踪，消失", "", ""],
+["disaster", "/dɪˈzæstɚ/", "n. 灾难，灾祸，天灾；彻底的失败", "", ""],
+["discipline", "/ˈdɪsəplɪn/", "n. 纪律；学科", "Self-discipline is the key to study.", "自律是学习的关键。"],
+["disease", "/dɪˈziz/", "n. 病，疾病；不健全", "", ""],
+["display", "/dɪˈspleɪ/", "v./n. 展示；陈列", "The museum displays ancient coins.", "博物馆展出古钱币。"],
+["distinguish", "/dɪˈstɪŋɡwɪʃ/", "v. 区分；辨别", "It is hard to distinguish the twins.", "很难区分这对双胞胎。"],
+["distribute", "/dɪˈstrɪbjuːt/", "v. 分发；分布", "Volunteers distributed food to the poor.", "志愿者给穷人分发食物。"],
+["diverse", "/daɪˈvɜːs/", "adj. 多样的；不同的", "The city has a diverse population.", "这座城市人口多元。"],
+["division", "/dəˈvɪʒən/", "n. 分，分配；除法", "", ""],
+["divorce", "/dɪˈvɔrs/", "v. 离婚；分离，脱离", "", ""],
+["domestic", "/dəˈmestɪk/", "adj. 国内的；家庭的", "The domestic market is growing fast.", "国内市场增长迅速。"],
+["dominate", "/ˈdɒmɪneɪt/", "v. 支配；占主导", "The company dominates the mobile market.", "这家公司主导着手机市场。"],
+["drag", "/dræg/", "v. 拖，拉；迫使，硬拉", "", ""],
+["dragon", "/ˈdræɡən/", "n. 龙", "", ""],
+["drama", "/ˈdrɑmə/", "n. 戏剧，剧本；戏剧性事件", "", ""],
+["dramatic", "/drəˈmætɪk/", "adj. 戏剧性的；剧烈的", "There has been a dramatic change in weather.", "天气发生了剧烈变化。"],
+["drill", "/drɪl/", "v. 钻，打；训练", "", ""],
+["drunk", "/drʌŋk/", "adj. 醉的；陶醉的", "", ""],
+["dumb", "/dʌm/", "adj. 哑的；无言的", "", ""],
+["dump", "/dʌmp/", "v. 倾卸，倾倒；倾销", "", ""],
+["ease", "/iz/", "n. 容易；舒适", "", ""],
+["efficient", "/ɪˈfɪʃnt/", "adj. 高效的；效率高的", "The new system is more efficient.", "新系统效率更高。"],
+["effort", "/ˈɛfɚt/", "n. 努力，努力的成果", "", ""],
+["election", "/ɪˈlɛkʃən/", "n. 选举；选择权", "", ""],
+["electric", "/ɪˈlɛktrɪk/", "adj. 电的，电动的", "", ""],
+["electricity", "/ɪˈlɛkˈtrɪsəti/", "n. 电", "", ""],
+["elevator", "/ˈɛlɪvetɚ/", "n. 电梯，升降机", "", ""],
+["eliminate", "/ɪˈlɪmɪneɪt/", "v. 消除；淘汰", "We must eliminate the safety risks.", "我们必须消除安全隐患。"],
+["emerge", "/ɪˈmɜːdʒ/", "v. 出现；浮现", "New problems emerged during the test.", "测试中出现了新问题。"],
+["emergency", "/ɪˈmɝdʒənsi/", "n. 紧急情况，突然事件", "", ""],
+["emotional", "/ɪˈmoʃənl/", "adj. 感情的，情绪的", "", ""],
+["emperor", "/ˈɛmpərɚ/", "n. 皇帝", "", ""],
+["emphasize", "/ˈemfəsaɪz/", "v. 强调；重视", "The teacher emphasized the importance of practice.", "老师强调练习的重要性。"],
+["empire", "/ˈɛmpaɪr/", "n. 帝国", "", ""],
+["enable", "/ɪˈneɪbl/", "v. 使能够；使可能", "The app enables users to study anywhere.", "这个应用让用户随时随地学习。"],
+["encounter", "/ɪnˈkaʊntə(r)/", "v./n. 遇到；遭遇", "We encountered many difficulties on the way.", "我们在途中遇到了很多困难。"],
+["encourage", "/ɪnˈkʌrɪdʒ/", "v. 鼓励；促进", "My parents encouraged me to try again.", "父母鼓励我再试一次。"],
+["ending", "/ˈɛndɪŋ/", "n. 结尾，结局；死亡", "", ""],
+["engine", "/ˈɛndʒɪn/", "n. 引擎，发动机；机车", "", ""],
+["enhance", "/ɪnˈhɑːns/", "v. 提高；增强", "Good lighting can enhance the mood of a room.", "好的灯光能提升房间的氛围。"],
+["ensure", "/ɪnˈʃʊə(r)/", "v. 确保；保证", "Please ensure all windows are closed.", "请确保所有窗户都关好。"],
+["entire", "/ɪnˈtaɪə(r)/", "adj. 全部的；整个的", "She spent the entire day reading.", "她花了一整天读书。"],
+["environment", "/ɪnˈvaɪrənmənt/", "n. 环境；周围状况", "We should protect the environment.", "我们应该保护环境。"],
+["episode", "/ˈɛpɪsod/", "n. 一个事件；插曲，片段", "", ""],
+["essential", "/ɪˈsenʃl/", "adj. 必要的；本质的", "Water is essential to life.", "水对生命至关重要。"],
+["establish", "/ɪˈstæblɪʃ/", "v. 建立；确立", "The school was established in 1950.", "这所学校建于1950年。"],
+["estate", "/ɪˈstet/", "n. 土地，住宅区，地产；财产，遗产", "", ""],
+["estimate", "/ˈestɪmeɪt/", "v./n. 估计；估算", "Experts estimate the cost at 10 million.", "专家估计成本为一千万。"],
+["evaluate", "/ɪˈvæljueɪt/", "v. 评价；评估", "Teachers evaluate students' work each term.", "老师每学期评估学生的作业。"],
+["eve", "/iːv/", "n. 前夜，前夕，前一刻", "", ""],
+["event", "/ɪˈvɛnt/", "n. 事件，大事，事变", "", ""],
+["evidence", "/ˈevɪdəns/", "n. 证据；迹象", "There is no evidence that he lied.", "没有证据表明他说谎。"],
+["evil", "/ˈivl/", "adj. 坏的；n. 邪恶，祸害", "", ""],
+["exact", "/ɪɡˈzækt/", "adj. 确切的，精确的；v. 强求，索取", "", ""],
+["exchange", "/ɪksˈtʃendʒ/", "n&vt. 交换；交流", "", ""],
+["existence", "/ɪɡˈzɪstəns/", "n. 存在，实在，生存", "", ""],
+["expand", "/ɪkˈspænd/", "v. 扩大；扩张", "The company plans to expand its business.", "公司计划扩大业务。"],
+["expense", "/ɪkˈspens/", "n. 费用；开支", "Travel expenses will be covered by the company.", "差旅费用由公司承担。"],
+["expert", "/ˈɛkspɝt/", "adj. 熟练的；n. 专家", "", ""],
+["explore", "/ɪkˈsplɔː(r)/", "v. 探索；探究", "Scientists are exploring ways to reduce waste.", "科学家正在探索减少浪费的方法。"],
+["explosion", "/ɪkˈsploʒən/", "n. 爆炸，爆发，炸裂；激增，扩大", "", ""],
+["extend", "/ɪkˈstend/", "v. 延长；扩展", "The library extended its opening hours.", "图书馆延长了开放时间。"],
+["external", "/ɪkˈstɜːnl/", "adj. 外部的；外来的", "We need external help to finish the task.", "我们需要外部帮助来完成这项任务。"],
+["extra", "/ˈɛkstrə/", "adv. 特别地；adj. 额外的", "", ""],
+["extraordinary", "/ɪkˈstrɔrdənerɪ/", "adj. 非同寻常的，特别的", "", ""],
+["extreme", "/ɪkˈstrim/", "adj. 极度的；末端的", "", ""],
+["facilitate", "/fəˈsɪlɪteɪt/", "v. 促进；使便利", "The new road will facilitate trade.", "新道路将促进贸易。"],
+["factor", "/ˈfæktə(r)/", "n. 因素；要素", "Price is an important factor in buying.", "价格是购买时的重要因素。"],
+["failure", "/ˈfeljɚ/", "n. 失败，失败的人；失灵，故障", "", ""],
+["fairy", "/ˈfɛri/", "n. 小精灵，小仙子", "", ""],
+["faith", "/feθ/", "n. 信任；信心", "", ""],
+["familiar", "/fəˈmɪliə(r)/", "adj. 熟悉的；常见的", "This song sounds familiar to me.", "这首歌听起来很耳熟。"],
+["fancy", "/ˈfænsi/", "adj. 昂贵的；别致的", "", ""],
+["fantastic", "/fænˈtæstɪk/", "adj. 极好的，极出色的，了不起的；极大的", "", ""],
+["fantasy", "/ˈfæntəsi/", "n. 想象，幻想；想象的产物", "", ""],
+["farewell", "/,fɛrˈwɛl/", "n. 告别，欢送会", "", ""],
+["fascinating", "/ˈfæsɪnetɪŋ/", "adj. 迷人的，有极大吸引力的", "", ""],
+["fashion", "/ˈfæʃən/", "n. 样子，方式；时尚", "", ""],
+["fate", "/fet/", "n. 命运，天数", "", ""],
+["favour", "/ˈfevɚ/", "n. 好感；赞同", "", ""],
+["favourite", "/ˈfevərɪt/", "adj. 特别受喜爱的；n. 特别受喜爱的人", "", ""],
+["feature", "/ˈfiːtʃə(r)/", "n. 特征；特色 v. 以……为特色", "Safety is a key feature of this car.", "安全是这款车的主要特色。"],
+["federal", "/ˈfɛdərəl/", "adj. 联邦的，联盟的", "", ""],
+["female", "/ˈfimel/", "adj. 雌的；女的", "", ""],
+["festival", "/ˈfɛstəvl/", "n. 节日；音乐节", "", ""],
+["figure", "/ˈfɪɡjɚ/", "v. 出现；合乎情理", "", ""],
+["finally", "/ˈfaɪnlɪ/", "adv. 最后；决定性地", "", ""],
+["financial", "/faɪˈnænʃəl/", "adj. 财政的，金融的", "", ""],
+["finding", "/ˈfaɪndɪŋ/", "n. 发现；调查的结果", "", ""],
+["flash", "/flæʃ/", "v. 闪，闪烁；飞驰", "", ""],
+["flat", "/flæt/", "adv. 平直地；直截了当地", "", ""],
+["flesh", "/flɛʃ/", "n. 肉，肌肉，肉体", "", ""],
+["flexible", "/ˈfleksəbl/", "adj. 灵活的；可变通的", "Working hours are flexible in this company.", "这家公司的上班时间很灵活。"],
+["focus", "/ˈfəʊkəs/", "v./n. 集中；焦点", "Please focus on your studies.", "请专注于你的学习。"],
+["following", "/ˈfɑloɪŋ/", "adj. 接着的，下列的；n. 一批追随者", "", ""],
+["force", "/fɔrs/", "vt. 强迫；用力推动，用力打开", "", ""],
+["forecast", "/ˈfɔːkɑːst/", "n./v. 预报；预测", "The weather forecast says it will rain tomorrow.", "天气预报说明天有雨。"],
+["former", "/ˈfɔrmɚ/", "adj. 在前的；pron. 前者", "", ""],
+["forth", "/fɔrθ/", "adv. 向前；向外，往外", "", ""],
+["founder", "/ˈfaʊndə(r)/", "n. 创始人", "The founder of the company is only 30.", "公司创始人只有30岁。"],
+["frame", "/frem/", "n. 框架，框子，构架；vt. 给…镶框", "", ""],
+["frank", "/fræŋk/", "adj. 坦白的，直率的", "", ""],
+["frequent", "/ˈfriːkwənt/", "adj. 频繁的；经常的", "He is a frequent visitor to the museum.", "他经常去博物馆。"],
+["fuel", "/ˈfjuəl/", "vi. 加燃料；加油", "", ""],
+["function", "/ˈfʌŋkʃn/", "n. 功能 v. 运转", "The main function of the heart is to pump blood.", "心脏的主要功能是泵血。"],
+["fundamental", "/ˌfʌndəˈmentl/", "adj. 基本的；根本的", "Reading is a fundamental skill.", "阅读是一项基本技能。"],
+["funeral", "/ˈfjunərəl/", "n. 葬礼，丧礼，丧葬", "", ""],
+["furniture", "/ˈfɝnɪtʃɚ/", "n. 家具", "", ""],
+["gang", "/ɡæŋ/", "v. 聚集，结成一伙；n. 一帮，一伙", "", ""],
+["garbage", "/ˈɡɑrbɪdʒ/", "n. 垃圾，废物；废话", "", ""],
+["gear", "/ɡɪr/", "n. 齿轮，传动装置，排挡；用具，设备", "", ""],
+["gene", "/dʒin/", "n. 基因", "", ""],
+["generate", "/ˈdʒenəreɪt/", "v. 产生；引起", "Wind can generate electricity.", "风能发电。"],
+["generous", "/ˈdʒɛnərəs/", "adj. 慷慨的；宽厚的", "", ""],
+["genius", "/ˈdʒinjəs/", "n. 天才，天赋，天资；天才人物", "", ""],
+["genuine", "/ˈdʒenjuɪn/", "adj. 真正的；真诚的", "She showed genuine interest in the project.", "她对项目表现出真正的兴趣。"],
+["ghost", "/ɡost/", "n. 鬼，灵魂，鬼魂", "", ""],
+["giant", "/ˈdʒaɪənt/", "adj. 巨大的；n. 巨人，巨物", "", ""],
+["given", "/ˈɡɪvn/", "adj. 规定的，特定的；假设的", "", ""],
+["glory", "/ˈɡlɔri/", "n. 光荣，荣誉的事；美丽", "", ""],
+["golf", "/gɔlf/", "n. 高尔夫球运动", "", ""],
+["goodness", "/ˈgʊdnɪs/", "int. 天哪；n. 善良，美德，好意", "", ""],
+["governor", "/ˈɡʌvɚnɚ/", "n. 州长；主管人员", "", ""],
+["grab", "/ɡræb/", "v. 抓取，攫取；赶紧做", "", ""],
+["grace", "/ɡres/", "n. 优美，优雅；风度，魅力", "", ""],
+["grand", "/ɡrænd/", "adj. 宏伟的；重大的", "", ""],
+["grant", "/ɡrænt/", "n. 授予物；补助金", "", ""],
+["grateful", "/ˈɡretfl/", "adj. 感激的；令人愉快的", "", ""],
+["grave", "/ɡrev/", "adj. 严重的；严肃的", "", ""],
+["gross", "/ɡros/", "adj. 总的；严重的", "", ""],
+["guarantee", "/ˌɡærənˈtiː/", "v./n. 保证；担保", "We guarantee the quality of our products.", "我们保证产品质量。"],
+["guilty", "/ˈɡɪlti/", "adj. 内疚的；有罪的", "", ""],
+["guitar", "/ɡɪˈtɑr/", "n. 吉他，六弦琴", "", ""],
+["guy", "/ɡai/", "n. 家伙，伙计", "", ""],
+["gym", "/dʒɪm/", "n. 体育馆；健身房", "", ""],
+["hammer", "/ˈhæmɚ/", "v. 锤击；n. 锤，榔头", "", ""],
+["handle", "/ˈhændl/", "n. 柄，把手；v. 拿，触", "", ""],
+["happen", "/ˈhæpən/", "vi. 发生；碰巧，恰好", "", ""],
+["harm", "/hɑrm/", "n&vt. 伤害，损害", "", ""],
+["heading", "/ˈhɛdɪŋ/", "n. 标题，题词，题名；新闻提要", "", ""],
+["headquarters", "/ˈhɛdkwɔrtɚz/", "n. 司令部，总部", "", ""],
+["hearing", "/ˈhɪrɪŋ/", "n. 听力，听觉；听力所及之距离", "", ""],
+["helicopter", "/ˈhɛlɪkɑptɚ/", "n. 直升机", "", ""],
+["hell", "/hɛl/", "n. 地狱；极大的痛苦", "", ""],
+["helpful", "/ˈhɛlpfl/", "adj. 给予帮助的；有用的", "", ""],
+["highly", "/ˈhaɪli/", "adv. 高度地，极，非常赞许地", "", ""],
+["highway", "/ˈhaɪwe/", "n. 公路，大路", "", ""],
+["hire", "/ˈhaɪɚ/", "vt. 租用；雇用", "", ""],
+["holy", "/ˈholi/", "adj. 神圣的，圣洁的，虔诚的", "", ""],
+["honey", "/ˈhʌni/", "n. 蜜，蜂蜜；甜，甜蜜", "", ""],
+["hook", "/hʊk/", "v. 钩住；n. 钩，挂钩", "", ""],
+["horn", "/hɔrn/", "n. 角；号角", "", ""],
+["horrible", "/ˈhɑːrəbl/", "adj. 令人恐惧的，可怕的；骇人听闻的", "", ""],
+["hunt", "/hʌnt/", "v. 打猎；搜寻", "", ""],
+["identify", "/aɪˈdentɪfaɪ/", "v. 识别；确认", "Can you identify the man in the photo?", "你能认出照片中的男人吗？"],
+["identity", "/aɪˈdɛntəti/", "n. 身份；个性，特性", "", ""],
+["ignore", "/ɪɡˈnɔː(r)/", "v. 忽视；不理会", "Don't ignore the warning signs.", "不要忽视警告信号。"],
+["illegal", "/ɪˈligl/", "adj. 不合法的，非法的", "", ""],
+["illustrate", "/ˈɪləstreɪt/", "v. 说明；举例", "The chart illustrates the change in population.", "图表说明了人口的变化。"],
+["image", "/ˈɪmɪdʒ/", "n. 像；形象", "", ""],
+["imagination", "/ɪ,mædʒɪˈneʃən/", "n. 想象，想象力，空想；想象出", "", ""],
+["immediately", "/ɪˈmidɪətli/", "adv. 立即，马上；直接地，紧接地", "", ""],
+["impact", "/ˈɪmpækt/", "n. 影响；冲击", "Technology has a huge impact on our lives.", "科技对我们的生活有巨大影响。"],
+["implement", "/ˈɪmplɪment/", "v. 实施；执行", "The school implemented a new rule.", "学校实施了一项新规定。"],
+["imply", "/ɪmˈplaɪ/", "v. 暗示；意味着", "His silence implied that he agreed.", "他的沉默意味着他同意了。"],
+["impose", "/ɪmˈpəʊz/", "v. 强加；征收", "The government imposed a new tax on cars.", "政府对汽车征收了新税。"],
+["impression", "/ɪmˈprɛʃən/", "n. 印象；印记", "", ""],
+["impressive", "/ɪmˈprɛsɪv/", "adj. 给人深刻印象的", "", ""],
+["incident", "/ˈɪnsɪdənt/", "n. 发生的事，事件", "", ""],
+["incredible", "/ɪnˈkrɛdəbl/", "adj. 不能相信的，不可信的；难以置信的，不可思议的", "", ""],
+["indicate", "/ˈɪndɪkeɪt/", "v. 表明；指示", "The results indicate a clear improvement.", "结果表明有明显改善。"],
+["individual", "/ˌɪndɪˈvɪdʒuəl/", "n. 个人 adj. 个别的", "Every individual has the right to learn.", "每个人都有学习的权利。"],
+["influence", "/ˈɪnfluəns/", "n./v. 影响", "Parents have a strong influence on children.", "父母对孩子有很大的影响。"],
+["inform", "/ɪnˈfɔrm/", "vi. 告发，告密；vt. 通知", "", ""],
+["innocent", "/ˈɪnəsnt/", "adj. 清白的；幼稚的", "", ""],
+["innovation", "/ˌɪnəˈveɪʃn/", "n. 创新；革新", "Innovation drives economic growth.", "创新推动经济增长。"],
+["insist", "/ɪnˈsɪst/", "v. 坚持；坚决要求", "She insisted on paying for the meal.", "她坚持要付饭钱。"],
+["inspire", "/ɪnˈspaɪə(r)/", "v. 激励；启发", "His story inspired many young people.", "他的故事激励了许多年轻人。"],
+["instance", "/ˈɪnstəns/", "n. 例子；实例", "For instance, many students study online.", "例如，许多学生在线学习。"],
+["instead", "/ɪnˈstɛd/", "adv. 作为替代；却，反而", "", ""],
+["insurance", "/ɪnˈʃʊrəns/", "n. 保险，保险费", "", ""],
+["integrate", "/ˈɪntɪɡreɪt/", "v. 整合；融入", "The software integrates several functions.", "这款软件整合了多种功能。"],
+["intelligence", "/ɪnˈtɛlɪdʒəns/", "n. 智力；理解力", "", ""],
+["intelligent", "/ɪnˈtɛlɪdʒənt/", "adj. 聪明的，理智的", "", ""],
+["intend", "/ɪnˈtend/", "v. 打算；意图", "I intend to finish the course this year.", "我打算今年学完这门课。"],
+["intense", "/ɪnˈtɛns/", "adj. 强烈的；紧张的", "", ""],
+["intention", "/ɪnˈtɛnʃən/", "n. 意图，意向，目的", "", ""],
+["interest", "/ˈɪntrəst/", "n. 兴趣；利益，利害关系", "", ""],
+["interrupt", "/ˈɪntəˈrʌpt/", "v. 打断，打扰，中断", "", ""],
+["interview", "/ˈɪntɚvju/", "n&v. 接见，会见；面谈，面试", "", ""],
+["invest", "/ɪnˈvest/", "v. 投资；投入", "They invested heavily in research.", "他们在研究上投入了大量资金。"],
+["investigate", "/ɪnˈvɛstɪɡet/", "v. 调查，研究", "", ""],
+["invitation", "/ˌɪnvɪˈteɪʃn/", "n. 邀请，招待；请柬", "", ""],
+["involve", "/ɪnˈvɒlv/", "v. 涉及；使参与", "The job involves a lot of travel.", "这份工作有很多出差。"],
+["issue", "/ˈɪʃuː/", "n. 问题；议题 v. 发布", "Air pollution is a serious issue.", "空气污染是个严重问题。"],
+["jail", "/dʒel/", "n. 监狱，看守所；vt. 监禁，拘留", "", ""],
+["jazz", "/dʒæz/", "n. 爵士音乐，爵士舞曲", "", ""],
+["jealous", "/ˈdʒɛləs/", "adj. 妒忌的，猜疑的；精心守护的", "", ""],
+["jet", "/dʒɛt/", "v. 乘喷气式飞机；n. 喷气式飞机", "", ""],
+["joint", "/dʒɔɪnt/", "adj. 连接的；共同的", "", ""],
+["journey", "/ˈdʒɝ​nɪ/", "vi. 旅行；n. 旅行，旅程", "", ""],
+["jungle", "/ˈdʒʌŋɡl/", "n. 丛林，密林，莽丛；乱七八糟的一堆", "", ""],
+["junior", "/ˈdʒunɪɚ/", "adj. 年少的；资历较浅的", "", ""],
+["jury", "/ˈdʒʊri/", "n. 陪审团；评奖团", "", ""],
+["justice", "/ˈdʒʌstɪs/", "n. 正义，公正；司法", "", ""],
+["kid", "/kɪd/", "v. 戏弄，开玩笑；n. 小孩", "", ""],
+["kingdom", "/ˈkɪŋdəm/", "n. 王国；领域", "", ""],
+["lad", "/læd/", "n. 男孩，小伙子", "", ""],
+["lane", "/len/", "n. 小路；跑道", "", ""],
+["laughter", "/ˈlæftɚ/", "n. 笑，笑声", "", ""],
+["launch", "/lɔntʃ/", "v. 发射，投射，发动；使下水", "", ""],
+["laundry", "/ˈlɔndri/", "n. 洗衣房，洗衣店；待洗的衣服，洗好的衣服", "", ""],
+["leader", "/ˈlidɚ/", "n. 领袖，领导人，首领", "", ""],
+["leading", "/ˈlidɪŋ/", "adj. 指导的，带头的；最主要的", "", ""],
+["learned", "/ˈlɝnd/", "adj. 有学问的；学术上的", "", ""],
+["learning", "/ˈlɝnɪŋ/", "n. 学习；学问，知识", "", ""],
+["legal", "/ˈligl/", "adj. 法律的；合法的", "", ""],
+["liberty", "/ˈlɪbɚti/", "n. 自由；许可，准许", "", ""],
+["license", "/ˈlaɪsns/", "n. 许可，执照；vt. 准许", "", ""],
+["lightning", "/ˈlaɪtnɪŋ/", "n. 闪电，电光", "", ""],
+["likely", "/ˈlaɪkli/", "adv. 可能；adj. 可能的", "", ""],
+["link", "/lɪŋk/", "v. 连接，联系；n. 环节，联系，纽带", "", ""],
+["liquor", "/ˈlɪkɚ/", "n. 酒，烈性酒", "", ""],
+["liver", "/ˈlɪvɚ/", "n. 肝", "", ""],
+["loan", "/lon/", "n&vt. 贷款，借", "", ""],
+["local", "/ˈloʊkl/", "adj. 地方性的；本地的", "", ""],
+["location", "/loˈkeʃən/", "n. 位置，场所；外景拍摄地", "", ""],
+["loose", "/lus/", "adj. 松的；不精确的，不严密的", "", ""],
+["lord", "/lɔrd/", "n. 领主，君主，贵族", "", ""],
+["lover", "/ˈlʌvɚ/", "n. 爱好者；情人", "", ""],
+["lower", "/ˈloɚ/", "adj. 较低的；下面的", "", ""],
+["loyal", "/ˈlɔɪəl/", "adj. 忠诚的，忠心的", "", ""],
+["loyalty", "/ˈlɔɪəlti/", "n. 忠诚，忠心", "", ""],
+["lucky", "/ˈlʌki/", "adj. 幸运的，侥幸的；吉利的", "", ""],
+["magic", "/ˈmædʒɪk/", "adj. 有魔力的；魔术的", "", ""],
+["maid", "/med/", "n. 女仆，侍女", "", ""],
+["maintain", "/meɪnˈteɪn/", "v. 维持；保养", "It is important to maintain a healthy lifestyle.", "保持健康的生活方式很重要。"],
+["major", "/ˈmedʒɚ/", "adj. 较大的；主要的", "", ""],
+["majority", "/məˈdʒɒrəti/", "n. 大多数", "The majority of students prefer online classes.", "大多数学生更喜欢网课。"],
+["male", "/mel/", "adj. 男的，雄的；n. 男子，雄性动物", "", ""],
+["manage", "/ˈmænɪdʒ/", "v. 管理；设法做到", "She manages a team of ten people.", "她管理着一个十人团队。"],
+["market", "/ˈmɑrkɪt/", "n. 市场；股市", "", ""],
+["marriage", "/ˈmærɪdʒ/", "n. 结婚，婚姻；婚礼", "", ""],
+["married", "/ˈmærɪd/", "adj. 已婚的；婚姻的", "", ""],
+["marry", "/ˈmæri/", "v. 娶，嫁；为…证婚", "", ""],
+["mask", "/mæsk/", "n. 面具，面罩，口罩；伪装", "", ""],
+["mass", "/mæs/", "adj. 大量的，大规模的；v. 聚集，集中", "", ""],
+["massive", "/ˈmæsɪv/", "adj. 大的，大而重的；大块的", "", ""],
+["mate", "/met/", "v. 成为配偶，交配；n. 伙伴，同事", "", ""],
+["material", "/məˈtɪrɪəl/", "adj. 物质的，实体的；肉体的", "", ""],
+["mayor", "/ˈmeɚ/", "n. 市长", "", ""],
+["meaning", "/ˈminɪŋ/", "n. 意义，意思；目的", "", ""],
+["means", "/minz/", "n. 方法，手段，工具；金钱，财产", "", ""],
+["meantime", "/ˈminˈtaɪm/", "n&adv. 其间，同时", "", ""],
+["meanwhile", "/ˈminwaɪl/", "adv. 与此同时", "", ""],
+["measure", "/ˈmeʒə(r)/", "v. 测量 n. 措施", "We must take measures to reduce pollution.", "我们必须采取措施减少污染。"],
+["mechanism", "/ˈmekənɪzəm/", "n. 机制；机械装置", "The body has a natural defense mechanism.", "身体有天然的防御机制。"],
+["media", "/ˈmiːdiə/", "n. 新闻媒介，传播媒介", "", ""],
+["mental", "/ˈmɛntl/", "adj. 心理的，精神的，思想上的；精神病的", "", ""],
+["mention", "/ˈmɛnʃən/", "vt. 提及，说起", "", ""],
+["mercy", "/ˈmɝsi/", "n. 仁慈，宽容；恩惠", "", ""],
+["merely", "/ˈmɪrli/", "adv. 仅仅，只不过", "", ""],
+["merry", "/ˈmɛri/", "adj. 欢乐的，愉快的", "", ""],
+["mess", "/mɛs/", "n. 凌乱状态，混乱的局面；困境", "", ""],
+["method", "/ˈmeθəd/", "n. 方法；办法", "This is an effective method of learning.", "这是一种有效的学习方法。"],
+["military", "/ˈmɪlətɛri/", "adj. 军事的，军用的；n. 军队，武装力量", "", ""],
+["minister", "/ˈmɪnɪstɚ/", "n. 部长，大臣；公使，外交使节", "", ""],
+["minor", "/ˈmaɪnɚ/", "vi. 辅修；adj. 较小的，较少的", "", ""],
+["miracle", "/ˈmɪrəkl/", "n. 奇迹，令人惊奇的人", "", ""],
+["miserable", "/ˈmɪzrəbl/", "adj. 痛苦的；悲惨的", "", ""],
+["missing", "/ˈmɪsɪŋ/", "adj. 缺掉的，失踪的", "", ""],
+["mission", "/ˈmɪʃən/", "n. 使命，任务；使团", "", ""],
+["mobile", "/ˈməʊbl/", "adj. 运动的；流动的", "", ""],
+["monitor", "/ˈmɔnɪtɚ/", "n. 班长；监视器，检测器", "", ""],
+["mood", "/mud/", "n. 心情，情绪；语气", "", ""],
+["moral", "/ˈmɔrəl/", "adj. 道德的，有道德的；n. 品行", "", ""],
+["motion", "/ˈmoʃən/", "v. 打手势，示意；n. 运动", "", ""],
+["motivate", "/ˈməʊtɪveɪt/", "v. 激励；激发", "Good teachers motivate students to learn.", "好老师能激励学生去学习。"],
+["motive", "/ˈmotɪv/", "n. 动机，目的", "", ""],
+["mud", "/mʌd/", "n. 泥，泥浆", "", ""],
+["murder", "/ˈmɝdɚ/", "n. 谋杀，凶杀；谋杀罪", "", ""],
+["museum", "/mjuˈzɪəm/", "n. 博物馆", "", ""],
+["mysterious", "/mɪˈstɪrɪəs/", "adj. 神秘的，诡秘的", "", ""],
+["mystery", "/ˈmɪstri/", "n. 神秘；神秘的人", "", ""],
+["naked", "/ˈnekɪd/", "adj. 裸体的；无遮蔽的", "", ""],
+["naturally", "/ˈnætʃrəli/", "adv. 当然；天然地", "", ""],
+["nature", "/ˈnetʃɚ/", "n. 大自然；本性", "", ""],
+["navy", "/ˈnevi/", "n. 海军", "", ""],
+["nearby", "/,nɪrˈbaɪ/", "adv. 在附近；adj. 附近的", "", ""],
+["negative", "/ˈneɡətɪv/", "adj. 负面的；消极的", "Lack of sleep has a negative effect on health.", "睡眠不足对健康有负面影响。"],
+["nephew", "/ˈnɛfju/", "n. 侄子，外甥", "", ""],
+["nerve", "/nɝv/", "n. 神经；勇敢，胆量", "", ""],
+["network", "/ˈnɛtwɝk/", "n. 网状物；广播网，电视网", "", ""],
+["nightmare", "/ˈnaɪtˈmɛr/", "n. 噩梦；可怕的事物，无法摆脱的恐惧", "", ""],
+["nonsense", "/ˈnɑnsɛns/", "n. 胡说，废话；冒失的行动", "", ""],
+["normal", "/ˈnɔrml/", "adj. 正常的，平常的；正规的，规范的", "", ""],
+["normally", "/ˈnɔrmli/", "adv. 通常；正常地", "", ""],
+["nowhere", "/ˈnoˈwɛr/", "adv. 任何地方都不", "", ""],
+["nuclear", "/ˈnuklɪɚ/", "adj. 核子的，核能的，核武器的；核心的", "", ""],
+["obey", "/əˈbe/", "v. 顺从，服从", "", ""],
+["object", "/ˈɑbdʒɛkt/", "vi. 反对，不赞成；n. 实物，物体", "", ""],
+["obtain", "/əbˈteɪn/", "v. 获得；取得", "You must obtain permission before entering.", "进入前必须获得许可。"],
+["obvious", "/ˈɒbviəs/", "adj. 明显的；显而易见的", "It is obvious that he needs help.", "很明显他需要帮助。"],
+["occasion", "/əˈkeʒn/", "n. 场合，时刻；重大活动", "", ""],
+["occupy", "/ˈɒkjupaɪ/", "v. 占据；占用", "The desk occupies too much space.", "这张桌子占了太多空间。"],
+["occur", "/əˈkɜː(r)/", "v. 发生；出现", "The accident occurred at midnight.", "事故发生在午夜。"],
+["odd", "/ɑd/", "adj. 奇特的；临时的", "", ""],
+["offense", "/əˈfɛns/", "n. 犯规，违法行为；冒犯，得罪", "", ""],
+["official", "/əˈfɪʃəl/", "adj. 官员的；官方的，正式的", "", ""],
+["opening", "/ˈopənɪŋ/", "adj. 开首的，开始的；n. 口子，洞，孔", "", ""],
+["opportunity", "/ˌɒpəˈtjuːnəti/", "n. 机会；时机", "Don't miss this opportunity to learn.", "不要错过这个学习的机会。"],
+["option", "/ˈɒpʃn/", "n. 选择；选项", "You have two options: stay or leave.", "你有两个选择：留下或离开。"],
+["organization", "/,ɔrɡənəˈzeʃən/", "n. 组织，团体，机构", "", ""],
+["organize", "/ˈɔːɡənaɪz/", "v. 组织；安排", "They organized a charity concert.", "他们组织了一场慈善音乐会。"],
+["original", "/əˈrɪdʒənl/", "adj. 最初的；新颖的", "", ""],
+["outside", "/,aʊtˈsaɪd/", "adj. 外部的；prep. 在…的外面", "", ""],
+["owe", "/o/", "vt. 欠；应把…归功于", "", ""],
+["owner", "/ˈonɚ/", "n. 物主，所有人", "", ""],
+["oxygen", "/ˈɑksɪdʒən/", "n. 氧，氧气", "", ""],
+["pack", "/pæk/", "v. 捆扎，把…打包；使挤在一起，塞满", "", ""],
+["package", "/ˈpækɪdʒ/", "n. 包裹，包装；一揽子交易", "", ""],
+["painful", "/ˈpenfl/", "adj. 疼痛的，引起疼痛的；困难的", "", ""],
+["panic", "/ˈpænɪk/", "v. 恐慌，惊慌失措；n. 恐慌，惊慌，慌乱", "", ""],
+["pants", "/pænts/", "n. 长裤，便裤；内裤", "", ""],
+["participate", "/pɑːˈtɪsɪpeɪt/", "v. 参加；参与", "All students are encouraged to participate in the activity.", "鼓励所有学生参加这项活动。"],
+["particular", "/pəˈtɪkjələ(r)/", "adj. 特别的；特定的", "Is there any particular reason for your choice?", "你的选择有什么特别的原因吗？"],
+["particularly", "/pɚˈtɪkjəlɚlɪ/", "adv. 特别，尤其", "", ""],
+["partner", "/ˈpɑrtnɚ/", "vt. 做…的搭档；n. 伙伴，合伙人，搭档，配偶", "", ""],
+["passion", "/ˈpæʃən/", "n. 激情，热情；酷爱", "", ""],
+["passport", "/ˈpæspɔrt/", "n. 护照", "", ""],
+["pat", "/pæt/", "adj. 非常恰当的，适时的；v. 轻拍", "", ""],
+["patience", "/ˈpeʃns/", "n. 忍耐，耐心", "", ""],
+["patient", "/ˈpeʃənt/", "adj. 忍耐的，有耐心的；n. 病人", "", ""],
+["pattern", "/ˈpætɚn/", "n. 型，式样，模型；vt. 仿制，使照…样子", "", ""],
+["per", "/pɚ/", "prep. 每，每一", "", ""],
+["perform", "/pəˈfɔːm/", "v. 表演；执行；表现", "The team performed well in the match.", "球队在比赛中表现出色。"],
+["performance", "/pɚˈfɔrməns/", "n. 演出；执行，完成", "", ""],
+["period", "/ˈpɪəriəd/", "n. 时期；周期", "The course lasts for a period of six months.", "课程持续六个月。"],
+["permanent", "/ˈpɜːmənənt/", "adj. 永久的；长期的", "She found a permanent job in the city.", "她在城里找到了一份长期工作。"],
+["permission", "/pɚˈmɪʃən/", "n. 允许，许可，准许", "", ""],
+["personality", "/,pɝsəˈnæləti/", "n. 人格，个性；人物，名人", "", ""],
+["persuade", "/pəˈsweɪd/", "v. 说服；劝说", "I persuaded him to see a doctor.", "我说服他去看医生。"],
+["phenomenon", "/fəˈnɒmɪnən/", "n. 现象", "Climate change is a global phenomenon.", "气候变化是全球现象。"],
+["physical", "/ˈfɪzɪkl/", "adj. 身体的；物理的", "", ""],
+["pilot", "/ˈpaɪlət/", "adj. 试验性的，试点的；n. 引航员", "", ""],
+["pit", "/pɪt/", "n. 地洞，坑；煤矿，矿井", "", ""],
+["pitch", "/pɪtʃ/", "v. 投，掷；搭（帐篷），扎（营）", "", ""],
+["planet", "/ˈplænɪt/", "n. 行星", "", ""],
+["plastic", "/ˈplæstɪk/", "adj. 塑料的；可塑的", "", ""],
+["plus", "/plʌs/", "adj. 表示加的；正的", "", ""],
+["poison", "/ˈpɔɪzn/", "n. 毒，毒药；v. 毒害", "", ""],
+["pole", "/pol/", "n. 杆；极，磁极，电极", "", ""],
+["policy", "/ˈpɑləsi/", "n. 政策，方针；保险单", "", ""],
+["politics", "/ˈpɑlətɪks/", "n. 政治，政治学；政纲，政见", "", ""],
+["positive", "/ˈpɑzətɪv/", "adj. 确实的，明确的；积极的，肯定的", "", ""],
+["possibility", "/,pɑsəˈbɪləti/", "n. 可能；可能的事", "", ""],
+["potential", "/pəˈtɛnʃl/", "adj. 潜在的，可能的；n. 潜力，潜能", "", ""],
+["pour", "/pɔr/", "v. 灌，倒；倾泻", "", ""],
+["powder", "/ˈpaʊdɚ/", "n. 粉，粉末", "", ""],
+["powerful", "/ˈpaʊɚfl/", "adj. 强大的，有力的，有权的；强壮的，强健的", "", ""],
+["practically", "/ˈpræktɪkli/", "adv. 几乎，简直；实际上", "", ""],
+["pray", "/pre/", "v. 祈祷，祈求；请求，恳求", "", ""],
+["prayer", "/prɛr/", "n. 祷告，祈祷；祷文", "", ""],
+["precious", "/ˈprɛʃəs/", "adj. 珍贵的，宝贵的", "", ""],
+["pregnant", "/ˈprɛɡnənt/", "adj. 怀孕的，妊娠的", "", ""],
+["presence", "/ˈprɛzns/", "n. 出席，到场；存在", "", ""],
+["pressure", "/ˈprɛʃɚ/", "n. 压，压强；压迫", "", ""],
+["pretend", "/prɪˈtɛnd/", "v. 装作，假装", "", ""],
+["previous", "/ˈprivɪəs/", "adj. 先的，前的；以前的", "", ""],
+["priest", "/prist/", "n. 神父，牧师", "", ""],
+["prime", "/praɪm/", "adj. 首要的；最好的", "", ""],
+["principal", "/ˈprɪnsəpl/", "adj. 最重要的，主要的；n. 负责人，校长", "", ""],
+["private", "/ˈpraɪvɪt/", "adj. 私人的；秘密的", "", ""],
+["procedure", "/prəˈsidʒɚ/", "n. 程序，手续，步骤", "", ""],
+["proceed", "/proˈsid/", "vi. 继续进行；行进，前进", "", ""],
+["process", "/proˈsɛs/", "n. 过程；制作法", "", ""],
+["product", "/ˈprɑdʌkt/", "n. 产品，产物；乘积", "", ""],
+["professional", "/prəˈfɛʃənl/", "adj. 职业的，专业的，专门的；n. 自由职业者，专业人员", "", ""],
+["profile", "/ˈprofaɪl/", "n. 侧面；人物简介", "", ""],
+["project", "/prəˈdʒɛkt/", "v. 伸出；投射", "", ""],
+["proof", "/pruf/", "adj. 耐…的，能防…的；n. 证据，证明", "", ""],
+["property", "/ˈprɑpɚti/", "n. 财产，所有物；房产", "", ""],
+["protection", "/prəˈtɛkʃən/", "n. 保护，防护", "", ""],
+["prove", "/pruv/", "v. 证实，证明；结果是", "", ""],
+["provide", "/prəˈvaɪd/", "v. 提供，供给", "", ""],
+["pulse", "/pʌls/", "v. 搏动，跳动；n. 脉搏", "", ""],
+["punch", "/pʌntʃ/", "v. 猛击；穿孔", "", ""],
+["purse", "/pɝs/", "n. 钱包，女用小提包", "", ""],
+["quit", "/kwɪt/", "v. 停止，放弃；离开，辞", "", ""],
+["range", "/rendʒ/", "v. 变动；漫游，四处搜索", "", ""],
+["rare", "/rɛr/", "adj. 稀有的，冷僻的；珍奇的", "", ""],
+["rat", "/ræt/", "n. 鼠", "", ""],
+["rate", "/ret/", "vi. 被评价；被列入特定级别", "", ""],
+["reaction", "/rɪˈækʃən/", "n. 反应；反作用", "", ""],
+["reality", "/rɪˈæləti/", "n. 现实，实际；真实", "", ""],
+["reasonable", "/ˈriznəbl/", "adj. 通情达理的，讲道理的；合理的", "", ""],
+["recall", "/ˈrikɔl/", "vt. 回忆；召回，叫回", "", ""],
+["recently", "/ˈrisntli/", "adv. 最近，新近", "", ""],
+["reckon", "/ˈrɛkən/", "vt. 认为，估计；指望，盼望", "", ""],
+["recognize", "/ˈrɛkəɡˌnaɪz/", "v. 认出，识别；承认", "", ""],
+["relationship", "/rɪˈleʃənˈʃɪp/", "n. 关系，关联", "", ""],
+["relax", "/rɪˈlæks/", "v. 放松，松弛；放宽，缓和", "", ""],
+["release", "/rɪˈlis/", "n&vt. 释放，排放；解除，解脱", "", ""],
+["relief", "/rɪˈlif/", "n. 轻松，宽慰；缓解", "", ""],
+["religion", "/rɪˈlɪdʒən/", "n. 宗教，宗教信仰", "", ""],
+["religious", "/rɪˈlɪdʒəs/", "adj. 宗教的；笃信宗教的，虔诚的", "", ""],
+["remain", "/rɪˈmen/", "vi. 剩下，余留；保持", "", ""],
+["remind", "/rɪˈmaɪnd/", "vt. 提醒，使想起", "", ""],
+["remote", "/rɪˈmot/", "adj. 遥远的；偏僻的", "", ""],
+["rent", "/rɛnt/", "v. 租借，租用；出租，出借", "", ""],
+["replace", "/rɪˈples/", "vt. 代替，取代；更换，调换", "", ""],
+["reporter", "/rɪˈpɔrtɚ/", "n. 记者", "", ""],
+["represent", "/,rɛprɪˈzɛnt/", "vt. 作为…的代表；表示，象征", "", ""],
+["reputation", "/,rɛpjuˈteʃən/", "n. 名誉，名气，名声", "", ""],
+["rescue", "/ˈrɛskju/", "n&vt. 营救，救援", "", ""],
+["resist", "/rɪˈzɪst/", "v. 抵抗，反抗，抵制；抗，耐", "", ""],
+["respect", "/rɪˈspɛkt/", "n. 尊敬；尊重", "", ""],
+["respond", "/rɪˈspɑnd/", "vi. 回答，答复；作出反应，响应", "", ""],
+["response", "/rɪˈspɑns/", "n. 回答，答复；反应，响应", "", ""],
+["responsibility", "/rɪˌspɑːnsəˈbɪləti/", "n. 责任，责任心；职责，义务", "", ""],
+["responsible", "/rɪˈspɑnsəbl/", "adj. 需负责任的，承担责任的；有责任感的，负责可靠的", "", ""],
+["result", "/rɪˈzʌlt/", "vi. 发生；结果", "", ""],
+["reveal", "/rɪˈvil/", "vt. 揭露，泄露；展现，显示", "", ""],
+["reward", "/rɪˈwɔrd/", "n. 报答，奖赏；报酬，酬金", "", ""],
+["rid", "/rɪd/", "vt. 使摆脱，解除…的负担，从…中清除", "", ""],
+["ridiculous", "/rɪˈdɪkjələs/", "adj. 荒谬的，可笑的", "", ""],
+["risk", "/rɪsk/", "n. 危险，风险；引起危险的事物", "", ""],
+["rob", "/rɑb/", "v. 抢劫，盗窃", "", ""],
+["rocket", "/ˈrɑkɪt/", "v. 迅速上升，猛涨；n. 火箭", "", ""],
+["romantic", "/roˈmæntɪk/", "adj. 浪漫的；多情的", "", ""],
+["rope", "/rop/", "n. 绳，索；vt. 用绳捆", "", ""],
+["rotten", "/ˈrɑtn/", "adj. 腐烂的；令人不愉快的", "", ""],
+["route", "/raʊt/", "n. 路线，路程", "", ""],
+["routine", "/rʊˈtin/", "adj. 例行的，常规的；n. 例行公事，惯例，惯常的程序", "", ""],
+["royal", "/ˈrɔɪəl/", "adj. 王室的，皇家的", "", ""],
+["rude", "/rud/", "adj. 粗鲁的，不礼貌的；粗糙的，粗陋的", "", ""],
+["ruin", "/ˈruɪn/", "vt. 毁坏；n. 毁灭", "", ""],
+["sacrifice", "/ˈsækrɪfaɪs/", "v. 牺牲，舍身；献祭，供奉", "", ""],
+["saint", "/sent/", "n. 圣徒；圣人，道德高尚的人", "", ""],
+["sake", "/sek/", "n. 缘故，理由", "", ""],
+["salad", "/ˈsæləd/", "n. 色拉，凉拌菜", "", ""],
+["sample", "/ˈsæmpl/", "n. 样品，试样，样本；vt. 从…抽样", "", ""],
+["sauce", "/sɔs/", "n. 调味汁，作料", "", ""],
+["saving", "/ˈsevɪŋ/", "n. 节省，节约；储蓄金，存款", "", ""],
+["scale", "/skel/", "n. 大小，规模；等级，级别", "", ""],
+["scare", "/skɛr/", "v. 吓，使害怕；受惊吓，感到害怕", "", ""],
+["scary", "/ˈskɛri/", "adj. 引起惊慌的", "", ""],
+["schedule", "/ˈskedʒʊl/", "n. 时刻表，日程安排表；清单，明细表", "", ""],
+["scientific", "/,saɪənˈtɪfɪk/", "adj. 科学的", "", ""],
+["score", "/skɔ/", "v. 得，给…打分；画线于，做记号于", "", ""],
+["scratch", "/skrætʃ/", "v. 抓，搔，扒；刮，擦", "", ""],
+["scream", "/skrim/", "v. 尖叫，呼啸；n. 尖叫声", "", ""],
+["screen", "/skrin/", "n. 屏幕，银幕；屏风", "", ""],
+["screw", "/skru/", "n. 螺丝；v. 固定，拧紧", "", ""],
+["script", "/skrɪpt/", "n. 剧本，广播稿；书写用的字母", "", ""],
+["seal", "/sil/", "n. 封铅，封条；印，图章", "", ""],
+["section", "/ˈsɛkʃən/", "n. 部分，章节；部门，科", "", ""],
+["secure", "/səˈkjʊr/", "adj. 安全的，可靠的；牢固的，稳固的", "", ""],
+["security", "/səˈkjʊrəti/", "n. 安全，保障；抵押品", "", ""],
+["selfish", "/ˈsɛlfɪʃ/", "adj. 自私的，利己的", "", ""],
+["senator", "/ˈsɛnətɚ/", "n. 参议员", "", ""],
+["senior", "/ˈsinɪɚ/", "adj. 资格较老的，地位较高的；年长的", "", ""],
+["sensitive", "/ˈsɛnsətɪv/", "adj. 敏感的，灵敏的，神经过敏的；容易生气的，易受伤害的", "", ""],
+["series", "/ˈsɪriz/", "n. 一系列，连续；丛书，连续剧", "", ""],
+["session", "/ˈsɛʃən/", "n. 会议，一届会期；集会", "", ""],
+["setting", "/ˈsɛtɪŋ/", "n. 环境，背景，布景；调节，设定的位置", "", ""],
+["settle", "/ˈsɛtl/", "v. 安排，安放；调停", "", ""],
+["sexual", "/sɛkʃʊəl/", "adj. 性的，两性的；性别的", "", ""],
+["shed", "/ʃɛd/", "vt. 脱落，脱去；流出，流下", "", ""],
+["shell", "/ʃɛl/", "n. 壳，贝壳；外壳，框架", "", ""],
+["shelter", "/ˈʃɛltɚ/", "n. 掩蔽处，躲避处；住所", "", ""],
+["shift", "/ʃɪft/", "v. 移动，转移；改变，转变", "", ""],
+["signal", "/ˈsɪgnl/", "adj. 显著的，重大的；n. 信号，暗号", "", ""],
+["signature", "/ˈsɪgnətʃɚ/", "n. 署名，签字，签名", "", ""],
+["similar", "/ˈsɪməlɚ/", "adj. 相似的，类似的", "", ""],
+["sin", "/sɪn/", "v. 犯戒律，犯过失；n. 罪，罪孽", "", ""],
+["single", "/ˈsɪŋɡl/", "adj. 单一的；独身的", "", ""],
+["site", "/saɪt/", "n. 地点，场所；vt. 使坐落在", "", ""],
+["slap", "/slæp/", "vt. 掴，掌击，拍；啪的一声放", "", ""],
+["slip", "/slɪp/", "v. 滑跤，滑落，溜；下降，跌落", "", ""],
+["snap", "/snæp/", "v. 咔嚓折断，啪地绷断；吧嗒一声", "", ""],
+["social", "/ˈsoʃl/", "adj. 社会的；交际的，社交的", "", ""],
+["solution", "/səˈluʃən/", "n. 解决；解决办法", "", ""],
+["solve", "/sɑlv/", "v. 解答；解释", "", ""],
+["somehow", "/ˈsʌmhaʊ/", "adv. 由于某种原因，不知怎么的；以某种方式", "", ""],
+["source", "/sɔrs/", "n. 河的源头，根源；来源，出处", "", ""],
+["species", "/ˈspiʃiz/", "n. 种，类", "", ""],
+["specific", "/spɪˈsɪfɪk/", "adj. 特有的；具体的，明确的", "", ""],
+["spin", "/spɪn/", "v. 旋转；晕眩", "", ""],
+["spit", "/spɪt/", "v. 吐唾沫，吐出；n. 唾沫，唾液", "", ""],
+["split", "/splɪt/", "v. 分裂，分离；被撕裂，裂开", "", ""],
+["spot", "/spɑt/", "n. 点，斑点；地点，处所", "", ""],
+["stable", "/ˈstebl/", "adj. 稳定的，不变的；沉稳的，持重的", "", ""],
+["staff", "/stæf/", "n. 工作人员；参谋", "", ""],
+["stake", "/stek/", "n. 桩；利害关系", "", ""],
+["statement", "/ˈstetmənt/", "n. 陈述，声明；结算单，报表", "", ""],
+["status", "/ˈstetəs/", "n. 地位，身份；情形，状况", "", ""],
+["steady", "/ˈstɛdi/", "v. 稳定；adj. 稳的，平稳的", "", ""],
+["stock", "/stɑk/", "adj. 常用的，常备的；n. 原料，库存品", "", ""],
+["strategy", "/ˈstrætədʒi/", "n. 战略，策略", "", ""],
+["stress", "/strɛs/", "n. 压力；强调", "", ""],
+["stretch", "/strɛtʃ/", "v. 伸展，延续；伸长，拉长", "", ""],
+["strip", "/strɪp/", "v. 脱光衣服；剥夺，夺去", "", ""],
+["studio", "/ˈstudɪo/", "n. 画室，摄影室；播音室，录音室，摄影棚", "", ""],
+["stuff", "/stʌf/", "n. 材料，东西；v. 装，填，塞", "", ""],
+["subject", "/ˈsʌbdʒɪkt/", "n. 题目；学科", "", ""],
+["suck", "/sʌk/", "v. 吸，吮，啜；吸收", "", ""],
+["suffer", "/ˈsʌfɚ/", "v. 遭受，忍受，容许；受痛苦，受损", "", ""],
+["suicide", "/ˈsuɪsaɪd/", "n. 自杀", "", ""],
+["supply", "/səˈplaɪ/", "n&vt. 供给，供应", "", ""],
+["support", "/səˈpɔrt/", "vt. 支撑；支持", "", ""],
+["suppose", "/səˈpoz/", "v. 猜想，假定，让；[常用于被动语态]期望，认为应该", "", ""],
+["surgery", "/ˈsɝdʒəri/", "n. 外科，外科手术；手术室", "", ""],
+["surrender", "/səˈrɛndɚ/", "v. 交出，放弃；投降", "", ""],
+["survive", "/sɚˈvaɪv/", "vi. 活下来，幸存；vt. 从…逃出，幸免于", "", ""],
+["suspect", "/sʌspɛkt/", "adj. 可疑的，不信任的；v. 疑有", "", ""],
+["swear", "/swɛr/", "v. 宣誓；咒骂", "", ""],
+["swing", "/swɪŋ/", "v. 摇摆，回转；突然转向", "", ""],
+["switch", "/swɪtʃ/", "v. 转换，改变；n. 开关，电闸", "", ""],
+["sword", "/sɔːrd/", "n. 剑，刀", "", ""],
+["system", "/ˈsɪstəm/", "n. 系统；制度，体制", "", ""],
+["talent", "/ˈtælənt/", "n. 天才，才能；人才", "", ""],
+["target", "/ˈtɑrɡɪt/", "n. 目标；vt. 把…作为目标", "", ""],
+["tax", "/tæks/", "n. 税，税款；负担", "", ""],
+["technology", "/tɛkˈnɑlədʒɪ/", "n. 工艺学；工艺，技术", "", ""],
+["temple", "/ˈtɛmpl/", "n. 圣堂，神殿，庙宇", "", ""],
+["territory", "/ˈtɛrətɔri/", "n. 领土，版图；领域", "", ""],
+["theme", "/θim/", "n. 主题，题目", "", ""],
+["theory", "/ˈθiəri/", "n. 理论，原理；学说", "", ""],
+["therapy", "/ˈθɛrəpi/", "n. 治疗，理疗", "", ""],
+["therefore", "/ˈðɛrfɔr/", "adv. 因此，所以", "", ""],
+["thick", "/θɪk/", "adv. 厚厚地；adj. 厚的，密的，浓的", "", ""],
+["thinking", "/ˈθɪŋkɪŋ/", "adj. 深思的，有理性的；n. 想法，意见，见解", "", ""],
+["thirsty", "/ˈθɝsti/", "adj. 渴的；渴望的", "", ""],
+["threat", "/θrɛt/", "n. 威胁，恐吓；凶兆，征兆", "", ""],
+["throat", "/θrot/", "n. 咽喉，喉咙；嗓音", "", ""],
+["thunder", "/ˈθʌndɚ/", "v. 打雷，轰隆响；大声喊，吼", "", ""],
+["title", "/ˈtaɪtl/", "n. 标题，题目；称号，头衔", "", ""],
+["toast", "/tost/", "n. 烤面包；祝酒，祝酒词", "", ""],
+["tone", "/ton/", "n. 腔调，语气；音调", "", ""],
+["torture", "/ˈtɔrtʃɚ/", "n. 拷问；折磨", "", ""],
+["tough", "/tʌf/", "adj. 困难的，难对付的；坚强的，能吃苦耐劳的", "", ""],
+["tour", "/tʊr/", "n&v. 旅行，游历", "", ""],
+["trace", "/tres/", "n. 痕迹；丝毫，少许", "", ""],
+["tradition", "/trəˈdɪʃən/", "n. 传统，惯例", "", ""],
+["tragedy", "/ˈtrædʒədi/", "n. 悲剧，惨事，惨案；悲剧艺术", "", ""],
+["trail", "/trel/", "n. 痕迹，小径；v. 跟踪，追踪", "", ""],
+["transfer", "/trænsˈfɝ/", "v. 搬，转移；调动，转学", "", ""],
+["transport", "/ˈtrænspɔrt/", "vt. 运输；n. 运输，运输工具", "", ""],
+["trap", "/træp/", "n. 陷阱，捕捉器；圈套，诡计", "", ""],
+["trash", "/træʃ/", "n. 垃圾，废物；拙劣的文学作品", "", ""],
+["treatment", "/ˈtritmənt/", "n. 待遇；治疗，疗法", "", ""],
+["trial", "/ˈtraɪəl/", "n. 试，试验；审判", "", ""],
+["truly", "/ˈtruːli/", "adv. 真正地；忠实地", "", ""],
+["trunk", "/trʌŋk/", "n. 树干；大衣箱，皮箱", "", ""],
+["tune", "/tun/", "n. 调子；和谐", "", ""],
+["tunnel", "/ˈtʌnl/", "v. 挖，开；n. 隧道，坑道，地道", "", ""],
+["typical", "/ˈtɪpɪkl/", "adj. 典型的，代表性的", "", ""],
+["ugly", "/ˈʌɡli/", "adj. 丑陋的；可怕的", "", ""],
+["underground", "/ʌndɚˈɡraʊnd/", "adv. 在地下，往地下；秘密地，不公开地", "", ""],
+["underneath", "/,ʌndɚˈniθ/", "adv. 在下面，在底下；prep. 在…下面，在…底下", "", ""],
+["understanding", "/,ʌndɚˈstændɪŋ/", "adj. 体谅的，宽容的，通情达理的；n. 理解，理解力", "", ""],
+["unfortunately", "/ʌnˈfɔrtʃənətli/", "adv. 不幸地", "", ""],
+["union", "/ˈjunɪən/", "n. 工会，联盟；联合，团结", "", ""],
+["unique", "/jʊˈnik/", "adj. 唯一的，独一无二的；极不寻常的，极好的", "", ""],
+["universe", "/ˈjunɪvɝs/", "n. 宇宙，世界；领域，范围", "", ""],
+["unless", "/ənˈlɛs/", "conj. 除非，如果不", "", ""],
+["unlike", "/ˈʌnˈlaɪk/", "adj. 不同的；prep. 不像…", "", ""],
+["unusual", "/ʌnˈjuʒəl/", "adj. 不平常的，少有的；独特的，与众不同的", "", ""],
+["upset", "/ʌpˈsɛt/", "adj. 心烦的，苦恼的；不适的", "", ""],
+["urgent", "/ˈɝdʒənt/", "adj. 紧急的，急迫的", "", ""],
+["vacation", "/veˈkeʃən/", "n. 假期，休假", "", ""],
+["van", "/væn/", "n. 大篷车，运货车", "", ""],
+["vehicle", "/ˈviəkəl/", "n. 车辆，机动车；传播媒介，工具，手段", "", ""],
+["version", "/ˈvɝʒn/", "n. 译本；说法", "", ""],
+["vice", "/vaɪs/", "n. 罪恶；恶习，缺点", "", ""],
+["victim", "/ˈvɪktɪm/", "n. 牺牲者，受害者", "", ""],
+["video", "/ˈvɪdɪo/", "adj. 录像的；电视的", "", ""],
+["violence", "/ˈvaɪələns/", "n. 猛烈，激烈；暴力", "", ""],
+["violent", "/ˈvaɪələnt/", "adj. 暴力引起的，暴力的；猛烈的，剧烈的", "", ""],
+["virus", "/ˈvaɪrəs/", "n. 病毒；病毒性疾病，病毒病", "", ""],
+["vision", "/ˈvɪʒən/", "n. 想象力；梦幻", "", ""],
+["vote", "/vot/", "v. 投票；表决", "", ""],
+["weapon", "/ˈwɛpən/", "n. 武器，兵器", "", ""],
+["whatever", "/wətˈɛvɚ/", "pron&adj. 无论什么；adv. [用于否定句中以加强语气]任何", "", ""],
+["whistle", "/ˈwɪsl/", "v. 吹口哨，鸣笛声；呼啸而过", "", ""],
+["whoever", "/hʊˈɛvɚ/", "pron. 谁；无论谁", "", ""],
+["widow", "/ˈwɪdo/", "n. 寡妇", "", ""],
+["witness", "/ˈwɪtnɪs/", "n. 证据；目击者，证人", "", ""],
+["wolf", "/wʊlf/", "n. 狼", "", ""],
+["worthy", "/wɜði/", "adj. 有价值的，值得的", "", ""],
+["wrap", "/ræp/", "v. 裹，包，捆；n. 披肩", "", ""],
+["writer", "/ˈraɪtɚ/", "n. 作者，作家", "", ""],
+["writing", "/ˈraɪtɪŋ/", "n. 书写，写；著作", "", ""],
+["zone", "/zon/", "n. 地区，区域，范围", "", ""]
+];
+
+const DICT = RAW.map((a, i) => ({ id: i, w: a[0], p: a[1], m: a[2], e: a[3], t: a[4] }));
+const BY_W = {};
+DICT.forEach(d => { BY_W[d.w] = d; });
+
+/* ================= 工具函数 ================= */
+const app = document.getElementById('app');
+const pad2 = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fmtDur(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  if (sec < 10) return '0 分钟';
+  if (sec < 60) return sec + ' 秒';
+  const m = Math.round(sec / 60);
+  if (m < 60) return m + ' 分钟';
+  return Math.floor(m / 60) + ' 小时 ' + (m % 60) + ' 分';
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function speak(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ================= 状态存储 ================= */
+const KEY = 'cet4_vocab_cards_v3';
+function defaultState() { return { goal: 20, prog: {}, wrong: [], daily: {}, demo: false, blank: false }; }
+
+function normalizeState(o) {
+  const s = defaultState();
+  s.goal = +o.goal || 20;
+  s.prog = o.prog || {};
+  s.wrong = Array.isArray(o.wrong) ? o.wrong.filter(w => BY_W[w]) : [];
+  s.daily = o.daily || {};
+  s.demo = !!o.demo;
+  s.blank = !!o.blank;
+  return s;
+}
+function hasActivityOn(st, k) {
+  const d = st.daily[k];
+  return !!(d && ((d.total || 0) > 0 || (d.quiz || 0) > 0));
+}
+function ensureDemoSec(st) {
+  let sum = 0;
+  for (const k in st.daily) sum += st.daily[k].sec || 0;
+  if (sum > 0) return;
+  const keys = Object.keys(st.daily).sort();
+  const mins = [14, 25, 18, 30, 22, 35, 20, 16, 12];
+  keys.forEach((k, i) => {
+    st.daily[k].sec = mins[Math.min(i, mins.length - 1)] * 60;
+  });
+}
+function isBlankState(st) {
+  return Object.keys(st.prog).length === 0 && st.wrong.length === 0 && Object.keys(st.daily).length === 0;
+}
+
+/* 演示数据：232 个已学词（128 已掌握 / 104 学习中）、14 个错题、连续 9 天学习记录 */
+function seedDemo() {
+  const s = defaultState();
+  s.demo = true;
+  s.goal = 20;
+  const N = DICT.length;
+  const touched = 232, masteredN = 128;
+  const picked = [];
+  const used = new Set();
+  for (let i = 0; i < touched; i++) {
+    let idx = Math.floor(i * N / touched) % N;
+    while (used.has(idx)) idx = (idx + 1) % N;
+    used.add(idx);
+    picked.push(DICT[idx].w);
+  }
+  let qrSum = 0, qwSum = 0;
+  picked.forEach((w, i) => {
+    let p;
+    if (i < masteredN) p = { st: 'm', seen: 2 + (i % 3), qr: 4 + (i % 2), qw: (i % 9 === 0) ? 1 : 0 };
+    else p = { st: 'l', seen: 1 + (i % 2), qr: 1 + (i % 2), qw: 1 + ((i % 5 === 0) ? 1 : 0) };
+    s.prog[w] = p;
+    qrSum += p.qr;
+    qwSum += p.qw;
+  });
+  const learning = picked.slice(masteredN);
+  const wrongs = [];
+  for (let i = 2; i < learning.length && wrongs.length < 14; i += 7) wrongs.push(learning[i]);
+  s.wrong = wrongs.reverse();
+
+  const totals = [12, 20, 15, 22, 18, 25, 16, 14, 10];
+  const mins = [14, 25, 18, 30, 22, 35, 20, 16, 12];
+  const days = totals.length;
+  const totalQ = qrSum + qwSum;
+  const baseQ = Math.floor(totalQ / days), remQ = totalQ - baseQ * days;
+  const baseR = Math.floor(qrSum / days), remR = qrSum - baseR * days;
+  for (let i = 0; i < days; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - (days - 1 - i));
+    const q = baseQ + (i < remQ ? 1 : 0);
+    let r = baseR + (i < remR ? 1 : 0);
+    if (r > q) r = q;
+    s.daily[dayKey(d)] = { total: totals[i], know: Math.round(totals[i] * 0.72), quiz: q, quizRight: r, sec: mins[i] * 60 };
+  }
+  return s;
+}
+
+let S = (function initState() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (raw) {
+    try {
+      const st = normalizeState(JSON.parse(raw));
+      if (st.blank) return st;                                       // 用户主动重置为空白：保持空白
+      if (st.demo) ensureDemoSec(st);                                // 旧演示数据缺少时长则补齐
+      if (st.demo && !hasActivityOn(st, dayKey())) { /* 演示数据隔天自动补齐到当天 */ }
+      else if (isBlankState(st)) { /* 空白状态：自动载入演示数据 */ }
+      else return st;
+    } catch (e) {}
+  }
+  const seeded = seedDemo();
+  try { localStorage.setItem(KEY, JSON.stringify(seeded)); } catch (e) {}
+  return seeded;
+})();
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+function resetSessions() {
+  study = { queue: [], idx: 0, revealed: false, done: false, know: 0, again: 0, total: 0 };
+  quiz = { mode: 'mc', active: false, done: false, queue: [], idx: 0, options: [], answered: false, chosen: null, input: '', right: 0, wrong: [], origin: 'normal' };
+}
+function getDay() {
+  const k = dayKey();
+  if (!S.daily[k]) S.daily[k] = { total: 0, know: 0, quiz: 0, quizRight: 0 };
+  return S.daily[k];
+}
+function ensureProg(w) {
+  if (!S.prog[w]) S.prog[w] = { st: 'l', seen: 0, qr: 0, qw: 0 };
+  return S.prog[w];
+}
+function addWrong(w) {
+  if (!S.wrong.includes(w)) S.wrong.unshift(w);
+}
+
+function counts() {
+  let mastered = 0, learning = 0, touched = 0, qr = 0, qw = 0;
+  for (const w in S.prog) {
+    const p = S.prog[w];
+    if (!BY_W[w]) continue;
+    touched++;
+    if (p.st === 'm') mastered++; else learning++;
+    qr += p.qr || 0;
+    qw += p.qw || 0;
+  }
+  return {
+    touched, mastered, learning, fresh: DICT.length - touched, qr, qw,
+    acc: (qr + qw) ? Math.round(qr / (qr + qw) * 100) : null
+  };
+}
+
+function streak() {
+  const active = k => { const t = S.daily[k]; return t && ((t.total || 0) > 0 || (t.quiz || 0) > 0); };
+  let n = 0;
+  const d = new Date();
+  if (!active(dayKey(d))) d.setDate(d.getDate() - 1);
+  let guard = 0;
+  while (active(dayKey(d)) && guard < 999) { n++; d.setDate(d.getDate() - 1); guard++; }
+  return n;
+}
+
+/* ================= 首页 ================= */
+function renderHome() {
+  const c = counts();
+  const st = streak();
+  const d = S.daily[dayKey()] || { total: 0, quiz: 0 };
+  const pct = Math.min(100, Math.round((d.total || 0) / S.goal * 100));
+  const remain = Math.max(0, S.goal - (d.total || 0));
+  const dateStr = new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' });
+  const N = DICT.length;
+  const mp = Math.round(c.mastered / N * 100);
+  const lp = Math.round(c.learning / N * 100);
+  const np = Math.max(0, 100 - mp - lp);
+  const chips = DICT.filter((_, i) => i % 25 === 0).slice(0, 8);
+  const todaySec = d.sec || 0;
+  let totalSec = 0;
+  for (const k in S.daily) totalSec += S.daily[k].sec || 0;
+
+  app.innerHTML = `
+  <section class="hero card">
+    <div class="hero-head">
+      <div>
+        <div class="eyebrow">TODAY · 今日学习</div>
+        <h1 class="hero-title">${dateStr}</h1>
+      </div>
+      <div class="streak-chip">🔥 连续学习 <b>${st}</b> 天</div>
+    </div>
+    <div class="goal">
+      <div class="ring" style="--p:${pct}">
+        <div class="ring-in"><b>${d.total || 0}</b><span>张</span></div>
+      </div>
+      <div class="goal-info">
+        <div class="goal-title">今日目标 <b>${S.goal}</b> 张</div>
+        <div class="goal-sub">${remain > 0 ? '还差 ' + remain + ' 张完成今日目标' : '今日目标已完成，可以再巩固一轮'}</div>
+        <div class="goal-pills">
+          ${[5, 10, 20, 30].map(n => `<button class="pill ${S.goal === n ? 'on' : ''}" data-goal="${n}">${n}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="time-line">⏱ 今日已学习 <b>${fmtDur(todaySec)}</b><span class="dot">·</span>累计学习 <b>${fmtDur(totalSec)}</b></div>
+    <div class="hero-actions">
+      <a class="btn primary lg" href="#/study">▶ ${(d.total || 0) > 0 ? '继续学习' : '开始学习'}</a>
+      <a class="btn ghost lg" href="#/quiz">去做练习</a>
+    </div>
+  </section>
+
+  <section class="stat-grid">
+    <a class="stat card mini" href="#/words">
+      <span class="stat-ico i-blue">📚</span><b>${c.touched}<small>/${N}</small></b><span>已学词数</span>
+    </a>
+    <a class="stat card mini" href="#/stats">
+      <span class="stat-ico i-green">✅</span><b>${c.mastered}</b><span>已掌握</span>
+    </a>
+    <a class="stat card mini" href="#/stats">
+      <span class="stat-ico i-amber">🎯</span><b>${c.acc === null ? '—' : c.acc + '%'}</b><span>练习正确率</span>
+    </a>
+    <a class="stat card mini" href="#/wrong">
+      <span class="stat-ico i-red">📕</span><b>${S.wrong.length}</b><span>错题本</span>
+    </a>
+  </section>
+
+  <section class="card preview">
+    <div class="card-head"><h2>词库概览</h2><a class="link" href="#/words">全部词库 ›</a></div>
+    <p class="muted pv-sub">内置 ${N} 个 CET-4 高频词，全部含音标与释义，核心词配有例句与译文</p>
+    <div class="stack"><i class="s-m" style="width:${mp}%"></i><i class="s-l" style="width:${lp}%"></i><i class="s-n" style="width:${np}%"></i></div>
+    <div class="legend">
+      <span><i class="lg-m"></i>已掌握 ${c.mastered}</span>
+      <span><i class="lg-l"></i>学习中 ${c.learning}</span>
+      <span><i class="lg-n"></i>未学 ${c.fresh}</span>
+    </div>
+    <div class="word-chips">${chips.map(x => `<span class="w-chip">${x.w}</span>`).join('')}</div>
+  </section>
+
+  <p class="foot-note">${S.demo ? '当前展示演示学习数据 · 可在「数据」页重新载入或重置为空白' : '学习记录保存在当前浏览器本地，刷新或关闭页面都不会丢失'}</p>`;
+
+  app.onclick = e => {
+    const b = e.target.closest('[data-goal]');
+    if (b) { S.goal = +b.dataset.goal; save(); renderHome(); }
+  };
+}
+
+/* ================= 卡片学习 ================= */
+let study = { queue: [], idx: 0, revealed: false, done: false, know: 0, again: 0, total: 0 };
+
+function buildStudyQueue() {
+  const d = S.daily[dayKey()] || { total: 0 };
+  const remain = Math.max(0, S.goal - (d.total || 0));
+  const limit = Math.min(20, Math.max(8, remain || 10));
+  const learning = shuffle(DICT.filter(x => S.prog[x.w] && S.prog[x.w].st === 'l').map(x => x.w));
+  const fresh = shuffle(DICT.filter(x => !S.prog[x.w]).map(x => x.w));
+  const mastered = shuffle(DICT.filter(x => S.prog[x.w] && S.prog[x.w].st === 'm').map(x => x.w));
+  let q = learning.slice(0, Math.min(limit, 8));
+  q = q.concat(fresh.slice(0, limit - q.length));
+  if (q.length < limit) q = q.concat(mastered.slice(0, limit - q.length));
+  if (!q.length) q = mastered.slice(0, 8);
+  return shuffle(q);
+}
+
+function startStudy() {
+  study = { queue: buildStudyQueue(), idx: 0, revealed: false, done: false, know: 0, again: 0, total: 0 };
+  study.total = study.queue.length;
+}
+
+function markStudy(known) {
+  const w = BY_W[study.queue[study.idx]];
+  const p = ensureProg(w.w);
+  p.seen = (p.seen || 0) + 1;
+  const d = getDay();
+  d.total = (d.total || 0) + 1;
+  if (known) { p.st = 'm'; d.know = (d.know || 0) + 1; study.know++; }
+  else { p.st = 'l'; study.again++; addWrong(w.w); }
+  save();
+  study.idx++;
+  study.revealed = false;
+  if (study.idx >= study.queue.length) study.done = true;
+  renderStudy();
+}
+
+function renderStudy() {
+  if (!study.queue.length && !study.done) startStudy();
+  if (study.done) { renderStudyDone(); return; }
+  const w = BY_W[study.queue[study.idx]];
+  const len = study.queue.length;
+  const pct = Math.round(study.idx / len * 100);
+  const p = S.prog[w.w];
+  const cat = !p ? ['cat-new', '新词'] : (p.st === 'm' ? ['cat-mastered', '已掌握 · 复习'] : ['cat-learning', '学习中 · 待巩固']);
+  const d = S.daily[dayKey()] || { total: 0 };
+
+  app.innerHTML = `
+  <section class="page-head">
+    <div><h1>卡片学习</h1><p>先回忆词义，再翻面确认 · 今日已学 ${d.total || 0} / ${S.goal} 张</p></div>
+    <a class="btn ghost sm" href="#/home">结束本轮</a>
+  </section>
+  <div class="study-wrap">
+    <div class="study-bar">
+      <span>第 <b>${study.idx + 1}</b> / ${len} 张</span>
+      <span>本轮认识 <b>${study.know}</b> · 待巩固 <b>${study.again}</b></span>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="flash card ${study.revealed ? 'revealed' : ''}" id="flashCard">
+      <div class="flash-top">
+        <span class="flash-cat ${cat[0]}">${cat[1]}</span>
+        <button class="speak" data-action="speak" aria-label="朗读单词">🔊</button>
+      </div>
+      <div class="word">${w.w}</div>
+      <div class="phon">${w.p}</div>
+      ${study.revealed ? `
+      <div class="reveal">
+        <div class="meaning">${w.m}</div>
+        ${w.e ? `<div class="ex">
+          <p class="ex-en">${w.e}</p>
+          <p class="ex-cn">${w.t}</p>
+        </div>` : ''}
+      </div>` : `<div class="hint">点击卡片或按空格，查看释义</div>`}
+    </div>
+    <div class="study-actions">
+      ${study.revealed ? `
+        <button class="btn soft-red lg" data-action="again">还不熟<small>按 1</small></button>
+        <button class="btn green lg" data-action="know">认识了<small>按 2</small></button>
+      ` : `
+        <button class="btn primary lg full" data-action="reveal">显示释义</button>
+      `}
+    </div>
+    <p class="kbd-tip">快捷键：空格 翻面 · 1 还不熟 · 2 认识了</p>
+  </div>`;
+
+  app.onclick = e => {
+    const el = e.target.closest('[data-action]');
+    if (el) {
+      const a = el.dataset.action;
+      if (a === 'speak') { speak(w.w); return; }
+      if (a === 'reveal') { study.revealed = true; renderStudy(); return; }
+      if (a === 'know') { markStudy(true); return; }
+      if (a === 'again') { markStudy(false); return; }
+      return;
+    }
+    if (!study.revealed && e.target.closest('#flashCard')) { study.revealed = true; renderStudy(); }
+  };
+}
+
+function renderStudyDone() {
+  const d = S.daily[dayKey()] || { total: 0 };
+  app.innerHTML = `
+  <div class="done card">
+    <div class="done-emoji">🎉</div>
+    <h2>本轮学习完成</h2>
+    <p class="muted">共回顾 ${study.total} 张卡片</p>
+    <div class="done-stats">
+      <div><b>${study.know}</b><span>认识了</span></div>
+      <div><b>${study.again}</b><span>待巩固</span></div>
+      <div><b>${d.total || 0}/${S.goal}</b><span>今日进度</span></div>
+    </div>
+    <div class="done-actions">
+      <button class="btn primary lg" data-action="restart">再来一轮</button>
+      <a class="btn ghost lg" href="#/quiz">去做练习</a>
+      <a class="btn ghost lg" href="#/home">回首页</a>
+    </div>
+  </div>`;
+  app.onclick = e => {
+    if (e.target.closest('[data-action="restart"]')) { startStudy(); renderStudy(); }
+  };
+}
+
+/* ================= 专项练习 ================= */
+let quiz = { mode: 'mc', active: false, done: false, queue: [], idx: 0, options: [], answered: false, chosen: null, input: '', right: 0, wrong: [], origin: 'normal' };
+
+function buildQuizQueue(custom) {
+  if (custom && custom.length) return shuffle(custom).slice(0, 20);
+  const wrong = shuffle(S.wrong.filter(w => BY_W[w]));
+  const learning = shuffle(DICT.filter(x => S.prog[x.w] && S.prog[x.w].st === 'l').map(x => x.w));
+  const mastered = shuffle(DICT.filter(x => S.prog[x.w] && S.prog[x.w].st === 'm').map(x => x.w));
+  const fresh = shuffle(DICT.filter(x => !S.prog[x.w]).map(x => x.w));
+  const parts = [wrong.slice(0, 5), learning, mastered, fresh];
+  let q = [];
+  for (const arr of parts) {
+    for (const w of arr) {
+      if (q.length < 10 && !q.includes(w)) q.push(w);
+    }
+  }
+  return shuffle(q);
+}
+
+function prepareQuestion() {
+  const w = BY_W[quiz.queue[quiz.idx]];
+  if (quiz.mode === 'mc') {
+    const others = shuffle(DICT.filter(x => x.w !== w.w)).slice(0, 3);
+    quiz.options = shuffle([w.w].concat(others.map(x => x.w)));
+  } else {
+    quiz.options = [];
+  }
+  quiz.answered = false;
+  quiz.chosen = null;
+  quiz.input = '';
+}
+
+function startQuiz(mode, custom, origin) {
+  quiz.mode = mode || quiz.mode || 'mc';
+  quiz.origin = origin || 'normal';
+  quiz.queue = buildQuizQueue(custom);
+  if (!quiz.queue.length) { showToast('暂无可练习的单词'); return; }
+  quiz.idx = 0;
+  quiz.right = 0;
+  quiz.wrong = [];
+  quiz.active = true;
+  quiz.done = false;
+  prepareQuestion();
+  if (route !== 'quiz') location.hash = '#/quiz';
+  else renderQuiz();
+}
+
+function submitQuiz(chosenWord) {
+  if (quiz.answered) return;
+  const w = BY_W[quiz.queue[quiz.idx]];
+  const raw = String(chosenWord == null ? '' : chosenWord).trim();
+  if (quiz.mode === 'spell' && !raw) { showToast('请先输入单词'); return; }
+  const ok = raw.toLowerCase() === w.w.toLowerCase();
+  quiz.answered = true;
+  quiz.chosen = ok ? w.w : raw.toLowerCase();
+  if (ok) quiz.right++; else quiz.wrong.push(w.w);
+
+  const p = ensureProg(w.w);
+  p.qr = p.qr || 0;
+  p.qw = p.qw || 0;
+  if (ok) {
+    p.qr++;
+    if (S.wrong.includes(w.w)) {
+      S.wrong = S.wrong.filter(x => x !== w.w);
+      p.st = 'm';
+    }
+  } else {
+    p.qw++;
+    addWrong(w.w);
+  }
+  const d = getDay();
+  d.quiz = (d.quiz || 0) + 1;
+  if (ok) d.quizRight = (d.quizRight || 0) + 1;
+  save();
+  renderQuiz();
+}
+
+function nextQuestion() {
+  if (quiz.idx < quiz.queue.length - 1) {
+    quiz.idx++;
+    prepareQuestion();
+    renderQuiz();
+  } else {
+    quiz.active = false;
+    quiz.done = true;
+    renderQuiz();
+  }
+}
+
+function renderQuiz() {
+  if (quiz.done) { renderQuizResult(); return; }
+  if (!quiz.active) { renderQuizSetup(); return; }
+  const w = BY_W[quiz.queue[quiz.idx]];
+  const total = quiz.queue.length;
+  const last = quiz.idx === total - 1;
+  const ok = quiz.answered && quiz.chosen === w.w;
+  const doneN = quiz.idx + (quiz.answered ? 1 : 0);
+  const pct = Math.round(doneN / total * 100);
+
+  let body = '';
+  if (quiz.mode === 'mc') {
+    body = `
+      <div class="q-word">${w.w}</div>
+      <div class="q-phon">${w.p}<button class="speak" data-action="speakQ" aria-label="朗读单词">🔊</button></div>
+      <div class="q-ask">选择正确的中文释义</div>
+      <div class="options">
+        ${quiz.options.map((opt, i) => {
+          let cls = '';
+          if (quiz.answered) {
+            if (opt === w.w) cls = 'correct';
+            else if (opt === quiz.chosen) cls = 'wrong';
+            else cls = 'dim';
+          }
+          return `<button class="opt ${cls}" data-opt="${opt}" ${quiz.answered ? 'disabled' : ''}>
+            <span class="opt-key">${'ABCD'[i]}</span>
+            <span class="opt-txt">${BY_W[opt].m}</span>
+            ${quiz.answered && opt === w.w ? '<span class="opt-mark">✓</span>' : ''}
+            ${quiz.answered && opt === quiz.chosen && opt !== w.w ? '<span class="opt-mark">✕</span>' : ''}
+          </button>`;
+        }).join('')}
+      </div>`;
+  } else {
+    const mask = w.w[0] + ' ' + Array(Math.max(0, w.w.length - 1)).fill('_').join(' ');
+    const val = quiz.answered ? quiz.chosen : quiz.input;
+    body = `
+      <div class="q-ask left">根据中文释义，拼写英文单词</div>
+      <div class="q-meaning">${w.m}</div>
+      <div class="q-hint">提示：共 ${w.w.length} 个字母 · ${mask}</div>
+      <div class="spell-row">
+        <input id="spellInput" class="spell-input ${quiz.answered ? (ok ? 'ok' : 'bad') : ''}" type="text" placeholder="输入英文单词" autocomplete="off" autocapitalize="off" spellcheck="false" ${quiz.answered ? 'disabled' : ''} value="${esc(val)}">
+        ${quiz.answered ? '' : `<button class="btn primary" data-action="submitSpell">提交</button>`}
+      </div>`;
+  }
+
+  const fb = quiz.answered ? `
+    <div class="feedback ${ok ? 'ok' : 'bad'}">
+      <div class="fb-title">${ok ? '✓ 回答正确' : '✕ 回答错误'}</div>
+      ${ok ? '' : `<div class="fb-ans">正确答案：<b>${w.w}</b> ${w.p} · ${w.m}</div>`}
+      ${w.e ? `<div class="fb-ex">${w.e}<br>${w.t}</div>` : ''}
+    </div>` : '';
+
+  app.innerHTML = `
+  <section class="page-head">
+    <div><h1>${quiz.origin === 'wrong' ? '错题重练' : '专项练习'}</h1><p>${quiz.mode === 'mc' ? '词义选择' : '拼写填空'} · 答错自动收入错题本</p></div>
+    <button class="btn ghost sm" data-action="quitQuiz">退出</button>
+  </section>
+  <div class="study-wrap">
+    <div class="study-bar"><span>第 <b>${quiz.idx + 1}</b> / ${total} 题</span><span>已答对 <b>${quiz.right}</b> 题</span></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="q-card card">${body}${fb}</div>
+    ${quiz.answered ? `<div class="q-foot"><button class="btn primary lg full" data-action="nextQ">${last ? '查看结果' : '下一题 →'}</button></div>` : ''}
+  </div>`;
+
+  const si = document.getElementById('spellInput');
+  if (si && !quiz.answered && window.innerWidth > 780) si.focus();
+
+  app.onclick = e => {
+    const opt = e.target.closest('[data-opt]');
+    if (opt) { if (!quiz.answered) submitQuiz(opt.dataset.opt); return; }
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const a = el.dataset.action;
+    if (a === 'speakQ') { speak(w.w); }
+    else if (a === 'submitSpell') {
+      const inp = document.getElementById('spellInput');
+      submitQuiz(inp ? inp.value : '');
+    }
+    else if (a === 'nextQ') { nextQuestion(); }
+    else if (a === 'quitQuiz') { quiz.active = false; quiz.done = false; location.hash = '#/home'; }
+  };
+  app.oninput = e => { if (e.target && e.target.id === 'spellInput') quiz.input = e.target.value; };
+  app.onkeydown = e => {
+    if (e.target && e.target.id === 'spellInput' && e.key === 'Enter') {
+      e.preventDefault();
+      submitQuiz(e.target.value);
+    }
+  };
+}
+
+function renderQuizSetup() {
+  app.innerHTML = `
+  <section class="page-head"><div><h1>专项练习</h1><p>检验记忆效果，答错的词会自动进入错题本</p></div></section>
+  <div class="card quiz-set">
+    <div class="seg">
+      <button class="seg-btn ${quiz.mode === 'mc' ? 'on' : ''}" data-mode="mc">词义选择</button>
+      <button class="seg-btn ${quiz.mode === 'spell' ? 'on' : ''}" data-mode="spell">拼写填空</button>
+    </div>
+    <div class="qs-illu">${quiz.mode === 'mc' ? '🃏' : '⌨️'}</div>
+    <h2>${quiz.mode === 'mc' ? '看英文，选释义' : '看释义，拼单词'}</h2>
+    <p class="muted">${quiz.mode === 'mc' ? '每题给出一个英文单词和 4 个中文释义，选出正确的一项。' : '每题给出中文释义和首字母轮廓提示，完整拼写出英文单词。'}</p>
+    <div class="qs-meta"><span>每组 10 题</span><span>优先错题与生词</span><span>即时解析</span></div>
+    <button class="btn primary lg full" data-action="startQuiz">开始练习 →</button>
+  </div>`;
+  app.onclick = e => {
+    const m = e.target.closest('[data-mode]');
+    if (m) { quiz.mode = m.dataset.mode; renderQuizSetup(); return; }
+    if (e.target.closest('[data-action="startQuiz"]')) startQuiz(quiz.mode);
+  };
+}
+
+function renderQuizResult() {
+  const total = quiz.queue.length;
+  const pct = Math.round(quiz.right / total * 100);
+  const wrongs = quiz.wrong.map(w => BY_W[w]).filter(Boolean);
+  const emoji = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '💪' : '📖';
+  const msg = pct >= 90 ? '几乎全对，这组词已经很熟了' : pct >= 70 ? '不错，错题再巩固一下就更稳了' : pct >= 50 ? '还有提升空间，去错题本练一练' : '别着急，先把这几道错题弄懂';
+
+  app.innerHTML = `
+  <div class="done card">
+    <div class="done-emoji">${emoji}</div>
+    <h2>练习完成</h2>
+    <div class="score">${pct}<small>%</small></div>
+    <p class="muted">本组 ${total} 题 · 答对 ${quiz.right} 题 · 答错 ${quiz.wrong.length} 题</p>
+    <p class="res-msg">${msg}</p>
+    ${wrongs.length ? `
+      <div class="recap">
+        <div class="recap-head">本组错题（已自动加入错题本）</div>
+        ${wrongs.map(x => `<div class="recap-item"><b>${x.w}</b><span class="phon sm">${x.p}</span><span class="rm">${x.m}</span></div>`).join('')}
+      </div>` : `<p class="allright">🎊 本组全部答对！</p>`}
+    <div class="done-actions">
+      <button class="btn primary lg" data-action="againQuiz">再练一组</button>
+      <a class="btn ghost lg" href="#/wrong">看错题本</a>
+      <a class="btn ghost lg" href="#/home">回首页</a>
+    </div>
+  </div>`;
+
+  app.onclick = e => {
+    if (e.target.closest('[data-action="againQuiz"]')) startQuiz(quiz.mode, null, 'normal');
+  };
+}
+
+/* ================= 错题本 ================= */
+function renderWrong() {
+  const list = S.wrong.map(w => BY_W[w]).filter(Boolean);
+  app.innerHTML = `
+  <section class="page-head">
+    <div><h1>错题本 <small>${list.length}</small></h1><p>练习答错或标记“还不熟”的词会自动收进这里</p></div>
+    ${list.length ? `<button class="btn primary sm" data-action="retryAll">重练错题</button>` : ''}
+  </section>
+  ${list.length ? list.map(w => {
+    const p = S.prog[w.w] || {};
+    return `<div class="w-item card">
+      <div class="w-top">
+        <div class="w-title"><b>${w.w}</b><span class="phon sm">${w.p}</span></div>
+        <div class="w-right"><button class="speak" data-speak="${w.w}" aria-label="朗读单词">🔊</button><span class="badge">错 ${p.qw || 0} 次</span></div>
+      </div>
+      <div class="w-mean">${w.m}</div>
+      ${w.e ? `<div class="w-ex">${w.e}<br>${w.t}</div>` : ''}
+      <div class="w-foot"><button class="btn ghost xs" data-remove="${w.w}">已掌握 · 移出</button></div>
+    </div>`;
+  }).join('') : `
+  <div class="empty card">
+    <div class="empty-emoji">🧹</div>
+    <b>错题本还是空的</b>
+    <p class="muted">去做一组练习，答错的单词会自动出现在这里</p>
+    <a class="btn primary" href="#/quiz">去练习</a>
+  </div>`}`;
+
+  app.onclick = e => {
+    const sp = e.target.closest('[data-speak]');
+    if (sp) { speak(sp.dataset.speak); return; }
+    const rm = e.target.closest('[data-remove]');
+    if (rm) {
+      S.wrong = S.wrong.filter(x => x !== rm.dataset.remove);
+      save();
+      showToast('已移出错题本');
+      renderWrong();
+      return;
+    }
+    if (e.target.closest('[data-action="retryAll"]')) {
+      startQuiz('mc', list.map(x => x.w), 'wrong');
+    }
+  };
+}
+
+/* ================= 学习数据 ================= */
+function renderStats() {
+  const c = counts();
+  const st = streak();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - i);
+    const k = dayKey(dt);
+    const rec = S.daily[k] || { total: 0 };
+    const wd = '日一二三四五六'[dt.getDay()];
+    days.push({ v: rec.total || 0, label: i === 0 ? '今天' : '周' + wd, today: i === 0 });
+  }
+  const maxV = Math.max(S.goal, ...days.map(x => x.v), 1);
+  const sum7 = days.reduce((a, b) => a + b.v, 0);
+  let quizTotal = 0, quizRightAll = 0;
+  for (const k in S.daily) {
+    quizTotal += S.daily[k].quiz || 0;
+    quizRightAll += S.daily[k].quizRight || 0;
+  }
+  const N = DICT.length;
+  const mp = Math.round(c.mastered / N * 100);
+  const lp = Math.round(c.learning / N * 100);
+  const np = Math.max(0, 100 - mp - lp);
+  const todaySec = (S.daily[dayKey()] && S.daily[dayKey()].sec) || 0;
+  let totalSec = 0;
+  for (const k in S.daily) totalSec += S.daily[k].sec || 0;
+
+  app.innerHTML = `
+  <section class="page-head"><div><h1>学习数据</h1><p>所有数据实时保存于本地浏览器</p></div></section>
+  <div class="stat-grid six">
+    <div class="stat card mini"><span class="stat-ico i-blue">📚</span><b>${c.touched}<small>/${N}</small></b><span>已学词数</span></div>
+    <div class="stat card mini"><span class="stat-ico i-green">✅</span><b>${c.mastered}</b><span>已掌握</span></div>
+    <div class="stat card mini"><span class="stat-ico i-amber">🎯</span><b>${c.acc === null ? '—' : c.acc + '%'}</b><span>练习正确率</span></div>
+    <div class="stat card mini"><span class="stat-ico i-blue">⏱</span><b class="txt">${fmtDur(todaySec)}</b><span>今日学习时长</span></div>
+    <div class="stat card mini"><span class="stat-ico i-green">⌛</span><b class="txt">${fmtDur(totalSec)}</b><span>累计学习时长</span></div>
+    <div class="stat card mini"><span class="stat-ico i-red">🔥</span><b>${st}</b><span>连续学习天数</span></div>
+  </div>
+
+  <div class="card chart-card">
+    <div class="card-head"><h2>近 7 天学习量</h2><span class="muted">共 ${sum7} 张</span></div>
+    <div class="bars">
+      ${days.map(x => `<div class="bar-col ${x.today ? 'today' : ''}">
+        <div class="bar-val">${x.v ? x.v : ''}</div>
+        <div class="bar-track"><i style="height:${x.v ? Math.max(4, Math.round(x.v / maxV * 100)) : 0}%"></i></div>
+        <div class="bar-label">${x.label}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <div class="card-head"><h2>词库掌握进度</h2><span class="muted">${c.mastered} / ${N}</span></div>
+    <div class="stack"><i class="s-m" style="width:${mp}%"></i><i class="s-l" style="width:${lp}%"></i><i class="s-n" style="width:${np}%"></i></div>
+    <div class="legend">
+      <span><i class="lg-m"></i>已掌握 ${c.mastered}</span>
+      <span><i class="lg-l"></i>学习中 ${c.learning}</span>
+      <span><i class="lg-n"></i>未学 ${c.fresh}</span>
+    </div>
+    <p class="muted" style="margin-top:14px">累计完成练习 ${quizTotal} 题，答对 ${quizRightAll} 题</p>
+  </div>
+
+  <div class="card settings">
+    <h2>设置</h2>
+    <div class="set-row">
+      <span>每日学习目标（张）</span>
+      <div class="goal-pills">${[5, 10, 20, 30].map(n => `<button class="pill ${S.goal === n ? 'on' : ''}" data-goal="${n}">${n}</button>`).join('')}</div>
+    </div>
+    <div class="set-row">
+      <span class="muted">${S.demo ? '当前展示演示数据，重新打开页面会自动补齐到当天' : '当前为个人学习数据，仅保存在本机浏览器'}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost sm" data-action="demo">载入演示数据</button>
+        <button class="btn soft-red sm" data-action="reset">重置为空白</button>
+      </div>
+    </div>
+  </div>`;
+
+  app.onclick = e => {
+    const g = e.target.closest('[data-goal]');
+    if (g) { S.goal = +g.dataset.goal; save(); renderStats(); showToast('每日目标已设为 ' + S.goal + ' 张'); return; }
+    if (e.target.closest('[data-action="demo"]')) {
+      S = seedDemo();
+      save();
+      resetSessions();
+      renderStats();
+      showToast('已载入演示数据');
+      return;
+    }
+    if (e.target.closest('[data-action="reset"]')) {
+      if (confirm('确定要清空所有学习记录吗？此操作不可恢复。')) {
+        S = defaultState();
+        S.blank = true;
+        save();
+        resetSessions();
+        renderStats();
+        showToast('已重置为空白');
+      }
+    }
+  };
+}
+
+/* ================= 全部词库 ================= */
+const wordsUI = { q: '', f: 'all', open: null, online: { q: '', status: 'idle', data: null } };
+let onlineTimer = null;
+let onlineSeq = 0;
+let audioEl = null;
+
+function statusOf(w) {
+  const p = S.prog[w];
+  return p ? (p.st === 'm' ? 'mastered' : 'learning') : 'new';
+}
+
+function renderWords() {
+  app.innerHTML = `
+  <section class="page-head"><div><h1>全部词库</h1><p>共 ${DICT.length} 个 CET-4 高频词 · 词库以外的单词支持在线查词</p></div></section>
+  <div class="card w-tools">
+    <div class="search"><span>🔍</span><input id="wordSearch" type="search" placeholder="搜索单词或中文释义…" value="${esc(wordsUI.q)}"></div>
+    <div class="chips">
+      ${[['all', '全部'], ['mastered', '已掌握'], ['learning', '学习中'], ['new', '未学']].map(([k, t]) => `<button class="chip ${wordsUI.f === k ? 'on' : ''}" data-filter="${k}">${t}</button>`).join('')}
+    </div>
+    <div class="muted w-count" id="wordCount"></div>
+  </div>
+  <div id="onlineBox"></div>
+  <div id="wordList" class="word-list"></div>`;
+
+  paintWords();
+
+  app.onclick = e => {
+    const oa = e.target.closest('[data-action="onlineNow"], [data-action="onlineRetry"]');
+    if (oa) { lookupOnline(wordsUI.q); return; }
+    const sp = e.target.closest('[data-online-speak]');
+    if (sp) {
+      const d = wordsUI.online.data || {};
+      const w = (d.yd && d.yd.word) || (d.dict && d.dict.word) || wordsUI.online.q;
+      playAudio(d.dict && d.dict.audio, w);
+      return;
+    }
+    const f = e.target.closest('[data-filter]');
+    if (f) {
+      wordsUI.f = f.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('on', b === f));
+      paintWords();
+      return;
+    }
+    const item = e.target.closest('[data-word]');
+    if (item) {
+      const w = item.dataset.word;
+      wordsUI.open = (wordsUI.open === w) ? null : w;
+      paintWords();
+    }
+  };
+  app.oninput = e => {
+    if (e.target && e.target.id === 'wordSearch') {
+      wordsUI.q = e.target.value.trim();
+      paintWords();
+      maybeAutoOnline();
+    }
+  };
+}
+
+/* ---------- 在线查词（词库外单词） ---------- */
+function isEnglishQuery(q) { return /^[a-zA-Z][a-zA-Z'\-]{0,29}$/.test(q); }
+
+function playAudio(url, word) {
+  try {
+    if (url) {
+      if (audioEl) audioEl.pause();
+      audioEl = new Audio(url);
+      audioEl.play().catch(() => speak(word || ''));
+    } else {
+      speak(word || '');
+    }
+  } catch (e) { speak(word || ''); }
+}
+
+function parseDictEntry(j) {
+  const e = (Array.isArray(j) && j[0]) ? j[0] : null;
+  if (!e) return null;
+  let phon = e.phonetic || '';
+  let audio = '';
+  (e.phonetics || []).forEach(p => {
+    if (!phon && p.text) phon = p.text;
+    if (!audio && p.audio) audio = p.audio;
+  });
+  const defs = [];
+  (e.meanings || []).slice(0, 2).forEach(m => {
+    const list = (m.definitions || []).slice(0, 2).map(d => d.definition).filter(Boolean);
+    if (list.length) defs.push({ pos: m.partOfSpeech || '', list });
+  });
+  let example = '';
+  (e.meanings || []).forEach(m => (m.definitions || []).forEach(d => { if (!example && d.example) example = d.example; }));
+  return { word: e.word || '', phon: phon ? (phon.charAt(0) === '/' ? phon : '/' + phon + '/') : '', audio, defs, example };
+}
+
+function jsonpRequest(url, cbParam, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const cbName = '__yd_cb_' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    let settled = false;
+    const cleanup = () => {
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    };
+    const timer = setTimeout(() => { if (!settled) { settled = true; cleanup(); reject(new Error('timeout')); } }, timeoutMs || 4500);
+    window[cbName] = data => { if (settled) return; settled = true; clearTimeout(timer); cleanup(); resolve(data); };
+    s.onerror = () => { if (settled) return; settled = true; clearTimeout(timer); cleanup(); reject(new Error('network')); };
+    s.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + cbParam + '=' + cbName;
+    document.head.appendChild(s);
+  });
+}
+
+async function queryYoudao(word) {
+  try {
+    const data = await jsonpRequest('https://dict.youdao.com/suggest?num=3&doctype=json&q=' + encodeURIComponent(word), 'callback', 4500);
+    const entries = (data && data.data && data.data.entries) || [];
+    if (!entries.length) return null;
+    const exact = entries.find(e => e.entry && e.entry.toLowerCase() === word.toLowerCase());
+    if (exact) return { exact: true, word: exact.entry, zh: exact.explain || '', alt: [] };
+    const first = entries[0];
+    return { exact: false, word: first.entry || word, zh: first.explain || '', alt: entries.slice(1, 3) };
+  } catch (e) { return null; }
+}
+
+async function lookupOnline(word) {
+  const q = (word || '').trim();
+  if (!q || !isEnglishQuery(q)) return;
+  const seq = ++onlineSeq;
+  wordsUI.online = { q: q, status: 'loading', data: null };
+  renderOnline();
+  const w = encodeURIComponent(q.toLowerCase());
+  const ydP = queryYoudao(q);
+  const dictP = fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + w)
+    .then(r => r.ok ? r.json() : null)
+    .then(j => (j && Array.isArray(j) && j[0]) ? parseDictEntry(j) : null)
+    .catch(() => null);
+  const mmP = fetch('https://api.mymemory.translated.net/get?q=' + w + '&langpair=en|zh-CN')
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      const t = j && j.responseData && j.responseData.translatedText;
+      const s = t ? String(t).trim() : '';
+      return (s && s.toLowerCase() !== q.toLowerCase()) ? s : '';
+    })
+    .catch(() => '');
+  const res = await Promise.all([ydP, dictP, mmP]);
+  const yd = res[0], dict = res[1], mm = res[2];
+  if (seq !== onlineSeq) return;
+  const zh = (yd && yd.zh) ? yd.zh : mm;
+  if (!yd && !dict && !zh) { wordsUI.online = { q: q, status: 'error', data: null }; renderOnline(); return; }
+  wordsUI.online = { q: q, status: 'done', data: { yd: yd, dict: dict, zh: zh } };
+  renderOnline();
+}
+
+function maybeAutoOnline() {
+  clearTimeout(onlineTimer);
+  const q = wordsUI.q;
+  if (!isEnglishQuery(q)) {
+    if (wordsUI.online.q) wordsUI.online = { q: '', status: 'idle', data: null };
+    renderOnline();
+    return;
+  }
+  const lower = q.toLowerCase();
+  const localHas = DICT.some(x => x.w.toLowerCase().includes(lower) || x.m.includes(q));
+  if (localHas) {
+    if (wordsUI.online.q !== q) wordsUI.online = { q: '', status: 'idle', data: null };
+    renderOnline();
+    return;
+  }
+  if (wordsUI.online.q === q && wordsUI.online.status === 'done') { renderOnline(); return; }
+  onlineTimer = setTimeout(() => lookupOnline(q), 350);
+  renderOnline();
+}
+
+function renderOnline() {
+  const box = document.getElementById('onlineBox');
+  if (!box) return;
+  const q = wordsUI.q;
+  if (!isEnglishQuery(q)) { box.innerHTML = ''; return; }
+  const st = wordsUI.online;
+  if (st.q === q && st.status === 'loading') {
+    box.innerHTML = `<div class="online card"><div class="on-head"><span class="on-badge">在线词典</span><b class="on-word">${esc(q)}</b></div><div class="muted">正在查询释义…</div></div>`;
+    return;
+  }
+  if (st.q === q && st.status === 'error') {
+    box.innerHTML = `<div class="online card"><div class="on-head"><span class="on-badge">在线词典</span><b class="on-word">${esc(q)}</b></div><div class="muted">在线词典没有查到「${esc(q)}」，请检查拼写或网络后重试。</div><button class="btn ghost xs" data-action="onlineRetry" style="margin-top:10px">重新查询</button></div>`;
+    return;
+  }
+  if (st.q === q && st.status === 'done') {
+    const d = st.data || {};
+    const yd = d.yd || null;
+    const w = d.dict || {};
+    const zh = (yd && yd.zh) ? yd.zh : (d.zh || '');
+    const displayWord = (yd && yd.word) || w.word || q;
+    const notExact = !!(yd && yd.exact === false);
+    const defs = (w.defs || []).map(m => `<div class="on-m"><span class="on-pos">${esc(m.pos)}</span><span>${m.list.map(esc).join('；')}</span></div>`).join('');
+    box.innerHTML = `<div class="online card">
+      <div class="on-head">
+        <div class="on-title"><span class="on-badge">在线词典</span><b class="on-word">${esc(displayWord)}</b>${w.phon ? `<span class="phon sm">${esc(w.phon)}</span>` : ''}</div>
+        <button class="speak" data-online-speak aria-label="朗读单词">🔊</button>
+      </div>
+      ${notExact ? `<div class="on-tip">未找到完全匹配，你可能想查「${esc(displayWord)}」</div>` : ''}
+      ${zh ? `<div class="on-zh">${esc(zh)}</div>` : ''}
+      ${defs ? `<div class="on-defs">${defs}</div>` : ''}
+      ${w.example ? `<div class="on-ex">例：${esc(w.example)}</div>` : ''}
+      <div class="muted on-src">词库未收录该词，以上为在线词典结果，仅供快速参考</div>
+    </div>`;
+    return;
+  }
+  box.innerHTML = `<div class="online-row"><span>词库只收录了 885 个高频词，其他单词可在线查询</span><button class="link-btn" data-action="onlineNow">在线查词「${esc(q)}」</button></div>`;
+}
+
+function paintWords() {
+  const listEl = document.getElementById('wordList');
+  if (!listEl) return;
+  const rawQ = wordsUI.q;
+  const q = rawQ.toLowerCase();
+  const items = DICT.filter(x => {
+    if (wordsUI.f !== 'all' && statusOf(x.w) !== wordsUI.f) return false;
+    if (q && !(x.w.toLowerCase().includes(q) || x.m.includes(rawQ))) return false;
+    return true;
+  });
+  const cnt = document.getElementById('wordCount');
+  if (cnt) cnt.textContent = '共 ' + DICT.length + ' 词 · 当前显示 ' + items.length + ' 条';
+  if (!items.length) {
+    listEl.innerHTML = `<div class="empty card" style="grid-column:1/-1"><div class="empty-emoji">🔍</div><b>本地词库里没有找到匹配的单词</b><p class="muted">${isEnglishQuery(rawQ) ? '可使用上方在线查词，查询 885 词以外的英文单词' : '换个关键词或筛选条件试试'}</p></div>`;
+    renderOnline();
+    return;
+  }
+  listEl.innerHTML = items.map(x => {
+    const st = statusOf(x.w);
+    const stTxt = st === 'mastered' ? '已掌握' : st === 'learning' ? '学习中' : '未学';
+    const open = wordsUI.open === x.w;
+    return `<div class="word-item card ${open ? 'open' : ''}" data-word="${x.w}">
+      <div class="wi-head">
+        <div class="wi-left"><b class="wi-w">${x.w}</b><span class="phon sm">${x.p}</span></div>
+        <span class="status st-${st}">${stTxt}</span>
+      </div>
+      <div class="wi-mean">${x.m}</div>
+      ${open ? (x.e ? `<div class="wi-ex">${x.e}<br><span>${x.t}</span></div>` : `<div class="wi-ex">该词暂未配例句</div>`) : ''}
+    </div>`;
+  }).join('');
+  renderOnline();
+}
+
+/* ================= 路由 ================= */
+const routes = { home: renderHome, study: renderStudy, quiz: renderQuiz, wrong: renderWrong, stats: renderStats, words: renderWords };
+let route = 'home';
+let prevRoute = null;
+
+function router() {
+  const h = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
+  route = routes[h] ? h : 'home';
+  if (prevRoute && prevRoute !== route) {
+    if (route === 'quiz' && quiz.done) { quiz.done = false; quiz.active = false; }
+    if (route === 'study' && study.done) { study.done = false; study.queue = []; }
+  }
+  routes[route]();
+  document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === route));
+  window.scrollTo(0, 0);
+  prevRoute = route;
+}
+
+window.addEventListener('hashchange', router);
+
+document.querySelectorAll('a[data-tab]').forEach(a => {
+  a.addEventListener('click', () => {
+    if (a.dataset.tab === route) {
+      if (route === 'quiz' && quiz.done) { quiz.done = false; quiz.active = false; }
+      if (route === 'study' && study.done) { study.done = false; study.queue = []; }
+      routes[route]();
+      window.scrollTo(0, 0);
+    }
+  });
+});
+
+/* 学习计时：停留在学习 / 练习页面且页面可见时每秒累计 */
+let tickBuf = 0;
+setInterval(() => {
+  try {
+    if (document.visibilityState && document.visibilityState !== 'visible') return;
+    const onStudy = route === 'study' && study.queue.length > 0 && !study.done;
+    const onQuiz = route === 'quiz' && quiz.active && !quiz.done;
+    if (!onStudy && !onQuiz) return;
+    const d = getDay();
+    d.sec = (d.sec || 0) + 1;
+    tickBuf++;
+    if (tickBuf % 5 === 0) save();
+  } catch (e) {}
+}, 1000);
+window.addEventListener('pagehide', save);
+
+document.addEventListener('keydown', e => {
+  if (route !== 'study' || study.done) return;
+  if (e.key === ' ' || e.key === 'Enter') {
+    if (!study.revealed) { e.preventDefault(); study.revealed = true; renderStudy(); }
+  } else if (study.revealed && e.key === '1') { markStudy(false); }
+  else if (study.revealed && e.key === '2') { markStudy(true); }
+});
+
+router();
+</script>
+</body>
+</html>
