@@ -64,7 +64,7 @@ img{max-width:100%}
 .btn.primary:hover{transform:translateY(-1px);background:#FF6238}
 .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
 .btn.ghost:hover{background:rgba(255,255,255,.14)}
-.hero-metrics{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
+.hero-metrics{margin-top:48px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
 .hm b{display:block;font-size:clamp(22px,2.7vw,34px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
 .hm b span{font-size:.48em;font-weight:700;color:#FF8C68;margin-left:2px}
 .hm i{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.5);margin-top:6px;line-height:1.5}
@@ -749,6 +749,16 @@ table.prd td.pr{white-space:nowrap;text-align:center}
   .takeaway{padding:18px}
   .app-hint{display:none}
 }
+.chat-row{display:flex;margin-bottom:8px}
+.chat-row.me{justify-content:flex-end}
+.chat-bub{max-width:78%;padding:9px 12px;border-radius:14px;background:#fff;font-size:12.5px;line-height:1.55;color:#2B2E35;box-shadow:0 2px 6px rgba(20,21,26,.05);word-break:break-word}
+.chat-row.me .chat-bub{background:var(--brand);color:#fff}
+.chat-bar{display:flex;gap:8px;align-items:center;padding:8px 0 4px;margin-top:auto;position:sticky;bottom:0;background:#F5F6F8}
+.chat-bar input{flex:1;height:38px;border:1px solid #E5E6EA;border-radius:19px;padding:0 14px;font-size:12.5px;font-family:inherit;outline:none;background:#fff;color:#14151A}
+.sw{width:38px;height:22px;border-radius:11px;background:#DCDFE4;position:relative;display:inline-block;transition:.15s;vertical-align:middle}
+.sw i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--brand)}
+.sw.on i{left:18px}
 </style>
 </head><body>
 
@@ -764,6 +774,8 @@ table.prd td.pr{white-space:nowrap;text-align:center}
       <a href="#prototype">可交互原型</a>
       <a href="#prd">PRD</a>
       <a href="#survey">问卷数据</a>
+      <a href="#interview">访谈测试</a>
+      <a href="#abtest">A/B 测试</a>
       <a href="https://yue1563.github.io/internship-projects/">实习作品集</a>
     </nav>
   </div>
@@ -796,6 +808,8 @@ table.prd td.pr{white-space:nowrap;text-align:center}
       <div class="hm"><b>200<span>份</span></b><i>有效问卷样本</i></div>
       <div class="hm"><b>4<span>维</span></b><i>数据分析维度</i></div>
       <div class="hm"><b>95<span>%</span></b><i>认为对生活有用</i></div>
+      <div class="hm"><b>28<span>人</span></b><i>线上访谈用户</i></div>
+      <div class="hm"><b>8<span>人</span></b><i>可用性测试</i></div>
     </div>
     <p class="hero-note">项目说明：这是一个独立完成的产品设计实践项目（非已上线商业产品）。原型使用 Figma 完成可交互建模，本页面内提供了可点击的网页复刻版，方便直接在线演示；原型中的商品、订单与问卷数据均为演示数据。</p>
   </div>
@@ -816,7 +830,7 @@ table.prd td.pr{white-space:nowrap;text-align:center}
     <div class="ov-intro">
       <div>
         <p><b>为什么做这个项目：</b>我想完整演练一遍产品经理从「发现问题」到「验证方案」的工作方式，而不是只画几张页面。于是选中最熟悉也最典型的电商场景，从 0 到 1 做一个综合电商平台 App 的交互原型。</p>
-        <p><b>我做了什么：</b>先拆解 4 款主流电商 App 的功能与定位，明确目标用户并编写 3 个人物角色与 3 个功能场景；再输出 12 项关键功能与一份 PRD；随后用 Figma 完成 16 张页面、覆盖完整购物主链路的可交互原型；最后通过 200 份问卷验证设计假设，并从 4 个维度分析结果。</p>
+        <p><b>我做了什么：</b>先拆解 4 款主流电商 App 的功能与定位，明确目标用户并编写 3 个人物角色与 3 个功能场景；再输出 12 项关键功能与一份 PRD；随后用 Figma 完成 16 张页面、覆盖完整购物主链路的可交互原型；最后通过 200 份问卷（4 个维度）验证设计假设，并补了 28 人线上访谈与 8 人可用性测试，定位问题、迭代复测，最后输出了结算页的 A/B 测试方案。</p>
       </div>
       <div class="ov-facts">
         <div class="fact"><i>项目时间</i><b>2025.04 – 2025.06</b></div>
@@ -857,7 +871,7 @@ table.prd td.pr{white-space:nowrap;text-align:center}
       <div class="ph"><time>2025.04 下旬</time><h5>目标用户与角色</h5><p>明确目标用户，编写 3 个用户角色（Persona）与 3 个核心功能场景。</p></div>
       <div class="ph"><time>2025.05 上旬</time><h5>功能定义与 PRD</h5><p>确定 12 项关键功能与优先级，完成 PRD 需求文档 V1.0。</p></div>
       <div class="ph"><time>2025.05 下旬</time><h5>可交互原型</h5><p>使用 Figma 完成 16 张交互页面与主链路的可交互建模。</p></div>
-      <div class="ph"><time>2025.06</time><h5>问卷调研与验证</h5><p>回收 200 份有效问卷，从 4 个维度分析，验证设计假设。</p></div>
+      <div class="ph"><time>2025.06</time><h5>问卷 + 访谈 + 测试</h5><p>问卷 200 份、访谈 28 人、可用性测试 8 人；迭代复测并输出结算页 A/B 测试方案。</p></div>
     </div>
 
     <div class="ov-goals">
@@ -1182,6 +1196,19 @@ table.prd td.pr{white-space:nowrap;text-align:center}
         <button class="feat-link" onclick="protoJump('review')">在原型中体验 →</button>
       </div>
     </div>
+    <div class="block-title" style="margin-top:26px">RICE 打分：P1 / P2 候选怎么排先后</div>
+    <p style="font-size:12px;color:#6E737D;line-height:1.7;margin-bottom:10px">RICE = R × I × C ÷ E。R 取 200 份问卷中提到该功能的人数；I 为影响（3 核心链路 / 2 明显提升体验 / 1 有比没有好）；C 为把握（100% 有问卷数据 / 80% 有访谈或测试依据 / 50% 仅经验判断）；E 为开发投入（人日）。收货地址属于下单必经项，与 P0 同批处理，不参与排序。</p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr><th>功能</th><th style="text-align:center">R 触达（人）</th><th style="text-align:center">I 影响</th><th style="text-align:center">C 把握</th><th style="text-align:center">E 投入（人日）</th><th style="text-align:center">RICE</th><th style="text-align:center">结论</th></tr></thead>
+        <tbody>
+          <tr><th>F04 关键词搜索</th><td class="center">144（72%）</td><td class="center">3</td><td class="center">100%</td><td class="center">2</td><td class="center">216</td><td class="center">P1 · 最先做</td></tr>
+          <tr><th>F08 优惠券</th><td class="center">122（61%）</td><td class="center">2</td><td class="center">80%</td><td class="center">2</td><td class="center">98</td><td class="center">P1</td></tr>
+          <tr><th>F12 评价晒单</th><td class="center">86（43%）</td><td class="center">2</td><td class="center">80%</td><td class="center">2</td><td class="center">69</td><td class="center">P1</td></tr>
+          <tr><th>F06 收藏商品</th><td class="center">56（28%）</td><td class="center">1</td><td class="center">50%</td><td class="center">0.5</td><td class="center">56</td><td class="center">P2</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -1220,7 +1247,7 @@ table.prd td.pr{white-space:nowrap;text-align:center}
           <div class="pm"><i>主链路</i><b>登录 → 下单 → 评价</b></div>
           <div class="pm"><i>原型方式</i><b>Figma 可交互建模</b></div>
         </div>
-        <p class="proto-note"><b>说明：</b>页面中的用户「陈屿」、收货地址、购物车、订单、优惠券都是内置的演示数据，打开就能完整体验。点「重置演示数据」可恢复初始状态；刷新页面也会回到初始状态。</p>
+        <p class="proto-note"><b>说明：</b>页面中的用户「陈屿」、收货地址、购物车、订单、优惠券都是内置的演示数据，打开就能完整体验。点「重置演示数据」可恢复初始状态；刷新页面也会回到初始状态。<br>站内 50 件商品（5 个类目 × 10 件）为按类目自行挑选的常见日用品演示数据，非真实在售 SKU，价格仅作演示参考；「我的」里的编辑资料、联系客服、设置三个入口均已做成可操作页面。</p>
       </div>
 
       <div class="phone-stage">
@@ -1599,11 +1626,143 @@ table.prd td.pr{white-space:nowrap;text-align:center}
   </div>
 </section>
 
-<!-- ================= 07 复盘 ================= -->
-<section class="sec alt" id="closing" style="border-bottom:none">
+<!-- ================= 07 用户访谈与可用性测试 ================= -->
+<section class="sec" id="interview">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-no">07</div>
+      <div>
+        <div class="eyebrow">USER INTERVIEW &amp; USABILITY TEST</div>
+        <h2>用户访谈与可用性测试：28 人访谈 + 8 人测试，把问题落到功能</h2>
+        <p class="sec-sub">问卷之后补了一轮线上访谈和可用性测试：先访谈 28 名用户归纳出 7 类痛点并对应到功能，再请 8 名用户跑 3 个核心任务，找到卡点、改完复测。</p>
+      </div>
+    </div>
+
+    <div class="sv-kpis">
+      <div class="kpi"><b>28<span>人</span></b><i>线上访谈用户</i></div>
+      <div class="kpi"><b>7<span>类</span></b><i>访谈归纳痛点</i></div>
+      <div class="kpi"><b>8<span>人</span></b><i>可用性测试用户</i></div>
+      <div class="kpi hl"><b>20<span>/24</span></b><i>首轮任务完成率 83%，复测 5/5</i></div>
+    </div>
+
+    <div class="sv-grid">
+      <div class="sv-card">
+        <h4>访谈发现：28 人提到的问题（可多选）</h4>
+        <div class="sv-sub">线上访谈 28 名网购用户，归纳 7 类痛点，按提及人数排序</div>
+        <div class="hbar top1"><span class="lb" style="width:132px">凑单/券门槛算不清</span><div class="tr"><i style="width:57%"></i></div><span class="vl">16人</span></div>
+        <div class="hbar"><span class="lb" style="width:132px">搜索缺价格/销量筛选</span><div class="tr"><i style="width:43%"></i></div><span class="vl">12人</span></div>
+        <div class="hbar"><span class="lb" style="width:132px">订单物流状态不透明</span><div class="tr"><i style="width:36%"></i></div><span class="vl">10人</span></div>
+        <div class="hbar"><span class="lb" style="width:132px">评价真假难辨</span><div class="tr"><i style="width:29%"></i></div><span class="vl">8人</span></div>
+        <div class="hbar"><span class="lb" style="width:132px">首页信息密找不到入口</span><div class="tr"><i style="width:25%"></i></div><span class="vl">7人</span></div>
+        <div class="hbar"><span class="lb" style="width:132px">下单步骤多/结算乱</span><div class="tr"><i style="width:21%"></i></div><span class="vl">6人</span></div>
+        <div class="hbar"><span class="lb" style="width:132px">品类不全要换平台</span><div class="tr"><i style="width:14%"></i></div><span class="vl">4人</span></div>
+      </div>
+
+      <div class="sv-card">
+        <h4>据此做的功能调整</h4>
+        <div class="sv-sub">每条痛点都能对到具体功能</div>
+        <div class="doc-box">
+          <ul>
+            <li>F08 优惠券：结算页自动匹配最大可用券，直接展示券后价</li>
+            <li>F04 关键词搜索：加搜索历史、热门词与空态推荐词（筛选列入下一轮）</li>
+            <li>F11 订单跟踪：5 段状态时间线 + 状态 tab 筛选</li>
+            <li>F05 商品详情 / F12 评价晒单：评分与评价摘要，收货后引导打分晒单</li>
+            <li>F02 首页推荐：一屏集中搜索、类目、优惠券入口</li>
+            <li>F07 购物车 / F10 订单支付：合计金额实时算、未选置灰；确认页信息一屏</li>
+          </ul>
+        </div>
+        <div class="sv-quote"><b>范围控制：</b>「品类不全」「物流详情」等不在本期 12 项功能内，记入下一轮迭代。</div>
+      </div>
+    </div>
+
+    <div class="sv-grid2">
+      <div class="sv-card">
+        <h4>可用性测试：8 名用户 × 3 个核心任务</h4>
+        <div class="sv-sub">线上共享屏幕、出声思考、不提示不引导</div>
+        <div class="tbl-wrap" style="border:none">
+          <table class="cmp" style="min-width:0">
+            <thead><tr><th>任务</th><th>链路</th><th>首轮完成</th><th>平均用时</th><th>卡点</th></tr></thead>
+            <tbody>
+              <tr><td><b>T1 搜索加购</b></td><td>搜「蓝牙耳机」→ 选规格 → 加购</td><td>8/8</td><td>1′32″</td><td>无</td></tr>
+              <tr><td><b>T2 用券支付</b></td><td>购物车 → 选券 → 提交 → 支付</td><td>7/8</td><td>2′20″</td><td>1 人找不到优惠券入口</td></tr>
+              <tr><td><b>T3 收货评价</b></td><td>订单 → 确认收货 → 评价晒单</td><td>5/8</td><td>2′50″</td><td>3 人找不到评价入口</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sv-quote"><b>一轮迭代：</b>优惠券从二级弹层挪到金额行并展示券后价；订单列表顶部加「待评价」tab、订单卡片加「评价」按钮。<br><b>复测（另 5 人）：</b>T2 5/5、T3 5/5，整体易用性评分 4.2/5。</div>
+      </div>
+
+      <div class="sv-card">
+        <h4>验证了什么</h4>
+        <div class="sv-sub">测试结果对 12 项关键功能的去留判断</div>
+        <div class="doc-box">
+          <ul>
+            <li>主链路 T1+T2 完成 15/16，P0 功能验证通过</li>
+            <li>F08 优惠券、F11 订单跟踪、F12 评价晒单：按卡点修改后复测 5/5</li>
+            <li>F06 收藏：8 人里 6 人没点过 → 坐实 P2 优先级</li>
+            <li>直播、社区、会员：8 人 0 人主动提 → 维持砍掉</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="sv-note">注：访谈与测试均为线上进行；访谈按「最近一次网购流程、比价找券、搜索、评价、订单」5 个主问题展开，测试记录完成 / 求助 / 用时与卡点。</p>
+  </div>
+</section>
+
+<!-- ================= 08 A/B 测试 ================= -->
+<section class="sec alt" id="abtest">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <div>
+        <div class="eyebrow">A/B TEST DESIGN</div>
+        <h2>A/B 测试：结算页「券后价 + 自动匹配最优券」能不能提升支付转化</h2>
+        <p class="sec-sub">可用性测试里 1 名用户找不到优惠券入口 → 提出假设 → 设计一组单变量 A/B 实验：怎么分组、看什么指标、要多少样本、什么时候拍板。</p>
+      </div>
+    </div>
+
+    <div class="sv-grid">
+      <div class="sv-card">
+        <h4>实验设计</h4>
+        <div class="sv-sub">单变量：只改「优惠券的展示方式」</div>
+        <div class="doc-box">
+          <ul>
+            <li><b>实验假设：</b>结算页直接展示券后价并自动匹配最优券，比「优惠券入口收在二级弹层」更能提升 购物车 → 支付 转化</li>
+            <li><b>A 组（对照）：</b>原方案——优惠券入口在金额下方二级弹层，需用户手动点开选券</li>
+            <li><b>B 组（实验）：</b>金额行直接展示券后价，自动匹配最大可用券，可手动更换</li>
+            <li><b>分流：</b>按用户 ID 哈希 50 / 50，其他页面与策略保持一致</li>
+            <li><b>周期：</b>14 天，覆盖工作日与周末，样本达标即停</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sv-card">
+        <h4>指标、样本量与决策规则</h4>
+        <div class="sv-sub">对应 PRD 里的「购物车支付转化」埋点</div>
+        <div class="doc-box">
+          <ul>
+            <li><b>主指标：</b>购物车 → 支付转化率</li>
+            <li><b>副指标：</b>优惠券使用率、结算页停留时长、客单价</li>
+            <li><b>护栏指标：</b>支付失败率、下单后退款率</li>
+            <li><b>样本量：</b>基线 20%、最小检测提升 5pp、α = 0.05、power = 0.8 → 每组约 1,100 人（共约 2,200 人）</li>
+            <li><b>决策规则：</b>主指标 p &lt; 0.05 且正向、护栏不劣化 → 全量 B；不显著 → 延长观察或放弃；负向 → 回滚 A</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sv-quote" style="margin-top:16px"><b>为什么做这个实验：</b>可用性测试 T2 只有 7/8 完成，唯一卡点是 1 名用户找不到优惠券入口；问卷里 61% 的用户把优惠券列为最看重的功能之一 —— 所以拿结算页的优惠券展示方式做实验。</div>
+    <p class="sv-note">注：项目为原型阶段，没有线上真实流量，A/B 测试为方案设计，未实际投放。</p>
+  </div>
+</section>
+
+<!-- ================= 09 复盘 ================= -->
+
+
+<section class="sec alt" id="closing" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">09</div>
       <div>
         <div class="eyebrow">REFLECTION</div>
         <h2>复盘：做成了什么，还可以更好</h2>
@@ -1618,6 +1777,8 @@ table.prd td.pr{white-space:nowrap;text-align:center}
           <li>用 PRD 把 12 项功能写成有优先级、可验收的需求</li>
           <li>原型主链路完整，打开就能从头点到尾</li>
           <li>用 200 份问卷验证，让设计判断有数据支撑</li>
+          <li>用 28 人访谈定位 7 类痛点、8 人可用性测试找卡点 → 改 → 复测</li>
+          <li>为结算页优惠券方案补了一套 A/B 测试设计（指标 / 样本量 / 决策规则）</li>
         </ul>
       </div>
       <div class="rcard">
@@ -1635,7 +1796,7 @@ table.prd td.pr{white-space:nowrap;text-align:center}
         <ul>
           <li>完整走了一遍 0 → 1 的产品设计流程</li>
           <li>学会用竞品矩阵做功能取舍，而不是什么都要</li>
-          <li>体会到问卷验证能让设计从主观变得有依据</li>
+          <li>体会到问卷、访谈和测试能让设计从主观变得有依据</li>
         </ul>
       </div>
     </div>
@@ -1645,6 +1806,10 @@ table.prd td.pr{white-space:nowrap;text-align:center}
       <div class="chk"><span class="ci">✓</span><div><b>PRD 需求文档</b><span>12 项需求 · 7 个部分</span></div></div>
       <div class="chk"><span class="ci">✓</span><div><b>Figma 可交互原型</b><span>16 张页面 · 12 项功能</span></div></div>
       <div class="chk"><span class="ci">✓</span><div><b>问卷分析数据</b><span>200 份样本 · 4 个维度</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>用户访谈</b><span>28 人 · 7 类痛点</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>可用性测试</b><span>8 人 · 20/24 首轮完成</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>A/B 测试方案</b><span>1 套 · 指标 / 样本量 / 规则</span></div></div>
+      <div class="chk"><span class="ci">✓</span><div><b>数据埋点设计</b><span>4 个关注指标</span></div></div>
     </div>
   </div>
 </section>
@@ -1672,11 +1837,49 @@ const PRODUCTS = [
   {id:9, name:'每日坚果 7 袋装', cat:'食品', price:25, old:32, sales:4030, rate:'4.7', emoji:'🥜', bg:'#F7EEDF', desc:'6 种坚果果干科学配比，独立小包装，每天一袋刚刚好。', specs:[{label:'规格',opts:['7 袋装','30 袋装']}], tags:['包邮','热销']},
   {id:10, name:'雪松香薰蜡烛', cat:'家居', price:32, old:49, sales:760, rate:'4.6', emoji:'🕯️', bg:'#F4EEE8', desc:'天然大豆蜡，雪松木质香，燃烧约 25 小时，睡前放松好物。', specs:[{label:'香型',opts:['雪松','白茶']}], tags:['包邮']},
   {id:11, name:'运动棉袜 3 双装', cat:'服饰', price:22, old:36, sales:2210, rate:'4.5', emoji:'🧦', bg:'#EDF3F5', desc:'精梳棉透气吸汗，罗口不勒脚，日常运动都舒服。', specs:[{label:'颜色',opts:['混色','黑白']}], tags:['包邮']},
-  {id:12, name:'国家 AA 级护眼台灯', cat:'家居', price:99, old:149, sales:1320, rate:'4.8', emoji:'💡', bg:'#FFF6DE', desc:'国 AA 级照度，无可视频闪，三档色温，宿舍书桌也够用。', specs:[{label:'颜色',opts:['白色']}], tags:['包邮','2 年质保']}
+  {id:12, name:'国家 AA 级护眼台灯', cat:'家居', price:99, old:149, sales:1320, rate:'4.8', emoji:'💡', bg:'#FFF6DE', desc:'国 AA 级照度，无可视频闪，三档色温，宿舍书桌也够用。', specs:[{label:'颜色',opts:['白色']}], tags:['包邮','2 年质保']},
+  {id:13, name:'半入耳式真无线蓝牙耳机', cat:'数码', price:89, old:129, sales:3610, rate:'4.7', emoji:'🎧', bg:'#EDEBFF', desc:'半入耳轻巧设计，蓝牙 5.3 低延迟，单次续航 6 小时，通勤听课都合适。', specs:[{label:'颜色',opts:['白色','浅蓝']}], tags:['包邮','7 天无理由']},
+  {id:14, name:'头戴式主动降噪蓝牙耳机', cat:'数码', price:199, old:299, sales:1180, rate:'4.8', emoji:'🎧', bg:'#E8EAF6', desc:'双麦降噪，可折叠收纳，单次续航 30 小时，图书馆和长途出行都安静。', specs:[{label:'颜色',opts:['雾黑','象牙白']}], tags:['包邮','2 年质保']},
+  {id:15, name:'骨传导运动蓝牙耳机', cat:'数码', price:159, old:229, sales:2260, rate:'4.7', emoji:'🎧', bg:'#E6F4F1', desc:'不入耳骨传导，IPX6 防水防汗，跑步通勤不闷耳，开放聆听更安全。', specs:[{label:'颜色',opts:['曜石黑','冰川蓝']}], tags:['包邮','运动推荐']},
+  {id:16, name:'87 键机械键盘', cat:'数码', price:169, old:249, sales:1420, rate:'4.8', emoji:'⌨️', bg:'#EEF0F6', desc:'87 键紧凑布局，热插拔轴体，三模连接，打字和游戏都顺手。', specs:[{label:'轴体',opts:['红轴','青轴','茶轴']}], tags:['包邮','热销']},
+  {id:17, name:'静音无线鼠标', cat:'数码', price:49, old:79, sales:2890, rate:'4.7', emoji:'🖱️', bg:'#EEF0F6', desc:'2.4G 无线连接，静音按键，人体工学握感，一节电池可用 12 个月。', specs:[{label:'颜色',opts:['黑色','白色']}], tags:['包邮','7 天无理由']},
+  {id:18, name:'便携蓝牙音箱', cat:'数码', price:99, old:149, sales:1730, rate:'4.7', emoji:'🔊', bg:'#EDEBFF', desc:'360° 环绕音效，IPX5 防水，续航 10 小时，宿舍露营都能放。', specs:[{label:'颜色',opts:['星空灰','珊瑚橙']}], tags:['包邮']},
+  {id:19, name:'快充数据线 Type-C', cat:'数码', price:19.9, old:29.9, sales:8420, rate:'4.6', emoji:'🔌', bg:'#EEF0F6', desc:'6A 快充，尼龙编织线身耐弯折，1.5 米加长，床上沙发都够用。', specs:[{label:'长度',opts:['1 米','1.5 米']}], tags:['包邮','凑单好物']},
+  {id:20, name:'折叠桌面手机支架', cat:'数码', price:15.9, old:25, sales:5230, rate:'4.6', emoji:'📱', bg:'#EEF0F6', desc:'多角度调节，折叠收纳不占地方，追剧网课解放双手。', specs:[{label:'颜色',opts:['白色','黑色']}], tags:['包邮','凑单好物']},
+  {id:21, name:'连帽加绒卫衣', cat:'服饰', price:89, old:139, sales:2140, rate:'4.7', emoji:'🧥', bg:'#FFEFF0', desc:'加绒加厚，宽松连帽版型，男女同款，秋冬单穿内搭都可以。', specs:[{label:'颜色',opts:['灰色','黑色']},{label:'尺码',opts:['M','L','XL']}], tags:['包邮','7 天无理由']},
+  {id:22, name:'直筒休闲长裤', cat:'服饰', price:99, old:159, sales:1260, rate:'4.6', emoji:'👖', bg:'#EEF2FA', desc:'垂感面料不易起皱，直筒版型显腿直，通勤日常都好搭。', specs:[{label:'颜色',opts:['黑色','卡其']},{label:'尺码',opts:['M','L','XL']}], tags:['包邮','7 天无理由']},
+  {id:23, name:'格子长袖衬衫', cat:'服饰', price:79, old:119, sales:980, rate:'4.5', emoji:'👔', bg:'#FFF2E8', desc:'纯棉格纹面料，宽松落肩版型，单穿或外搭都清爽。', specs:[{label:'尺码',opts:['M','L','XL']}], tags:['包邮']},
+  {id:24, name:'纯色棒球帽', cat:'服饰', price:29, old:49, sales:3420, rate:'4.6', emoji:'🧢', bg:'#FFF2E8', desc:'水洗棉做旧工艺，可调节帽围，遮阳凹造型两不误。', specs:[{label:'颜色',opts:['米白','黑色','藏青']}], tags:['包邮','凑单好物']},
+  {id:25, name:'轻便透气运动鞋', cat:'服饰', price:129, old:199, sales:1750, rate:'4.7', emoji:'👟', bg:'#EEF2FA', desc:'轻质飞织鞋面，回弹中底，日常跑步通勤都不累脚。', specs:[{label:'颜色',opts:['白色','灰色']},{label:'尺码',opts:['39','40','41','42','43']}], tags:['包邮','7 天无理由']},
+  {id:26, name:'纯棉睡衣套装', cat:'服饰', price:69, old:99, sales:860, rate:'4.6', emoji:'🩳', bg:'#FFF0F3', desc:'100% 纯棉面料，亲肤透气，宽松版型，居家穿着舒服自在。', specs:[{label:'尺码',opts:['M','L','XL']}], tags:['包邮']},
+  {id:27, name:'轻便通勤双肩包', cat:'服饰', price:69, old:109, sales:1520, rate:'4.6', emoji:'🎒', bg:'#EEF2FA', desc:'防泼水面料，可放 15.6 英寸电脑，多隔层分区，通勤上课都能装。', specs:[{label:'颜色',opts:['深灰','黑色']}], tags:['包邮','7 天无理由']},
+  {id:28, name:'苏打饼干 4 袋装', cat:'食品', price:19.9, old:29.9, sales:4620, rate:'4.7', emoji:'🍪', bg:'#FBF1E3', desc:'0 蔗糖添加，咸香酥脆，独立小包装，加班追剧填肚子刚好。', specs:[{label:'口味',opts:['原味','葱香']}], tags:['包邮','凑单好物']},
+  {id:29, name:'全麦吐司面包 2 箱', cat:'食品', price:29.9, old:39.9, sales:3870, rate:'4.6', emoji:'🍞', bg:'#FBF1E3', desc:'全麦粉含量 50%，无蔗糖，独立包装，早餐五分钟搞定。', specs:[{label:'规格',opts:['2 箱','4 箱']}], tags:['包邮']},
+  {id:30, name:'纯牛奶 250ml×12 盒', cat:'食品', price:39.9, old:52, sales:6150, rate:'4.8', emoji:'🥛', bg:'#EFF4FA', desc:'3.2g 乳蛋白，100% 生牛乳，常温保存，早餐搭配好选择。', specs:[{label:'规格',opts:['12 盒','24 盒']}], tags:['包邮','热销']},
+  {id:31, name:'即食燕麦片 1kg', cat:'食品', price:26.9, old:36.9, sales:2730, rate:'4.7', emoji:'🥣', bg:'#FBF1E3', desc:'纯燕麦无添加，热水冲泡即食，饱腹感强，健身代餐都合适。', specs:[{label:'口味',opts:['纯燕麦','水果坚果']}], tags:['包邮']},
+  {id:32, name:'螺蛳粉 5 包', cat:'食品', price:39.9, old:49.9, sales:7010, rate:'4.8', emoji:'🍜', bg:'#FBEDE6', desc:'柳州风味，酸笋腐竹配料齐全，煮 10 分钟就能嗦到地道口味。', specs:[{label:'口味',opts:['原味','加辣']}], tags:['包邮','热销']},
+  {id:33, name:'白桃气泡水 6 瓶', cat:'食品', price:21.9, old:29.9, sales:3120, rate:'4.6', emoji:'🥤', bg:'#FFF0F3', desc:'0 糖 0 脂 0 卡，真实白桃果汁，冰镇之后更清爽。', specs:[{label:'口味',opts:['白桃','青提']}], tags:['包邮','凑单好物']},
+  {id:34, name:'每日黑巧克力 24 粒', cat:'食品', price:24.9, old:34.9, sales:1890, rate:'4.6', emoji:'🍫', bg:'#F4EADB', desc:'72% 可可含量，独立小包装，下午困了来一粒。', specs:[{label:'可可含量',opts:['72%','85%']}], tags:['包邮']},
+  {id:35, name:'辣条零食大礼包', cat:'食品', price:15.9, old:24.9, sales:5640, rate:'4.7', emoji:'🌶️', bg:'#FBEDE6', desc:'20 小包混合装，麻辣味足，宿舍追剧分享装。', specs:[{label:'规格',opts:['20 包','40 包']}], tags:['包邮','凑单好物']},
+  {id:36, name:'磨毛四件套', cat:'家居', price:129, old:199, sales:1460, rate:'4.7', emoji:'🛏️', bg:'#EEF2FA', desc:'亲肤磨毛面料，1.5/1.8 米床通用，入冬盖着不冰。', specs:[{label:'颜色',opts:['雾霾蓝','奶白']},{label:'尺寸',opts:['1.5m','1.8m']}], tags:['包邮','7 天无理由']},
+  {id:37, name:'懒人豆袋沙发', cat:'家居', price:199, old:299, sales:640, rate:'4.6', emoji:'🛋️', bg:'#F4EEE8', desc:'高回弹颗粒填充，可拆洗布套，窝着看书打游戏都舒服。', specs:[{label:'颜色',opts:['浅灰','米白']}], tags:['包邮']},
+  {id:38, name:'带盖脚踏垃圾桶', cat:'家居', price:29.9, old:45, sales:2110, rate:'4.6', emoji:'🗑️', bg:'#EAF5EC', desc:'10L 大容量，按压开盖，密封防异味，卧室卫生间都适用。', specs:[{label:'颜色',opts:['白色','灰色']}], tags:['包邮']},
+  {id:39, name:'防滑无痕衣架 20 只装', cat:'家居', price:19.9, old:29.9, sales:3340, rate:'4.6', emoji:'🪝', bg:'#EAF5EC', desc:'加厚材质不鼓包，防滑设计，衣柜收纳整整齐齐。', specs:[{label:'颜色',opts:['白色','灰色']}], tags:['包邮','凑单好物']},
+  {id:40, name:'折叠收纳箱', cat:'家居', price:35, old:55, sales:1580, rate:'4.6', emoji:'🧺', bg:'#EAF5EC', desc:'可折叠不占空间，侧开取物，放衣服零食杂物都方便。', specs:[{label:'容量',opts:['30L','50L']}], tags:['包邮']},
+  {id:41, name:'感应小夜灯', cat:'家居', price:25.9, old:39, sales:2470, rate:'4.7', emoji:'🌙', bg:'#FFF6DE', desc:'人体感应自动亮灯，暖光不刺眼，起夜不用摸黑。', specs:[{label:'色温',opts:['暖光','自然光']}], tags:['包邮']},
+  {id:42, name:'清爽牙膏 2 支装', cat:'个护', price:19.9, old:29.9, sales:3760, rate:'4.6', emoji:'🪥', bg:'#EFF6F6', desc:'清新薄荷味，含氟防蛀，洁净牙齿呵护牙龈。', specs:[{label:'口味',opts:['薄荷','蜜桃']}], tags:['包邮','凑单好物']},
+  {id:43, name:'氨基酸洗面奶', cat:'个护', price:39.9, old:59, sales:2580, rate:'4.7', emoji:'🧼', bg:'#F0EEFA', desc:'氨基酸温和配方，洗后不紧绷，早晚洁面都适用。', specs:[{label:'规格',opts:['100g']}], tags:['包邮','7 天无理由']},
+  {id:44, name:'滋润护手霜 2 支装', cat:'个护', price:19.9, old:29.9, sales:1930, rate:'4.5', emoji:'🧴', bg:'#F0EEFA', desc:'质地清爽不黏腻，淡淡植物香，秋冬放包里随时涂。', specs:[{label:'香型',opts:['洋甘菊','乳木果']}], tags:['包邮']},
+  {id:45, name:'补水面膜 10 片装', cat:'个护', price:49.9, old:79, sales:4120, rate:'4.7', emoji:'🧖', bg:'#F0EEFA', desc:'透明质酸保湿精华，敷完水润服帖，一周两片刚刚好。', specs:[{label:'规格',opts:['10 片','20 片']}], tags:['包邮']},
+  {id:46, name:'香氛沐浴露 500ml', cat:'个护', price:45.9, old:69, sales:1670, rate:'4.6', emoji:'🛁', bg:'#EFF6F6', desc:'氨基酸表活温和清洁，留香持久，洗澡也能很治愈。', specs:[{label:'香型',opts:['白栀子','雪松']}], tags:['包邮','7 天无理由']},
+  {id:47, name:'电动剃须刀', cat:'个护', price:99, old:159, sales:1340, rate:'4.7', emoji:'🪒', bg:'#EFF6F6', desc:'三刀头浮动贴面，干湿两用，充电 1 小时可用 40 天。', specs:[{label:'颜色',opts:['黑色']}], tags:['包邮','1 年质保']},
+  {id:48, name:'牙线棒 50 支装', cat:'个护', price:12.9, old:19.9, sales:2890, rate:'4.6', emoji:'🦷', bg:'#EFF6F6', desc:'高分子线材不易断，尾部可用作牙签，饭后清洁好帮手。', specs:[{label:'规格',opts:['50 支','100 支']}], tags:['包邮','凑单好物']},
+  {id:49, name:'身体乳 400ml', cat:'个护', price:39.9, old:59, sales:1130, rate:'4.6', emoji:'🌸', bg:'#FFF0F3', desc:'质地轻薄好推开，涂完不黏衣服，秋冬干燥季必备。', specs:[{label:'香型',opts:['樱花','白茶']}], tags:['包邮']},
+  {id:50, name:'修护护发素 400ml', cat:'个护', price:39.9, old:59, sales:920, rate:'4.5', emoji:'💆', bg:'#F0EEFA', desc:'针对干枯毛躁发质，顺滑易梳，搭配洗发水用效果更好。', specs:[{label:'规格',opts:['400ml']}], tags:['包邮']}
 ];
 const CATS = ['数码','服饰','食品','家居','个护'];
 const CAT_IC = {'数码':'🎧','服饰':'👕','食品':'☕','家居':'🏠','个护':'🧴'};
-const HOT = ['蓝牙耳机','保温杯','每日坚果','香薰蜡烛','T 恤'];
+const HOT = ['蓝牙耳机','保温杯','每日坚果','香薰蜡烛','机械键盘','T 恤'];
 const REVIEWS = [
   {user:'陈**', date:'2025-06-12', text:'性价比很高，做工和描述一致，物流也快，下次还会回购。'},
   {user:'林**', date:'2025-06-03', text:'用了几天才来评价，整体符合预期，包装完好，值得推荐。'}
@@ -1702,7 +1905,13 @@ function seedDB(){
       {id:'YX20250618-0412', status:'待收货', time:'2025-06-18 20:14', pay:'微信支付', items:[{pid:2, spec:'云岩白', qty:1}], discount:0, shipping:0, reviewed:false, addr:{name:'陈屿', phone:'138****8000', region:'浙江省 杭州市 西湖区', detail:'文三路 199 号 2 幢 502 室'}},
       {id:'YX20250610-0087', status:'待评价', time:'2025-06-10 12:32', pay:'支付宝', items:[{pid:1, spec:'奶油白 / 500ml', qty:1},{pid:4, spec:'原味 / 10 包', qty:1}], discount:0, shipping:0, reviewed:false, addr:{name:'陈屿', phone:'138****8000', region:'浙江省 杭州市 西湖区', detail:'文三路 199 号 2 幢 502 室'}}
     ],
-    history:['蓝牙耳机','保温杯','挂耳咖啡']
+    history:['蓝牙耳机','保温杯','挂耳咖啡'],
+    user:{name:'陈屿', avatar:'屿', phone:'138****8000'},
+    notify:{order:true, promo:false},
+    chat:[
+      {from:'cs', text:'您好，这里是优选生活在线客服～ 订单、物流、退换货、优惠券都可以问我。'},
+      {from:'cs', text:'也可以直接点下面的常见问题，或输入您想咨询的内容。'}
+    ]
   };
 }
 function freshUi(){
@@ -2553,9 +2762,9 @@ function profile(){
   return `<div class="scr with-tab">
     <div class="pbody">
       <div class="me-head">
-        <div class="me-av">屿</div>
-        <div style="flex:1"><div class="me-nm">陈屿</div><div class="me-sub">优选会员 · 已完成 ${doneN} 单</div></div>
-        <button style="font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px" onclick="showToast('个人资料编辑为演示占位')">编辑</button>
+        <div class="me-av">${h(DB.user.avatar)}</div>
+        <div style="flex:1"><div class="me-nm">${h(DB.user.name)}</div><div class="me-sub">优选会员 · 已完成 ${doneN} 单</div></div>
+        <button style="font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px" onclick="go('profileEdit')">编辑</button>
       </div>
       <div class="me-stats">
         <button onclick="openOrders('待付款')"><span class="si">💳</span>待付款${cnt['待付款']?`<span class="cnt">${cnt['待付款']}</span>`:''}</button>
@@ -2567,8 +2776,8 @@ function profile(){
         <button class="me-row" onclick="go('favorites')"><span class="mi">⭐</span>我的收藏<span class="rt">${favN} 件商品</span><span class="ar">›</span></button>
         <button class="me-row" onclick="go('coupons')"><span class="mi">🎟️</span>优惠券<span class="rt">已领 ${DB.coupons.filter(c=>c.claimed).length} 张</span><span class="ar">›</span></button>
         <button class="me-row" onclick="go('address')"><span class="mi">📍</span>收货地址<span class="rt">${DB.addresses.length} 个地址</span><span class="ar">›</span></button>
-        <button class="me-row" onclick="showToast('客服会话为演示占位')"><span class="mi">🎧</span>联系客服<span class="ar">›</span></button>
-        <button class="me-row" onclick="showToast('设置页为演示占位')"><span class="mi">⚙️</span>设置<span class="ar">›</span></button>
+        <button class="me-row" onclick="go('service')"><span class="mi">🎧</span>联系客服<span class="ar">›</span></button>
+        <button class="me-row" onclick="go('settings')"><span class="mi">⚙️</span>设置<span class="ar">›</span></button>
       </div>
       <div style="text-align:center;padding:16px 0 4px"><button style="font-size:11.5px;color:#A5A9B2;font-weight:600" onclick="logout()">退出登录</button></div>
     </div>
@@ -2664,10 +2873,98 @@ function saveAddr(){
   ui.addrForm = false; render(); showToast('地址已保存并设为默认');
 }
 
+
+/* ----- 17. 编辑个人资料 ----- */
+function profileEdit(){
+  return `<div class="scr">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">编辑资料</span></div>
+    <div class="pbody" style="padding-bottom:24px">
+      <div class="me-head" style="margin:-12px -14px 14px;padding:18px 18px 22px">
+        <div class="me-av">${h(DB.user.avatar)}</div>
+        <div style="flex:1"><div class="me-nm">${h(DB.user.name)}</div><div class="me-sub">${h(DB.user.phone)}</div></div>
+      </div>
+      <div class="pcard">
+        <div class="fld"><label>头像字</label><input id="pfAvatar" maxlength="1" value="${h(DB.user.avatar)}" placeholder="1 个字，显示在头像上"></div>
+        <div class="fld"><label>昵称</label><input id="pfName" maxlength="12" value="${h(DB.user.name)}" placeholder="请输入昵称"></div>
+        <div class="fld"><label>手机号</label><input value="${h(DB.user.phone)}" disabled style="background:#F6F7F9;color:#A5A9B2"></div>
+        <div style="font-size:11px;color:#A5A9B2;line-height:1.6;margin:2px 2px 10px">手机号用于登录与订单通知，演示原型中不支持修改。</div>
+        <button class="pbtn block" onclick="saveProfile()">保存</button>
+      </div>
+    </div>
+  </div>`;
+}
+function saveProfile(){
+  const av = $('pfAvatar') ? $('pfAvatar').value.trim() : '';
+  const nm = $('pfName') ? $('pfName').value.trim() : '';
+  if(!nm){ showToast('昵称不能为空'); return; }
+  DB.user.avatar = av ? av.slice(0,1) : nm.slice(0,1);
+  DB.user.name = nm.slice(0,12);
+  back(); showToast('个人资料已保存');
+}
+
+/* ----- 18. 在线客服 ----- */
+function service(){
+  const qs = ['订单到哪了','怎么退换货','优惠券怎么用','运费怎么算'];
+  return `<div class="scr">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">在线客服</span></div>
+    <div class="pbody" style="padding-bottom:10px;display:flex;flex-direction:column">
+      <div style="font-size:11px;color:#8A9099;text-align:center;padding:2px 0 10px">优选生活客服 · 9:00–22:00 在线</div>
+      ${DB.chat.map(m => `<div class="chat-row ${m.from}"><div class="chat-bub">${h(m.text)}</div></div>`).join('')}
+      <div class="chips-w" style="padding-top:6px">${qs.map(t => `<button class="qchip" onclick="sendQuick('${t}')">${t}</button>`).join('')}</div>
+      <div class="chat-bar">
+        <input id="chatInput" placeholder="请输入您的问题" onkeydown="if(event.key==='Enter'){sendChat()}">
+        <button class="pbtn sm" onclick="sendChat()">发送</button>
+      </div>
+    </div>
+  </div>`;
+}
+function sendQuick(t){ sendChat(t); }
+function sendChat(preset){
+  const inp = $('chatInput');
+  const text = (preset !== undefined ? preset : (inp ? inp.value.trim() : ''));
+  if(!text){ showToast('请输入您想咨询的问题'); return; }
+  DB.chat.push({from:'me', text});
+  DB.chat.push({from:'cs', text:replyText(text)});
+  render();
+  const pb = document.querySelector('#screen .pbody'); if(pb) pb.scrollTop = pb.scrollHeight;
+}
+function replyText(t){
+  if(/订单|物流|发货|到哪|快递/.test(t)) return '您可以在「我的 → 待收货」里查看订单状态和物流进度，订单详情页有 5 段状态时间线。';
+  if(/退|换货|退款/.test(t)) return '支持 7 天无理由退换货。在订单详情页点击「申请售后」按提示填写即可（演示原型暂未开放该入口）。';
+  if(/优惠券|券/.test(t)) return '结算页会自动匹配优惠金额最大的一张已领取优惠券，也可以在「确认订单」页手动切换。';
+  if(/运费|邮费/.test(t)) return '单笔订单满 59 元包邮，不满 59 元收取 6 元运费。';
+  return '收到，您的问题已记录～ 本原型为演示版，更多咨询请以正式客服为准。';
+}
+
+/* ----- 19. 设置 ----- */
+function settings(){
+  const sw = on => `<span class="sw ${on ? 'on' : ''}"><i></i></span>`;
+  return `<div class="scr">
+    <div class="pnav"><button class="bk" onclick="back()">‹</button><span class="tt">设置</span></div>
+    <div class="pbody" style="padding-bottom:24px">
+      <div class="me-list" style="margin-top:0">
+        <button class="me-row" onclick="toggleSetting('order')"><span class="mi">🔔</span>订单状态通知<span class="rt">${sw(DB.notify.order)}</span></button>
+        <button class="me-row" onclick="toggleSetting('promo')"><span class="mi">🎁</span>活动优惠通知<span class="rt">${sw(DB.notify.promo)}</span></button>
+      </div>
+      <div class="me-list">
+        <button class="me-row" onclick="showToast('缓存已清除（演示）')"><span class="mi">🧹</span>清除缓存<span class="rt">12.6 MB</span><span class="ar">›</span></button>
+        <button class="me-row" onclick="resetDemo()"><span class="mi">♻️</span>重置演示数据<span class="ar">›</span></button>
+        <button class="me-row" onclick="showToast('优选生活 交互原型 v1.0 · 2025.06')"><span class="mi">ℹ️</span>关于优选生活<span class="rt">v1.0</span><span class="ar">›</span></button>
+      </div>
+      <div style="text-align:center;font-size:11px;color:#A5A9B2;padding-top:16px;line-height:1.7">优选生活 · 交互原型 v1.0<br>个人项目 · 页面数据均为演示数据</div>
+    </div>
+  </div>`;
+}
+function toggleSetting(k){
+  DB.notify[k] = !DB.notify[k];
+  render();
+  showToast(DB.notify[k] ? '已开启' : '已关闭');
+}
+
 /* ============================================================
    页面映射 & 启动
    ============================================================ */
-const SCREENS = {login, home, category, search, detail, cart, checkout, pay, success, orders, orderDetail, review, profile, favorites, coupons, address};
+const SCREENS = {login, home, category, search, detail, cart, checkout, pay, success, orders, orderDetail, review, profile, profileEdit, service, settings, favorites, coupons, address};
 render();
 </script>
 </body>
